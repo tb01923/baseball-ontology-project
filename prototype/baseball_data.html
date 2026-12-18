@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baseball data generator</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1d2330;--muted:#5d6676;--rule:#dfe3ea;--focus:#2a6fdb;--ok:#1b7a4b;--err:#b42318;--sel:#eef3fd}
+@media (prefers-color-scheme:dark){:root{--bg:#12151a;--panel:#1a1e25;--ink:#e6e8ec;--muted:#a1a9b6;--rule:#2b313b;--focus:#7fb2ee;--ok:#5fcf98;--err:#ff8a80;--sel:#1f2a3d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:12px 20px;border-bottom:1px solid var(--rule);background:var(--panel)}
+h1{font-size:18px;margin:0}.sub{font-size:13px;color:var(--muted)}header a{margin-left:auto;font-size:13.5px;color:var(--focus)}
+main{max-width:1200px;margin:0 auto;padding:18px 20px 48px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+h2{font-size:15px;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+input,select{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=number]{width:110px}
+.btn{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--muted)}.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.stats{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}.stats b{font-size:18px;display:block}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;padding:6px 12px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.tablewrap{overflow:auto;max-height:440px;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{position:sticky;top:0;background:var(--panel);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--sel)}tr.sel{background:var(--sel);box-shadow:inset 3px 0 0 var(--focus)}
+.msg{font-size:13.5px;margin-top:10px}.msg.err{color:var(--err)}.ok{color:var(--ok)}
+.pa{font-size:13px;border-bottom:1px solid var(--rule);padding:6px 0}.pa b{font-weight:600}
+.pitches{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.pt{font-size:11.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+.pt.s{border-color:#c2382f;color:#c2382f}.pt.b{border-color:#1d6fd6;color:#1d6fd6}.pt.x{border-color:var(--ink);color:var(--ink)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Baseball data generator</h1><div class="sub">Random, seeded bronze records (players, games, plate appearances, pitches), counted through the graph. Nothing leaves the browser.</div>
+  <div class="sub" id="status" aria-live="polite"></div></div>
+  <a href="index.html">Home</a>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Generate</h2>
+    <div class="row">
+      <label class="f">Seed<input type="number" id="seed" value="42"></label>
+      <label class="f">First season<input type="number" id="from" value="2022"></label>
+      <label class="f">Last season<input type="number" id="to" value="2025"></label>
+      <label class="f">Teams<input type="number" id="teams" value="6" min="2" max="8"></label>
+      <label class="f">Games per team per season<input type="number" id="gpt" value="60" min="10" max="162"></label>
+      <button class="btn primary" id="genBtn" disabled>Generate</button>
+    </div>
+    <div class="msg" id="genMsg"></div>
+    <div class="stats" id="stats" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card" id="pickCard" hidden>
+    <h2>2. Choose a player and a role</h2>
+    <div class="row" style="margin-bottom:12px">
+      <div class="seg" role="group" aria-label="Role"><button data-role="batter" aria-pressed="true">As hitter</button><button data-role="pitcher" aria-pressed="false">As pitcher (allowed)</button></div>
+      <div class="seg" role="group" aria-label="Period"><button data-grain="season" aria-pressed="true">By season</button><button data-grain="month" aria-pressed="false">By month</button></div>
+      <input type="search" id="find" placeholder="Find a player" aria-label="Find a player">
+    </div>
+    <div class="grid">
+      <div class="tablewrap"><table><thead><tr><th>Player</th><th>Team</th><th>PA</th><th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th></tr></thead><tbody id="players"></tbody></table></div>
+      <div>
+        <div id="chosen" class="sub">Click a player.</div>
+        <div class="row" style="margin:10px 0">
+          <button class="btn primary" id="solveBtn" disabled>Open OPS in the solver</button>
+          <button class="btn" id="snapBtn" disabled>Download snapshots JSON</button>
+          <button class="btn" id="eventsBtn" disabled>Download bronze records JSON</button>
+        </div>
+        <div class="tablewrap" style="max-height:280px"><table><thead><tr><th>Period</th><th>PA</th><th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th></tr></thead><tbody id="periods"></tbody></table></div>
+        <h2 style="margin-top:14px">Sample plate appearances</h2>
+        <div id="sample"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ajv/8.17.1/ajv7.bundle.min.js"></script>
+<script src="metric_validation.js"></script>
+<script src="metric_core.js"></script>
+<script src="metric_aggregate.js"></script>
+<script src="baseball_generator.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const PARAMS = new URLSearchParams(location.search);
+const SOURCES = {graph: PARAMS.get('graph') || 'baseball_graph.json', schema: PARAMS.get('schema') || 'metric_graph.schema.json'};
+const baseName = p => p.split(/[\\/]/).pop();
+const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(`couldn't read ${src}`)); document.head.appendChild(s); });
+async function load(path){
+  if (location.protocol === 'file:') { await loadScript(path + '.js'); const d = (window.METRIC_FILES || {})[baseName(path)]; if (!d) throw new Error(`${path}.js didn't provide ${baseName(path)}`); return d; }
+  const r = await fetch(path, {cache: 'no-cache'}); if (!r.ok) throw new Error(`couldn't read ${path} (HTTP ${r.status})`); return r.json();
+}
+const f3 = v => v === null || v === undefined || !isFinite(v) ? '–' : v.toFixed(3).replace(/^(-?)0\./, '$1.');
+
+let GRAPH, PREP, PREP_AVG, AGG, BRONZE = null, role = 'batter', grain = 'season', chosen = null, totals = {};
+const ROLE_DIM = {batter: 'bb:Dim_Batter', pitcher: 'bb:Dim_Pitcher'};
+const missing = [typeof window.ajv7 === 'undefined' && 'ajv', typeof MetricValidation === 'undefined' && 'metric_validation.js',
+  typeof MetricCore === 'undefined' && 'metric_core.js', typeof MetricAggregate === 'undefined' && 'metric_aggregate.js',
+  typeof BaseballGenerator === 'undefined' && 'baseball_generator.js'].filter(Boolean);
+if (missing.length) $('status').innerHTML = `<span style="color:var(--err)">${missing.join(', ')} didn't load. Check your connection and that the files are in this folder.</span>`;
+else Promise.all([load(SOURCES.schema), load(SOURCES.graph)]).then(([schema, graph]) => {
+  const v = MetricValidation.create(window.ajv7.default || window.ajv7, schema).validate(graph);
+  if (v.stage !== 'ok') { $('status').innerHTML = `<span style="color:var(--err)">${esc(SOURCES.graph)} failed validation: ${esc(v.errors[0])}</span>`; return; }
+  GRAPH = graph; PREP = MetricCore.prepare(GRAPH, 'ops'); PREP_AVG = MetricCore.prepare(GRAPH, 'batting_average'); AGG = MetricAggregate.create(GRAPH);
+  $('status').innerHTML = `<span class="ok">${esc(SOURCES.graph)} passed schema and graph-rule checks</span>`;
+  $('genBtn').disabled = false; generate();
+}).catch(err => { $('status').innerHTML = `<span style="color:var(--err)">${esc(err.message)}. If you opened this from disk, run python sync_data_files.py in the folder first.</span>`; });
+
+// slash line from silver counts, computed by the same core the solver uses
+function line(counts){
+  if (!counts) return null;
+  try { const e = MetricCore.evaluate(PREP, {id: 'x', values: counts}).values, a = MetricCore.evaluate(PREP_AVG, {id: 'x', values: counts}).values;
+    return {avg: a.batting_average, obp: e.on_base_percentage, slg: e.slugging_percentage, ops: e.ops}; } catch (_) { return null; }
+}
+const total = c => Object.values(c).reduce((a, b) => a + b, 0);
+
+function generate(){
+  const from = +$('from').value, to = +$('to').value;
+  if (!(to >= from) || to - from > 9) { $('genMsg').className = 'msg err'; $('genMsg').textContent = 'Choose up to ten seasons, with the last season on or after the first.'; return; }
+  const seasons = Array.from({length: to - from + 1}, (_, i) => from + i);
+  const t0 = performance.now();
+  BRONZE = BaseballGenerator.generate({seed: +$('seed').value, seasons, teams: +$('teams').value, gamesPerTeam: +$('gpt').value});
+  totals = {batter: AGG.aggregate(BRONZE, {groupBy: ROLE_DIM.batter}).groups, pitcher: AGG.aggregate(BRONZE, {groupBy: ROLE_DIM.pitcher}).groups};
+  const ms = Math.round(performance.now() - t0);
+  $('genMsg').className = 'msg'; $('genMsg').textContent = `Generated and counted in ${ms} ms. Same seed, same data.`;
+  $('stats').innerHTML = [['Players', BRONZE.player.length], ['Games', BRONZE.game.length], ['Half-innings', BRONZE.half_inning.length],
+    ['Plate appearances', BRONZE.plate_appearance.length], ['Pitches', BRONZE.pitch.length],
+    ['Ended on the bases', BRONZE.plate_appearance.filter(p => !p.outcome).length]]
+    .map(([k, v]) => `<div><b>${v.toLocaleString()}</b>${k}</div>`).join('');
+  $('pickCard').hidden = false; chosen = null; renderPlayers(); renderChosen();
+}
+$('genBtn').onclick = generate;
+
+function renderPlayers(){
+  const q = $('find').value.trim().toLowerCase();
+  const teamName = Object.fromEntries(BRONZE.team.map(t => [t.id, t.name]));
+  const hi = new Map(BRONZE.half_inning.map(h => [h.id, h]));
+  const teamOf = {};
+  BRONZE.plate_appearance.forEach(pa => { const h = hi.get(pa.in_half_inning);
+    teamOf['batter|' + pa.batter] = teamOf['batter|' + pa.batter] || h.batting_team;
+    teamOf['pitcher|' + pa.pitcher_of_record] = teamOf['pitcher|' + pa.pitcher_of_record] || h.fielding_team; });
+  const both = new Set(Object.keys(totals.batter).filter(id => id in totals.pitcher));
+  const rows = BRONZE.player.filter(p => totals[role][p.id] && (!q || p.full_name.toLowerCase().includes(q)))
+    .sort((a, b) => total(totals[role][b.id]) - total(totals[role][a.id]));
+  $('players').innerHTML = rows.map(p => { const c = totals[role][p.id], L = line(c);
+    return `<tr data-id="${p.id}" tabindex="0" class="${chosen === p.id ? 'sel' : ''}"><td>${esc(p.full_name)}${both.has(p.id) ? ' <span class="sub">two-way</span>' : ''}</td>
+      <td>${esc(teamName[teamOf[role + '|' + p.id]] || '')}</td><td>${total(c)}</td><td>${f3(L && L.avg)}</td><td>${f3(L && L.obp)}</td><td>${f3(L && L.slg)}</td><td><b>${f3(L && L.ops)}</b></td></tr>`; }).join('');
+  [...$('players').querySelectorAll('tr')].forEach(tr => { tr.onclick = () => { chosen = tr.dataset.id; renderPlayers(); renderChosen(); };
+    tr.onkeydown = e => { if (e.key === 'Enter') tr.onclick(); }; });
+}
+const periodCounts = () => AGG.aggregate(BRONZE, {scope: {[ROLE_DIM[role]]: chosen},
+  groupBy: grain === 'month' ? 'bb:Dim_Time' : 'bb:Dim_Season', groupFormat: grain === 'month' ? 'month' : null}).groups;
+function renderChosen(){
+  ['solveBtn', 'snapBtn'].forEach(id => { $(id).disabled = !chosen; });
+  $('eventsBtn').disabled = !BRONZE;
+  if (!chosen) { $('chosen').textContent = 'Click a player.'; $('periods').innerHTML = ''; $('sample').innerHTML = ''; return; }
+  const p = BRONZE.player.find(x => x.id === chosen), snaps = periodCounts();
+  $('chosen').innerHTML = `<b>${esc(p.full_name)}</b> as ${role === 'pitcher' ? 'pitcher (what hitters did against him)' : 'hitter'}, by ${grain}: ${Object.keys(snaps).length} periods.`;
+  $('periods').innerHTML = Object.entries(snaps).map(([k, c]) => { const L = line(c);
+    return `<tr><td>${esc(k)}</td><td>${total(c)}</td><td>${f3(L && L.avg)}</td><td>${f3(L && L.obp)}</td><td>${f3(L && L.slg)}</td><td><b>${f3(L && L.ops)}</b></td></tr>`; }).join('');
+  const field = role === 'pitcher' ? 'pitcher_of_record' : 'batter';
+  const name = Object.fromEntries(BRONZE.player.map(x => [x.id, x.full_name]));
+  const hi = new Map(BRONZE.half_inning.map(h => [h.id, h])), game = new Map(BRONZE.game.map(g => [g.id, g]));
+  const pas = BRONZE.plate_appearance.filter(pa => pa[field] === chosen).slice(0, 8), ids = new Set(pas.map(pa => pa.id));
+  const byPa = {}; BRONZE.pitch.forEach(pt => { if (ids.has(pt.in_plate_appearance)) (byPa[pt.in_plate_appearance] = byPa[pt.in_plate_appearance] || []).push(pt); });
+  const cls = r => /STRIKE|FOUL/.test(r) ? 's' : /BALL/.test(r) ? 'b' : 'x';
+  $('sample').innerHTML = pas.map(pa => `<div class="pa"><b>${esc(game.get(hi.get(pa.in_half_inning).in_game).game_date)}</b> ${esc(name[pa.batter])} vs ${esc(name[pa.pitcher_of_record])}:
+    <b>${esc(pa.outcome ? pa.outcome.replace(/_/g, ' ').toLowerCase() : 'no outcome (inning ended on the bases)')}</b>
+    <div class="pitches">${(byPa[pa.id] || []).map(pt => `<span class="pt ${cls(pt.result)}">${pt.balls_before}-${pt.strikes_before} ${esc(pt.result.replace(/_/g, ' ').toLowerCase())}</span>`).join('') || '<span class="pt">no pitches</span>'}</div></div>`).join('');
+}
+document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { role = b.dataset.role;
+  document.querySelectorAll('[data-role]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); chosen = null; renderPlayers(); renderChosen(); });
+document.querySelectorAll('[data-grain]').forEach(b => b.onclick = () => { grain = b.dataset.grain;
+  document.querySelectorAll('[data-grain]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderChosen(); });
+$('find').oninput = renderPlayers;
+
+const examplesFor = () => { const p = BRONZE.player.find(x => x.id === chosen);
+  return {description: `Generated (seed ${BRONZE.seed}) and counted through the graph: ${p.full_name} as ${role === 'pitcher' ? 'pitcher, lines allowed' : 'hitter'}, by ${grain}.`,
+          snapshots: periodCounts()}; };
+const download = (obj, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'}));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+$('snapBtn').onclick = () => download(examplesFor(), `baseball_${chosen}_${role}_${grain}.examples.json`);
+$('eventsBtn').onclick = () => download(BRONZE, `baseball_bronze_seed${BRONZE.seed}.json`);
+$('solveBtn').onclick = () => {
+  sessionStorage.setItem('metricExamples:baseball', JSON.stringify(examplesFor()));
+  location.href = `solver.html?root=ops&graph=${encodeURIComponent(SOURCES.graph)}&examples=session:baseball`;
+};
+</script>
+</body>
+</html>

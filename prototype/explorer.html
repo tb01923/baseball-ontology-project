@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metric graph explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9;--panel:#ffffff;--ink:#1d2330;--muted:#5d6676;--rule:#dfe3ea;--edge:#a3abb8;--focus:#2a6fdb;
+  --up:#c2410c;--down:#1d6fd6;--ok:#1b7a4b;--warn:#9a5b00;--err:#b42318;--err-bg:#fdecea;
+  --pink-f:#FBEAF0;--pink-s:#993556;--pink-t:#72243E;
+  --gray-f:#F1EFE8;--gray-s:#5F5E5A;--gray-t:#444441;--amber-f:#FAEEDA;--amber-s:#854F0B;--amber-t:#633806;
+  --teal-f:#E1F5EE;--teal-s:#0F6E56;--teal-t:#085041;
+  --purp-f:#EEEDFE;--purp-s:#534AB7;--purp-t:#3C3489;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12151a;--panel:#1a1e25;--ink:#e6e8ec;--muted:#a1a9b6;--rule:#2b313b;--edge:#5f6876;--focus:#7fb2ee;
+  --up:#f0915a;--down:#7fb2ee;--ok:#5fcf98;--warn:#f2b04a;--err:#ff8a80;--err-bg:#3a1714;
+  --pink-f:#4b1a2b;--pink-s:#ED93B1;--pink-t:#FBEAF0;
+  --gray-f:#2f2f2c;--gray-s:#B4B2A9;--gray-t:#F1EFE8;--amber-f:#4a2c05;--amber-s:#EF9F27;--amber-t:#FAEEDA;
+  --teal-f:#0a3d32;--teal-s:#5DCAA5;--teal-t:#E1F5EE;
+  --purp-f:#2c2766;--purp-s:#AFA9EC;--purp-t:#EEEDFE;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:12px 20px;border-bottom:1px solid var(--rule);background:var(--panel)}
+h1{font-size:17px;font-weight:600;margin:0}
+.sub{font-size:13px;color:var(--muted)}
+.status{font-size:13px;display:flex;align-items:center;gap:8px;margin-top:3px}
+.status .ok{color:var(--ok);font-weight:600}.status .bad{color:var(--err);font-weight:600}
+.linkbtn{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--warn);text-decoration:underline;cursor:pointer}
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input[type=search]{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:210px}
+.btn{font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+input:focus-visible,.btn:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:12px;border-radius:3px;border:1.5px solid}
+.sw.pink{background:var(--pink-f);border-color:var(--pink-s)}.sw.gray{background:var(--gray-f);border-color:var(--gray-s)}.sw.amber{background:var(--amber-f);border-color:var(--amber-s)}.sw.teal{background:var(--teal-f);border-color:var(--teal-s)}
+.sw.purp{background:var(--purp-f);border-color:var(--purp-s)}.sw.prop{background:transparent;border-style:dashed;border-color:var(--muted)}
+.ln{width:22px;height:0;border-top:1.5px solid var(--edge)}.ln.den{border-top-style:dashed}.ln.rel{border-top-style:dashed;border-top-width:1px}.ln.neg{border-top-style:dotted;border-top-width:2px}
+#stage{position:relative;overflow:hidden}
+svg{width:100%;height:100%;display:block;cursor:grab}svg:active{cursor:grabbing}
+.layer-label{font-size:12px;fill:var(--muted)}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.2px;transition:opacity .15s,stroke .15s}
+.edge.den{stroke-dasharray:5 4}.edge.neg{stroke-dasharray:1.5 3;stroke-width:1.8px}
+.node rect{stroke-width:1.2px;transition:opacity .15s}
+.node text{font-size:12.5px;font-weight:500;dominant-baseline:central;text-anchor:middle;pointer-events:none}
+.node{cursor:pointer;outline:none}
+.node.count rect{fill:var(--pink-f);stroke:var(--pink-s)}.node.count text{fill:var(--pink-t)}
+.node.entity rect{fill:var(--gray-f);stroke:var(--gray-s)}.node.entity text{fill:var(--gray-t)}
+.node.event rect{fill:var(--amber-f);stroke:var(--amber-s)}.node.event text{fill:var(--amber-t)}
+.edge.rel{stroke-dasharray:3 3;stroke-width:1px}
+.node.base_measure rect{fill:var(--teal-f);stroke:var(--teal-s)}.node.base_measure text{fill:var(--teal-t)}
+.node.derived_ratio rect{fill:var(--purp-f);stroke:var(--purp-s)}.node.derived_ratio text{fill:var(--purp-t)}
+.node.proposed rect{stroke-dasharray:4 3}
+.node:focus-visible rect{stroke:var(--focus);stroke-width:2.5px}
+.node.sel rect{stroke-width:2.6px}.node.match rect{stroke:var(--focus);stroke-width:2.4px}
+.dim .node:not(.lit){opacity:.18}.dim .edge:not(.lit-up):not(.lit-down){opacity:.08}
+.edge.lit-up{stroke:var(--up);stroke-width:1.8px;opacity:1}.edge.lit-down{stroke:var(--down);stroke-width:1.8px;opacity:1}
+#arrow path{fill:var(--edge)}#arrow-up path{fill:var(--up)}#arrow-down path{fill:var(--down)}
+aside{width:0;overflow:hidden;background:var(--panel);border-left:1px solid var(--rule);transition:width .2s}
+aside.open{width:380px;overflow:auto}
+.pin{padding:18px 20px 28px;width:380px}
+.pin h2{font-size:20px;font-weight:600;margin:4px 0 2px;line-height:1.25}
+.kind{font-size:13px;color:var(--muted);margin:0 0 14px}
+.close{float:right}
+a.btn{display:inline-block;text-decoration:none;margin:0 0 12px}
+dl{margin:0 0 4px;display:grid;grid-template-columns:104px 1fr;gap:7px 12px;font-size:13.5px}
+dt{color:var(--muted);overflow-wrap:anywhere}dd{margin:0;word-break:break-word}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.note{font-size:13.5px;line-height:1.5;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;margin:14px 0 0}
+.prop-flag{display:inline-block;font-size:12px;border:1px dashed var(--muted);color:var(--muted);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+h3{font-size:14px;font-weight:600;margin:20px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--pink-s);background:var(--pink-f);color:var(--pink-t)}
+.tag.metric{border-color:var(--purp-s);background:var(--purp-f);color:var(--purp-t)}
+.tag.off{border-style:dashed;border-color:var(--rule);background:transparent;color:var(--muted);text-decoration:line-through}
+.dimnote{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.dimnote li{margin:2px 0}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;justify-content:space-between;gap:10px;font:inherit;font-size:13.5px;text-align:left;padding:7px 10px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--muted)}.chip:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.chip .r{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.empty{font-size:13.5px;color:var(--muted)}
+.trace{font-size:12.5px;color:var(--muted);margin:-6px 0 14px}.trace .u{color:var(--up)}.trace .d{color:var(--down)}
+.report{max-width:820px;margin:40px auto;padding:0 24px;overflow:auto;height:100%}
+.report h2{font-size:22px;margin:0 0 6px}.report p{font-size:15px;line-height:1.55;max-width:70ch}
+.report ol{font-size:13.5px;line-height:1.5;background:var(--err-bg);border:1px solid var(--err);border-radius:8px;padding:14px 18px 14px 38px}
+.report ol li{margin:4px 0;word-break:break-word}
+.report ol.warn{background:var(--panel);border-color:var(--rule)}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  aside{width:100%!important;max-height:0;border-left:0;border-top:1px solid var(--rule);transition:max-height .2s}
+  aside.open{max-height:55vh}.pin{width:100%}.tools{margin-left:0;width:100%}.tools input[type=search]{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div>
+    <h1 id="gtitle">Metric graph</h1>
+    <div class="sub" id="meta"></div>
+    <div class="status" id="status" aria-live="polite"></div>
+  </div>
+  <div class="legend" aria-label="Legend">
+    <span><i class="sw gray"></i>Entity</span><span><i class="sw amber"></i>Event</span><span><i class="sw pink"></i>Count</span>
+    <span><i class="sw teal"></i>Base measure</span><span><i class="sw purp"></i>Derived ratio</span><span><i class="sw prop"></i>Proposed</span>
+    <span><i class="ln rel"></i>Relationship</span><span><i class="ln"></i>Feeds into</span><span><i class="ln den"></i>Denominator</span><span><i class="ln neg"></i>Subtracted</span>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Find a node" autocomplete="off" aria-label="Find a node">
+    <button class="btn" id="loadBtn">Load graph JSON</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div id="stage"></div>
+<aside id="panel" aria-live="polite"></aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ajv/8.17.1/ajv7.bundle.min.js"></script>
+<script src="metric_validation.js"></script>
+<script>
+// Validation lives in metric_validation.js; the loaded schema decides what is valid.
+let validator = null;
+function initAjv(){ validator = MetricValidation.create(window.ajv7.default || window.ajv7, SCHEMA); }
+function validateDocument(doc){ return validator.validate(doc); }
+
+let SCHEMA = null;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KIND = {entity:'Entity (bronze)', event:'Event (bronze)', count:'Count (silver)', scalar_field:'Scalar field', base_measure:'Base measure (gold)', derived_ratio:'Derived ratio (gold)'};
+let controller = null;
+// ---- Everything is read at run time; nothing is embedded. Override any file with ?graph=, ?schema= or ?examples=.
+const PARAMS = new URLSearchParams(location.search);
+const SOURCES = {
+  graph: PARAMS.get('graph') || 'baseball_graph.json',
+  schema: PARAMS.get('schema') || 'metric_graph.schema.json',
+  examples: PARAMS.get('examples') || 'baseball.examples.json',
+};
+const CARRY = ['graph', 'schema', 'examples'].filter(k => PARAMS.has(k)).map(k => `&${k}=${encodeURIComponent(PARAMS.get(k))}`).join('');
+async function loadJSON(url){
+  let r;
+  try { r = await fetch(url, {cache: 'no-cache'}); }
+  catch (err) { throw new Error(`couldn't read ${url} (${err.message})`); }
+  if (!r.ok) throw new Error(`couldn't read ${url} (HTTP ${r.status})`);
+  try { return await r.json(); } catch (err) { throw new Error(`${url} isn't valid JSON (${err.message})`); }
+}
+// When the page is opened from disk, fetch() can't read neighbouring files. The fallback lets the user
+// pick the JSON files instead; they're kept for this browser tab so the other page doesn't ask again.
+const STORE_KEY = 'metricGraphFiles';
+// Opened from disk: browsers block reading .json, so load the script copy X.json.js written by sync_data_files.py.
+const baseName = p => p.split(/[\\/]/).pop();
+function loadScript(src){
+  return new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src;
+    s.onload = resolve; s.onerror = () => reject(new Error(`couldn't read ${src}`)); document.head.appendChild(s); });
+}
+async function loadScriptCopy(path){
+  await loadScript(path + '.js');
+  const doc = (window.METRIC_FILES || {})[baseName(path)];
+  if (!doc) throw new Error(`${path}.js didn't provide ${baseName(path)}`);
+  return doc;
+}
+async function loadSources(){
+  const get = location.protocol === 'file:' ? loadScriptCopy : loadJSON;
+  try {
+    const [schema, graph] = await Promise.all([get(SOURCES.schema), get(SOURCES.graph)]);
+    // examples=session:<name> reads snapshots handed over in this tab (for example by baseball_data.html)
+    const examples = SOURCES.examples.startsWith('session:')
+      ? (() => { try { return JSON.parse(sessionStorage.getItem('metricExamples:' + SOURCES.examples.slice(8)) || 'null'); } catch (_) { return null; } })()
+      : await get(SOURCES.examples).catch(() => null);
+    return {schema, graph, examples, label: SOURCES.graph};
+  } catch (err) {
+    let saved = null; try { saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null'); } catch (_) {}
+    if (saved && saved.schema && saved.graph) return {...saved, label: saved.label || 'chosen files'};
+    throw err;
+  }
+}
+function classify(doc){
+  if (doc && (doc.$schema || doc.definitions)) return 'schema';
+  if (doc && Array.isArray(doc.nodes) && Array.isArray(doc.edges)) return 'graph';
+  if (doc && doc.snapshots) return 'examples';
+  return null;
+}
+function loadFailed(target, err, onReady){
+  const fromDisk = location.protocol === 'file:';
+  const page = esc(location.pathname.split('/').pop()) + esc(location.search);
+  target.innerHTML = `<div class="report"><h2>The graph files couldn't be loaded</h2><p>${esc(err.message)}.</p>
+    ${fromDisk ? `<p>This page was opened from disk, so it reads the <code>.json.js</code> copy of each data file in the same folder. If those are missing, run <code>python sync_data_files.py</code> in the folder (it writes them from the <code>.json</code> files), then reload. You can also:</p>
+      <p><button class="btn" id="pickBtn">Choose the JSON files</button> <span class="sub">Select <code>${esc(SOURCES.schema)}</code>, <code>${esc(SOURCES.graph)}</code> and, optionally, <code>${esc(SOURCES.examples)}</code>. They're remembered for this tab.</span></p>
+      <p>or serve the folder: run <code>python -m http.server 8000</code> in the folder with these files, then open <code>http://localhost:8000/${page}</code>.</p>
+      <input type="file" id="pickInput" accept=".json,application/json" multiple hidden>
+      <p class="sub" id="pickMsg" aria-live="polite"></p>`
+    : `<p>Check that the file exists next to this page, or pass its location with <code>?graph=</code> or <code>?schema=</code>.</p>`}</div>`;
+  if (!fromDisk || !onReady) return;
+  const input = target.querySelector('#pickInput');
+  target.querySelector('#pickBtn').onclick = () => input.click();
+  input.onchange = async () => {
+    const found = {}, problems = [];
+    for (const f of input.files) {
+      try { const doc = JSON.parse(await f.text()); const kind = classify(doc);
+        if (kind) found[kind] = doc; else problems.push(`${f.name} isn't a schema, graph or examples file`); }
+      catch (e) { problems.push(`${f.name} isn't valid JSON`); }
+    }
+    const missing = ['schema', 'graph'].filter(k => !found[k]);
+    if (missing.length) { target.querySelector('#pickMsg').textContent =
+      [...problems, `Still needed: the ${missing.join(' and the ')} file.`].join(' '); return; }
+    const bundle = {schema: found.schema, graph: found.graph, examples: found.examples || null, label: 'chosen files'};
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(bundle)); } catch (_) {}
+    onReady(bundle);
+  };
+}
+
+
+// ------------------------------------------------------------ validation gate
+function annotate(msg, doc){
+  return msg.replace(/^\/nodes\/(\d+)/, (m, i) => doc.nodes && doc.nodes[i] && doc.nodes[i].id ? `${m} (${doc.nodes[i].id})` : m)
+            .replace(/^\/edges\/(\d+)/, (m, i) => doc.edges && doc.edges[i] ? `${m} (${doc.edges[i].from} → ${doc.edges[i].to})` : m);
+}
+function open(doc, sourceName){
+  if (controller) controller.abort();
+  controller = new AbortController();
+  const panel = document.getElementById('panel'); panel.classList.remove('open'); panel.innerHTML = '';
+  const stage = document.getElementById('stage'); stage.innerHTML = '';
+  const status = document.getElementById('status');
+  let result;
+  try { result = validateDocument(doc); }
+  catch (err) { result = {stage: 'schema', errors: [`Validator stopped: ${err.message}`], warnings: []}; }
+  if (result.stage !== 'ok') {
+    document.getElementById('meta').textContent = sourceName;
+    status.innerHTML = `<span class="bad">Not shown: ${result.errors.length} ${result.stage === 'schema' ? 'schema' : 'graph rule'} error${result.errors.length > 1 ? 's' : ''}</span>`;
+    const shown = result.errors.slice(0, 60);
+    stage.innerHTML = `<div class="report"><h2>This graph can't be shown yet</h2>
+      <p>${result.stage === 'schema'
+        ? 'It doesn\'t match ${esc(SOURCES.schema)}. Fix the fields below and load it again.'
+        : 'It matches the schema, but breaks rules the schema can\'t express, such as edges that point to missing nodes or ratios without exactly one numerator and one denominator.'}</p>
+      <ol>${shown.map(m => `<li><code>${esc(annotate(m, doc))}</code></li>`).join('')}</ol>
+      ${result.errors.length > shown.length ? `<p>${result.errors.length - shown.length} more not listed.</p>` : ''}</div>`;
+    return;
+  }
+  const w = result.warnings;
+  status.innerHTML = `<span class="ok">Schema and graph rules passed</span>` +
+    (w.length ? `<button class="linkbtn" id="warnBtn">${w.length} warning${w.length > 1 ? 's' : ''}</button>` : '');
+  if (w.length) document.getElementById('warnBtn').onclick = () => showWarnings(w);
+  render(doc, controller.signal);
+}
+function showWarnings(w){
+  const panel = document.getElementById('panel');
+  panel.innerHTML = `<div class="pin"><button class="btn close" id="close">Close</button><h2>Warnings</h2>
+    <p class="kind">These don't stop the graph from loading.</p>
+    <ol class="dimnote">${w.map(m => `<li>${esc(m)}</li>`).join('')}</ol></div>`;
+  document.getElementById('close').onclick = () => { panel.classList.remove('open'); };
+  panel.classList.add('open');
+}
+document.getElementById('loadBtn').onclick = () => document.getElementById('file').click();
+document.getElementById('file').onchange = ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    let doc;
+    try { doc = JSON.parse(r.result); }
+    catch (err) {
+      if (controller) controller.abort();
+      document.getElementById('status').innerHTML = `<span class="bad">Not shown: the file isn't valid JSON</span>`;
+      document.getElementById('stage').innerHTML = `<div class="report"><h2>This file isn't valid JSON</h2><p>${esc(f.name)}: ${esc(err.message)}</p></div>`;
+      return;
+    }
+    open(doc, f.name);
+  };
+  r.readAsText(f); ev.target.value = '';
+};
+
+// ------------------------------------------------------------ render (only runs on a valid graph)
+const edgeWord = e => (e.sign === -1 ? 'subtracted' : 'added') + (e.weight !== undefined && e.weight !== 1 ? ` × ${e.weight}` : '');
+function render(GRAPH, signal){
+  document.getElementById('gtitle').textContent = GRAPH.title || GRAPH.graph_id;
+  document.title = `${GRAPH.title || GRAPH.graph_id} explorer`;
+  const byId = new Map(GRAPH.nodes.map(n => [n.id, n]));
+  // Layout and lineage follow the data: a relationship (plate appearance -> its batter) is drawn from the referenced
+  // record to the referring one, so entities sit at the far left and the graph reads bronze -> silver -> gold.
+  const FLOW = GRAPH.edges.map((e, i) => 'relationship' in e ? {...e, from: e.to, to: e.from, i, rel: e} : {...e, i});
+  const inE = new Map(GRAPH.nodes.map(n => [n.id, []])), outE = new Map(GRAPH.nodes.map(n => [n.id, []]));
+  FLOW.forEach(e => { inE.get(e.to).push(e); outE.get(e.from).push(e); });
+  document.getElementById('meta').textContent =
+    `${GRAPH.graph_id} version ${GRAPH.version}: ${GRAPH.nodes.length} nodes, ${GRAPH.edges.length} edges. Read left to right: bronze records, silver counts, gold metrics.`;
+
+  const depth = new Map();
+  const dep = id => { if (depth.has(id)) return depth.get(id); const ch = inE.get(id);
+    const d = ch.length ? 1 + Math.max(...ch.map(e => dep(e.from))) : 0; depth.set(id, d); return d; };
+  GRAPH.nodes.forEach(n => dep(n.id));
+  const L = Math.max(...depth.values()) + 1;
+  const layers = Array.from({length: L}, () => []);
+  GRAPH.nodes.forEach(n => layers[depth.get(n.id)].push(n.id));
+  const pos = new Map();
+  const setPos = () => layers.forEach(l => l.forEach((id, i) => pos.set(id, i / Math.max(1, l.length - 1))));
+  setPos();
+  const bary = (id, dir) => { const nb = dir === 'down' ? inE.get(id).map(e => e.from) : outE.get(id).map(e => e.to);
+    return nb.length ? nb.reduce((s, x) => s + pos.get(x), 0) / nb.length : pos.get(id); };
+  for (let it = 0; it < 12; it++) {
+    for (let l = 1; l < L; l++) { layers[l].sort((a, b) => bary(a, 'down') - bary(b, 'down')); setPos(); }
+    for (let l = L - 2; l >= 0; l--) { layers[l].sort((a, b) => bary(a, 'up') - bary(b, 'up')); setPos(); }
+  }
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = '500 12.5px "IBM Plex Sans", system-ui, sans-serif';
+  const W = id => Math.max(96, Math.ceil(ctx.measureText(byId.get(id).label).width) + 26);
+  const H = 30, VGAP = 14, HGAP = 110, TOP = 60, STEP = H + VGAP;
+  const colW = layers.map(l => Math.max(...l.map(W)));
+  const colX = []; let x = 40; colW.forEach((w, i) => { colX[i] = x; x += w + HGAP; });
+  const tallest = Math.max(...layers.map(l => l.length)) * STEP;
+  const yc = new Map();
+  layers.forEach(l => l.forEach((id, i) => yc.set(id, TOP + (l.length === 1 ? tallest / 2 : i * (tallest - STEP) / (l.length - 1)))));
+  const nbrs = id => inE.get(id).map(e => e.from).concat(outE.get(id).map(e => e.to));
+  for (let it = 0; it < 40; it++) layers.forEach(l => {
+    l.forEach(id => { const nb = nbrs(id); if (nb.length) { const m = nb.reduce((s, v) => s + yc.get(v), 0) / nb.length; yc.set(id, 0.5 * yc.get(id) + 0.5 * m); } });
+    for (let i = 1; i < l.length; i++) if (yc.get(l[i]) < yc.get(l[i - 1]) + STEP) yc.set(l[i], yc.get(l[i - 1]) + STEP);
+    const over = yc.get(l[l.length - 1]) - (TOP + tallest - STEP); if (over > 0) l.forEach(id => yc.set(id, yc.get(id) - over));
+    for (let i = l.length - 2; i >= 0; i--) if (yc.get(l[i]) > yc.get(l[i + 1]) - STEP) yc.set(l[i], yc.get(l[i + 1]) - STEP);
+    if (yc.get(l[0]) < TOP) { const d = TOP - yc.get(l[0]); l.forEach(id => yc.set(id, yc.get(id) + d)); }
+  });
+  const geo = new Map();
+  layers.forEach((l, li) => l.forEach(id => geo.set(id, {x: colX[li] + (colW[li] - W(id)) / 2, y: yc.get(id), w: W(id), h: H})));
+  const totalW = x - HGAP + 40, totalH = tallest + 100;
+
+  const svg = d3.select('#stage').append('svg').attr('role', 'img')
+    .attr('aria-label', 'Directed graph from bronze entities and events through silver counts to gold measures and rates. Tab to a node and press Enter for details.');
+  const defs = svg.append('defs');
+  ['arrow', 'arrow-up', 'arrow-down'].forEach(id => defs.append('marker').attr('id', id).attr('viewBox', '0 0 10 10')
+    .attr('refX', 9).attr('refY', 5).attr('markerWidth', 7).attr('markerHeight', 7).attr('orient', 'auto')
+    .append('path').attr('d', 'M0 1L10 5L0 9Z'));
+  const root = svg.append('g');
+  const zoom = d3.zoom().scaleExtent([0.3, 2.5]).on('zoom', ev => root.attr('transform', ev.transform));
+  svg.call(zoom).on('dblclick.zoom', null);
+  const GROUP = {entity: 'Bronze entities', event: 'Bronze events', count: 'Silver counts', scalar_field: 'Scalar fields', base_measure: 'Gold measures', derived_ratio: 'Gold rates'};
+  const groupOf = l => [...new Set(layers[l].map(id => GROUP[byId.get(id).kind]))].join(' and ');
+  const layerName = l => (l > 0 && groupOf(l) === groupOf(l - 1)) ? '' : groupOf(l);   // label only where the group changes
+  root.append('g').selectAll('text').data(d3.range(L)).join('text').attr('class', 'layer-label')
+    .attr('x', l => colX[l] + colW[l] / 2).attr('y', 36).attr('text-anchor', 'middle').text(layerName);
+  const path = e => { const a = geo.get(e.from), b = geo.get(e.to);
+    const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x - 2, y2 = b.y + b.h / 2, m = (x2 - x1) * 0.5;
+    return `M${x1},${y1} C${x1 + m},${y1} ${x2 - m},${y2} ${x2},${y2}`; };
+  const edges = root.append('g').selectAll('path').data(FLOW).join('path')
+    .attr('class', e => 'edge' + (e.rel ? ' rel' : '') + (e.role === 'denominator' ? ' den' : '') + (e.sign === -1 ? ' neg' : ''))
+    .attr('d', path).attr('marker-end', e => e.rel ? null : 'url(#arrow)');
+  edges.append('title').text(e => e.rel ? `${byId.get(e.rel.from).label} → ${byId.get(e.rel.to).label} (${e.rel.relationship})`
+    : `${byId.get(e.from).label} → ${byId.get(e.to).label}` + (e.role ? ` (${e.role})` : e.aggregation ? ' (counted)' : ` (${edgeWord(e)})`));
+  const nodes = root.append('g').selectAll('g').data(GRAPH.nodes).join('g')
+    .attr('class', n => `node ${n.kind}` + (n.ontology_status === 'proposed' ? ' proposed' : ''))
+    .attr('transform', n => `translate(${geo.get(n.id).x},${geo.get(n.id).y})`)
+    .attr('tabindex', 0).attr('role', 'button').attr('aria-label', n => `${n.label}, ${KIND[n.kind]}`)
+    .on('click', (ev, n) => { ev.stopPropagation(); select(n.id); centerOn(n.id); })
+    .on('keydown', (ev, n) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); centerOn(n.id); } });
+  nodes.append('rect').attr('width', n => geo.get(n.id).w).attr('height', H).attr('rx', 6);
+  nodes.append('text').attr('x', n => geo.get(n.id).w / 2).attr('y', H / 2).text(n => n.label);
+  svg.on('click', () => select(null));
+
+  function fit(){ const r = document.getElementById('stage').getBoundingClientRect();
+    const k = Math.min(r.width / totalW, r.height / totalH, 1.15);
+    svg.call(zoom.transform, d3.zoomIdentity.translate((r.width - totalW * k) / 2, (r.height - totalH * k) / 2).scale(k)); }
+  fit();
+  addEventListener('resize', () => { if (!current) fit(); }, {signal});
+
+  const walk = (id, edgesOf, next) => { const seen = new Set(), es = new Set(), st = [id];
+    while (st.length) { const u = st.pop(); edgesOf.get(u).forEach(e => { es.add(e.i); const v = next(e); if (!seen.has(v)) { seen.add(v); st.push(v); } }); }
+    return {nodes: seen, edges: es}; };
+
+  // dimensions: events declare them as paths; a count has its event's; a metric has those shared by all events under it
+  const DL = GRAPH.dimension_labels;
+  const ALLD = Object.keys(DL);
+  const dimName = d => DL[d] || d;
+  const eventDims = ev => (ev.dimensions || []).map(d => d.iri);
+  function dimInfo(n){
+    if (n.kind === 'entity') return null;
+    if (n.kind === 'event') return {have: eventDims(n), missing: ALLD.filter(d => !eventDims(n).includes(d)).map(d => ({d, by: [n.id]}))};
+    const events = n.kind === 'count' ? [n.of]
+      : [...new Set([...walk(n.id, inE, e => e.from).nodes].filter(v => byId.get(v).kind === 'count').map(v => byId.get(v).of))];
+    const have = ALLD.filter(d => events.every(ev => eventDims(byId.get(ev)).includes(d)));
+    return {have, missing: ALLD.filter(d => !have.includes(d)).map(d => ({d, by: events.filter(ev => !eventDims(byId.get(ev)).includes(d))}))};
+  }
+
+  let current = null;
+  function select(id){
+    current = id;
+    const panel = document.getElementById('panel');
+    svg.classed('dim', !!id);
+    nodes.classed('sel', n => n.id === id).classed('lit', false);
+    edges.classed('lit-up', false).classed('lit-down', false).attr('marker-end', e => e.rel ? null : 'url(#arrow)');
+    if (!id) { panel.classList.remove('open'); panel.innerHTML = ''; return; }
+    const up = walk(id, inE, e => e.from), down = walk(id, outE, e => e.to);
+    nodes.classed('lit', n => n.id === id || up.nodes.has(n.id) || down.nodes.has(n.id));
+    edges.classed('lit-up', e => up.edges.has(e.i)).classed('lit-down', e => down.edges.has(e.i))
+      .attr('marker-end', e => e.rel ? null : up.edges.has(e.i) ? 'url(#arrow-up)' : down.edges.has(e.i) ? 'url(#arrow-down)' : 'url(#arrow)');
+    renderPanel(byId.get(id), up, down);
+    panel.classList.add('open');
+  }
+
+  function renderPanel(n, up, down){
+    const fmtWhere = w => Object.entries(w).map(([k, v]) => `${k} = ${Array.isArray(v) ? v.join(' or ') : v === null ? 'null' : v}`).join(' and ');
+    const rows = [
+      ['Id', `<code>${esc(n.id)}</code>`], ['IRI', `<code>${esc(n.iri)}</code>`],
+      n.grain && ['Grain', esc(n.grain)],
+      n.kind === 'count' && ['Counts', `${esc(byId.get(n.of).label)} records where <code>${esc(fmtWhere(n.where))}</code>`],
+      n.operator && n.kind !== 'count' && ['Operator', n.operator === 'SUM' ? 'Sum of inputs' : 'Ratio of two inputs'],
+      n.formula && ['Formula', `<code>${esc(n.formula)}</code>`],
+      n.unit && ['Unit', esc(n.unit)],
+      ['Ontology', n.ontology_status === 'proposed' ? 'Proposed addition' : 'In the ontology'],
+    ].filter(Boolean);
+    const attrsHtml = n.attributes ? `<h3>Attributes</h3>${n.attributes.length ? `<dl>${n.attributes.map(a => `<dt><code>${esc(a.name)}</code></dt><dd>${esc(a.type)}${a.nullable ? ', may be null' : ''}${a.values ? `: ${a.values.map(v => esc(v)).join(', ')}` : ''}${a.note ? `<div class="dimnote">${esc(a.note)}</div>` : ''}</dd>`).join('')}</dl>` : '<p class="empty">None.</p>'}` : '';
+    const di = dimInfo(n);
+    const dimHtml = !di ? '' : n.kind === 'event'
+      ? `<h3>Dimensions (paths from each record)</h3><dl>${n.dimensions.map(d => `<dt>${esc(dimName(d.iri))}</dt><dd><code>${esc(d.path)}</code></dd>`).join('')}</dl>`
+      : `<h3>Dimensions it can be sliced by</h3>
+      <div class="tags">${di.have.map(d => `<span class="tag metric">${esc(dimName(d))}</span>`).join('')}
+        ${di.missing.map(m => `<span class="tag off" title="Not available">${esc(dimName(m.d))}</span>`).join('')}</div>
+      ${di.missing.length ? `<ul class="dimnote">${di.missing.map(m => `<li>Not by ${esc(dimName(m.d).toLowerCase())}: ${m.by.map(v => esc(byId.get(v).label)).join(', ')} doesn't carry it</li>`).join('')}</ul>` : ''}`;
+    const chip = (id, r) => `<button class="chip" data-id="${esc(id)}"><span>${esc(byId.get(id).label)}</span><span class="r">${esc(r)}</span></button>`;
+    const list = (title, items, empty) => `<h3>${title}</h3><div class="chips">${items.length ? items.join('') : `<p class="empty">${empty}</p>`}</div>`;
+    const refersTo = GRAPH.edges.filter(e => e.relationship && e.from === n.id).map(e => chip(e.to, e.relationship));
+    const referredBy = GRAPH.edges.filter(e => e.relationship && e.to === n.id).map(e => chip(e.from, `its ${e.relationship}`));
+    const counted = GRAPH.edges.filter(e => e.aggregation && e.from === n.id).map(e => chip(e.to, fmtWhere(byId.get(e.to).where)));
+    const numIn = GRAPH.edges.filter(e => (e.sign !== undefined || e.role) && e.to === n.id).map(e => chip(e.from, e.role || edgeWord(e)));
+    const numOut = GRAPH.edges.filter(e => (e.sign !== undefined || e.role) && e.from === n.id).map(e => chip(e.to, e.role ? `as ${e.role}` : edgeWord(e)));
+    let sections = '';
+    if (n.kind === 'entity' || n.kind === 'event') {
+      sections = list('Refers to', refersTo, 'Nothing.') + list('Referred to by', referredBy, 'Nothing refers to these records.');
+      if (n.kind === 'event') sections += list('Counted by', counted, 'Nothing counts these records yet.');
+    } else if (n.kind === 'count') {
+      sections = list('Counts records of', [chip(n.of, fmtWhere(n.where))], '') + list('Feeds into', numOut, 'Nothing uses this count yet.');
+    } else {
+      sections = list('Built from', numIn, 'Nothing.') + list('Feeds into', numOut, 'Nothing. This is a top-level metric.');
+    }
+    const solvable = n.kind === 'base_measure' || n.kind === 'derived_ratio';
+    document.getElementById('panel').innerHTML = `<div class="pin">
+      <button class="btn close" id="close">Close</button>
+      <h2>${esc(n.label)}${n.ontology_status === 'proposed' ? '<span class="prop-flag">Proposed</span>' : ''}</h2>
+      <p class="kind">${KIND[n.kind]}</p>
+      ${solvable ? `<p><a class="btn" href="solver.html?root=${encodeURIComponent(n.id)}${CARRY}">Solve ${esc(n.label)}</a></p>` : ''}
+      <p class="trace"><b class="u">${up.nodes.size}</b> upstream (orange), <b class="d">${down.nodes.size}</b> downstream (blue)</p>
+      <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      ${n.note ? `<div class="note">${esc(n.note)}</div>` : ''}
+      ${attrsHtml}${dimHtml}${sections}
+    </div>`;
+    document.getElementById('close').onclick = () => select(null);
+    document.querySelectorAll('.chip').forEach(b => b.onclick = () => { select(b.dataset.id); centerOn(b.dataset.id); });
+  }
+  function centerOn(id){ const g = geo.get(id), r = document.getElementById('stage').getBoundingClientRect();
+    const k = d3.zoomTransform(svg.node()).k;
+    svg.transition().duration(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350)
+      .call(zoom.transform, d3.zoomIdentity.translate(r.width / 2 - (g.x + g.w / 2) * k, r.height / 2 - (g.y + g.h / 2) * k).scale(k)); }
+
+  const q = document.getElementById('q'); q.value = '';
+  q.addEventListener('input', () => { const s = q.value.trim().toLowerCase();
+    nodes.classed('match', n => s && (n.label.toLowerCase().includes(s) || n.id.includes(s))); }, {signal});
+  q.addEventListener('keydown', ev => { if (ev.key !== 'Enter') return; const s = q.value.trim().toLowerCase(); if (!s) return;
+    const hit = GRAPH.nodes.find(n => n.label.toLowerCase().includes(s) || n.id.includes(s));
+    if (hit) { select(hit.id); centerOn(hit.id); } }, {signal});
+  addEventListener('keydown', ev => { if (ev.key === 'Escape') select(null); }, {signal});
+}
+
+const missing = [typeof d3 === 'undefined' && 'D3', typeof window.ajv7 === 'undefined' && 'ajv', typeof MetricValidation === 'undefined' && 'metric_validation.js'].filter(Boolean);
+if (missing.length) {
+  document.getElementById('stage').innerHTML = `<div class="report"><h2>${missing.join(' and ')} didn't load</h2><p>This page loads D3 and ajv from cdnjs.cloudflare.com. Check your internet connection, then reload. Nothing is shown until the graph can be validated.</p></div>`;
+} else {
+  document.getElementById('status').textContent = 'Loading the schema and graph…';
+  const ready = ({schema, graph, label}) => { SCHEMA = schema; initAjv(); open(graph, label); };
+  loadSources().then(ready)
+    .catch(err => { document.getElementById('status').innerHTML = '<span class="bad">Not shown: files not loaded</span>'; loadFailed(document.getElementById('stage'), err, ready); });
+}
+</script>
+</body>
+</html>

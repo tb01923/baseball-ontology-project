@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metric solver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9;--panel:#ffffff;--ink:#1d2330;--muted:#5d6676;--rule:#dfe3ea;--edge:#a3abb8;--focus:#2a6fdb;
+  --upc:#c2382f;--downc:#1d6fd6;--ok:#1b7a4b;--warn:#9a5b00;--err:#b42318;--err-bg:#fdecea;
+  --pink-f:#FBEAF0;--pink-s:#993556;--pink-t:#72243E;--teal-f:#E1F5EE;--teal-s:#0F6E56;--teal-t:#085041;
+  --purp-f:#EEEDFE;--purp-s:#534AB7;--purp-t:#3C3489;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12151a;--panel:#1a1e25;--ink:#e6e8ec;--muted:#a1a9b6;--rule:#2b313b;--edge:#5f6876;--focus:#7fb2ee;
+  --upc:#ff8a80;--downc:#7fb2ee;--ok:#5fcf98;--warn:#f2b04a;--err:#ff8a80;--err-bg:#3a1714;
+  --pink-f:#4b1a2b;--pink-s:#ED93B1;--pink-t:#FBEAF0;--teal-f:#0a3d32;--teal-s:#5DCAA5;--teal-t:#E1F5EE;
+  --purp-f:#2c2766;--purp-s:#AFA9EC;--purp-t:#EEEDFE;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:12px 20px;border-bottom:1px solid var(--rule);background:var(--panel)}
+h1{font-size:18px;font-weight:600;margin:0}
+.sub{font-size:13px;color:var(--muted)}
+.status{font-size:13px;margin-top:3px}.status .ok{color:var(--ok);font-weight:600}.status .bad{color:var(--err);font-weight:600}
+header a{margin-left:auto;font-size:13.5px;color:var(--focus)}
+.layout{display:grid;grid-template-columns:400px 1fr;min-height:calc(100vh - 70px)}
+.steps{background:var(--panel);border-right:1px solid var(--rule);padding:18px 20px 40px;overflow:auto}
+.step{margin:0 0 26px}
+.step h2{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+.step h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:12.5px;flex:none}
+.step.locked{opacity:.45;pointer-events:none}
+.solvers{display:grid;gap:8px}
+.solver{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;background:var(--bg)}
+.solver:hover{border-color:var(--muted)}
+.solver input{grid-row:1/3;margin-top:3px}
+.solver b{font-size:14px;font-weight:600}.solver span{font-size:13px;color:var(--muted)}
+.solver:has(input:checked){border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
+label.f{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
+input[type=text],input[type=number],select{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,.solver:focus-within{outline:2px solid var(--focus);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.periods{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
+.btn{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:600}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tablewrap{overflow:auto;border:1px solid var(--rule);border-radius:8px;max-height:52vh}
+table.inputs{border-collapse:collapse;font-size:13px;width:100%}
+table.inputs th,table.inputs td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+table.inputs th{position:sticky;top:0;background:var(--panel);font-weight:600;z-index:1}
+table.inputs td.lbl{min-width:150px}table.inputs td.lbl small{display:block;color:var(--muted);font-size:11.5px}
+table.inputs input{width:96px;text-align:right;padding:4px 6px;font-size:13px}
+table.inputs input.bad{border-color:var(--err);background:var(--err-bg)}
+.msg{font-size:13.5px;margin-top:10px;line-height:1.5}.msg.err{color:var(--err)}
+main.single{max-width:1280px;margin:0 auto;padding:16px 20px 48px}
+.solverbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 6px}
+.sbtn{font:inherit;text-align:left;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.sbtn:hover{border-color:var(--muted)}
+.sbtn b{font-size:15px;font-weight:600}.sbtn span{font-size:12.5px;color:var(--muted)}
+.sbtn[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}.sbtn[aria-pressed=true] span{color:inherit;opacity:.8}
+.solverq{font-size:15px;margin:6px 2px 14px}
+.inputs{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.inputs h2{font-size:15px;font-weight:600;margin:0 0 10px}
+.inrow{display:grid;grid-template-columns:280px 1fr;gap:28px}
+#graph{background:var(--panel);border:1px solid var(--rule);border-radius:10px;height:56vh;position:relative;overflow:hidden}
+#graph svg{width:100%;height:100%;display:block;cursor:grab}
+.cap{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.2px}
+.edge.den{stroke-dasharray:5 4}.edge.neg{stroke-dasharray:1.5 3}
+.edge.pos{stroke:var(--upc)}.edge.negv{stroke:var(--downc)}.edge.yard{stroke:var(--edge);stroke-dasharray:5 4}
+#arrow path{fill:var(--edge)}
+.elab{font-size:11px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.node rect{stroke-width:1.2px}
+.node text{text-anchor:middle;dominant-baseline:central}
+.node .t1{font-size:12.5px;font-weight:600}.node .t2{font-size:11.5px}.node .t3{font-size:12px;font-weight:600}
+.node.count rect,.node.scalar_field rect{fill:var(--pink-f);stroke:var(--pink-s)}.node.count text,.node.scalar_field text{fill:var(--pink-t)}
+.node.base_measure rect{fill:var(--teal-f);stroke:var(--teal-s)}.node.base_measure text{fill:var(--teal-t)}
+.node.derived_ratio rect{fill:var(--purp-f);stroke:var(--purp-s)}.node.derived_ratio text{fill:var(--purp-t)}
+.node.root rect{stroke-width:2.6px}
+.summary{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.6;max-width:90ch}
+.summary h3{font-size:15px;margin:0 0 6px}.summary p{margin:6px 0}.summary .check{font-size:13px;color:var(--ok)}
+.summary .check.bad{color:var(--err)}
+.spark{display:block;overflow:visible}
+.spark .ln{fill:none;stroke-width:1.6px;stroke-linejoin:round;stroke-linecap:round}
+.spark .pt{stroke:none}
+.spark .fit{fill:none;stroke-width:1.2px;stroke-dasharray:3 3;opacity:.75}
+.spark .zero{stroke:var(--rule);stroke-width:1px}
+.spark.val .ln,.spark.val .fit{stroke:var(--ink)}.spark.val .pt{fill:var(--ink)}
+.spark.up .ln,.spark.up .fit{stroke:var(--upc)}.spark.up .pt{fill:var(--upc)}
+.spark.down .ln,.spark.down .fit{stroke:var(--downc)}.spark.down .pt{fill:var(--downc)}
+.spark.flat .ln,.spark.flat .fit{stroke:var(--muted)}.spark.flat .pt{fill:var(--muted)}
+.rootchart{margin:10px 0 6px}
+.rootchart .ax{font-size:12px;fill:var(--muted)}.rootchart .lab{font-size:12.5px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.legendline{font-size:12.5px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 8px}
+.legendline i{display:inline-block;width:18px;vertical-align:middle;margin-right:6px;border-top:2px solid var(--ink)}
+.legendline i.d{border-top:1.5px dashed var(--ink)}
+.legendline i.p{border-top:2px dotted var(--muted)}
+table.res td.sp{padding:4px 10px}
+table.res th.sph{text-align:left}
+.node .nsp{fill:none;stroke-width:1.5px}.node .nspfit{fill:none;stroke-width:1px;stroke-dasharray:3 2;opacity:.7}
+.node.count .nsp,.node.count .nspfit,.node.scalar_field .nsp,.node.scalar_field .nspfit{stroke:var(--pink-t)}
+.node.base_measure .nsp,.node.base_measure .nspfit{stroke:var(--teal-t)}
+.node.derived_ratio .nsp,.node.derived_ratio .nspfit{stroke:var(--purp-t)}
+table.res{border-collapse:collapse;font-size:13.5px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden;min-width:60%}
+table.res th,table.res td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+table.res th:first-child,table.res td:first-child,table.res th:nth-child(2),table.res td:nth-child(2){text-align:left}
+table.res th{font-weight:600;background:var(--bg)}
+table.res td.up{color:var(--upc)}table.res td.down{color:var(--downc)}
+.reswrap{overflow:auto}
+.picker{max-width:720px;margin:40px auto;padding:0 20px}.picker ul{columns:2;padding-left:18px}.picker li{margin:4px 0}
+.report{max-width:820px;margin:40px auto;padding:0 24px}
+.report ol{font-size:13.5px;background:var(--err-bg);border:1px solid var(--err);border-radius:8px;padding:14px 18px 14px 38px}
+@media (max-width:900px){.solverbar{grid-template-columns:repeat(2,1fr)}.inrow{grid-template-columns:1fr}#graph{height:50vh}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="title">Metric solver</h1><div class="sub" id="meta"></div><div class="status" id="status" aria-live="polite"></div></div>
+  <a id="backLink" href="explorer.html">Back to the full graph</a>
+</header>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ajv/8.17.1/ajv7.bundle.min.js"></script>
+<script src="metric_validation.js"></script>
+<!-- this page calls metric_core.js; the four solver files only receive its output -->
+<script src="metric_core.js"></script>
+<script src="composition.js"></script>
+<script src="sensitivity.js"></script>
+<script src="comparison.js"></script>
+<script src="trend.js"></script>
+<script>
+// Validation lives in metric_validation.js; the loaded schema decides what is valid.
+let validator = null;
+function initAjv(){ validator = MetricValidation.create(window.ajv7.default || window.ajv7, SCHEMA); }
+function validateDocument(doc){ return validator.validate(doc); }
+
+
+let SCHEMA = null, GRAPH = null, EXAMPLE = null;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---- Everything is read at run time; nothing is embedded. Override any file with ?graph=, ?schema= or ?examples=.
+const PARAMS = new URLSearchParams(location.search);
+const SOURCES = {
+  graph: PARAMS.get('graph') || 'baseball_graph.json',
+  schema: PARAMS.get('schema') || 'metric_graph.schema.json',
+  examples: PARAMS.get('examples') || 'baseball.examples.json',
+};
+const CARRY = ['graph', 'schema', 'examples'].filter(k => PARAMS.has(k)).map(k => `&${k}=${encodeURIComponent(PARAMS.get(k))}`).join('');
+async function loadJSON(url){
+  let r;
+  try { r = await fetch(url, {cache: 'no-cache'}); }
+  catch (err) { throw new Error(`couldn't read ${url} (${err.message})`); }
+  if (!r.ok) throw new Error(`couldn't read ${url} (HTTP ${r.status})`);
+  try { return await r.json(); } catch (err) { throw new Error(`${url} isn't valid JSON (${err.message})`); }
+}
+// When the page is opened from disk, fetch() can't read neighbouring files. The fallback lets the user
+// pick the JSON files instead; they're kept for this browser tab so the other page doesn't ask again.
+const STORE_KEY = 'metricGraphFiles';
+// Opened from disk: browsers block reading .json, so load the script copy X.json.js written by sync_data_files.py.
+const baseName = p => p.split(/[\\/]/).pop();
+function loadScript(src){
+  return new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src;
+    s.onload = resolve; s.onerror = () => reject(new Error(`couldn't read ${src}`)); document.head.appendChild(s); });
+}
+async function loadScriptCopy(path){
+  await loadScript(path + '.js');
+  const doc = (window.METRIC_FILES || {})[baseName(path)];
+  if (!doc) throw new Error(`${path}.js didn't provide ${baseName(path)}`);
+  return doc;
+}
+async function loadSources(){
+  const get = location.protocol === 'file:' ? loadScriptCopy : loadJSON;
+  try {
+    const [schema, graph] = await Promise.all([get(SOURCES.schema), get(SOURCES.graph)]);
+    // examples=session:<name> reads snapshots handed over in this tab (for example by baseball_data.html)
+    const examples = SOURCES.examples.startsWith('session:')
+      ? (() => { try { return JSON.parse(sessionStorage.getItem('metricExamples:' + SOURCES.examples.slice(8)) || 'null'); } catch (_) { return null; } })()
+      : await get(SOURCES.examples).catch(() => null);
+    return {schema, graph, examples, label: SOURCES.graph};
+  } catch (err) {
+    let saved = null; try { saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null'); } catch (_) {}
+    if (saved && saved.schema && saved.graph) return {...saved, label: saved.label || 'chosen files'};
+    throw err;
+  }
+}
+function classify(doc){
+  if (doc && (doc.$schema || doc.definitions)) return 'schema';
+  if (doc && Array.isArray(doc.nodes) && Array.isArray(doc.edges)) return 'graph';
+  if (doc && doc.snapshots) return 'examples';
+  return null;
+}
+function loadFailed(target, err, onReady){
+  const fromDisk = location.protocol === 'file:';
+  const page = esc(location.pathname.split('/').pop()) + esc(location.search);
+  target.innerHTML = `<div class="report"><h2>The graph files couldn't be loaded</h2><p>${esc(err.message)}.</p>
+    ${fromDisk ? `<p>This page was opened from disk, so it reads the <code>.json.js</code> copy of each data file in the same folder. If those are missing, run <code>python sync_data_files.py</code> in the folder (it writes them from the <code>.json</code> files), then reload. You can also:</p>
+      <p><button class="btn" id="pickBtn">Choose the JSON files</button> <span class="sub">Select <code>${esc(SOURCES.schema)}</code>, <code>${esc(SOURCES.graph)}</code> and, optionally, <code>${esc(SOURCES.examples)}</code>. They're remembered for this tab.</span></p>
+      <p>or serve the folder: run <code>python -m http.server 8000</code> in the folder with these files, then open <code>http://localhost:8000/${page}</code>.</p>
+      <input type="file" id="pickInput" accept=".json,application/json" multiple hidden>
+      <p class="sub" id="pickMsg" aria-live="polite"></p>`
+    : `<p>Check that the file exists next to this page, or pass its location with <code>?graph=</code> or <code>?schema=</code>.</p>`}</div>`;
+  if (!fromDisk || !onReady) return;
+  const input = target.querySelector('#pickInput');
+  target.querySelector('#pickBtn').onclick = () => input.click();
+  input.onchange = async () => {
+    const found = {}, problems = [];
+    for (const f of input.files) {
+      try { const doc = JSON.parse(await f.text()); const kind = classify(doc);
+        if (kind) found[kind] = doc; else problems.push(`${f.name} isn't a schema, graph or examples file`); }
+      catch (e) { problems.push(`${f.name} isn't valid JSON`); }
+    }
+    const missing = ['schema', 'graph'].filter(k => !found[k]);
+    if (missing.length) { target.querySelector('#pickMsg').textContent =
+      [...problems, `Still needed: the ${missing.join(' and the ')} file.`].join(' '); return; }
+    const bundle = {schema: found.schema, graph: found.graph, examples: found.examples || null, label: 'chosen files'};
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(bundle)); } catch (_) {}
+    onReady(bundle);
+  };
+}
+const KIND = {count:'Count', scalar_field:'Scalar field', base_measure:'Base measure', derived_ratio:'Derived ratio'};
+const SOLVERS = [
+  {id:'composition', name:'Composition', input:'One snapshot', q:'What is the number made of?', periods:'one'},
+  {id:'sensitivity', name:'Sensitivity', input:'One snapshot', q:'What would move it, and by how much?', periods:'one'},
+  {id:'comparison', name:'Comparison', input:'Two snapshots', q:'Why is it different from what we expected? Why did it change?', periods:'two'},
+  {id:'trend', name:'Trend', input:'Three or more snapshots', q:'Why is it trending?', periods:'many'},
+];
+
+// ============================================================ start-up: libraries, validation, URL
+const app = document.getElementById('app'), statusEl = document.getElementById('status');
+const missingLibs = [typeof d3 === 'undefined' && 'D3', typeof window.ajv7 === 'undefined' && 'ajv',
+  typeof MetricValidation === 'undefined' && 'metric_validation.js',
+  typeof MetricCore === 'undefined' && 'metric_core.js', typeof MetricComposition === 'undefined' && 'composition.js',
+  typeof MetricSensitivity === 'undefined' && 'sensitivity.js', typeof MetricComparison === 'undefined' && 'comparison.js',
+  typeof MetricTrend === 'undefined' && 'trend.js'].filter(Boolean);
+if (missingLibs.length) {
+  app.innerHTML = `<div class="report"><h2>${missingLibs.join(' and ')} didn't load</h2><p>D3 and ajv come from cdnjs.cloudflare.com; the solver modules must sit next to this page. Check your connection and the folder, then reload.</p></div>`;
+} else {
+  statusEl.textContent = 'Loading the schema and graph…';
+  const ready = ({schema, graph, examples, label}) => {
+      SOURCES.graph = label || SOURCES.graph;
+      SCHEMA = schema; GRAPH = graph; EXAMPLE = examples;
+      initAjv();
+      const v = validateDocument(GRAPH);
+      if (v.stage !== 'ok') {
+        statusEl.innerHTML = `<span class="bad">Not shown: ${v.errors.length} ${v.stage} error(s) in ${esc(SOURCES.graph)}</span>`;
+        app.innerHTML = `<div class="report"><h2>${esc(SOURCES.graph)} didn't pass validation against ${esc(SOURCES.schema)}</h2><ol>${v.errors.map(e => `<li><code>${esc(e)}</code></li>`).join('')}</ol></div>`;
+        return;
+      }
+      statusEl.innerHTML = `<span class="ok">${esc(SOURCES.graph)} passed schema and graph-rule checks</span>`;
+      boot();
+  };
+  loadSources().then(ready)
+    .catch(err => { statusEl.innerHTML = '<span class="bad">Not shown: files not loaded</span>'; loadFailed(app, err, ready); });
+}
+
+function boot(){
+  document.getElementById('backLink').href = 'explorer.html' + (CARRY ? '?' + CARRY.slice(1) : '');
+  const params = new URLSearchParams(location.search);
+  const byId = new Map(GRAPH.nodes.map(n => [n.id, n]));
+  const nodeId = params.get('root');
+  document.getElementById('meta').textContent = `${GRAPH.graph_id} version ${GRAPH.version}`;
+  const solvable = n => n.kind === 'base_measure' || n.kind === 'derived_ratio';
+  if (!nodeId || !byId.has(nodeId) || !solvable(byId.get(nodeId))) {
+    const metrics = GRAPH.nodes.filter(solvable);
+    app.innerHTML = `<div class="picker"><h2>${nodeId ? `There's no metric called “${esc(nodeId)}”` : 'Choose a metric to solve'}</h2>
+      <p class="sub">Open this page with <code>?root=&lt;metric id&gt;</code>, for example <code>solver.html?root=ops</code>, or pick one below. Only measures and rates can be solved.</p>
+      <ul>${metrics.map(n => `<li><a href="?root=${encodeURIComponent(n.id)}${CARRY}">${esc(n.label)}</a> <span class="sub">${KIND[n.kind]}</span></li>`).join('')}</ul></div>`;
+    return;
+  }
+  solverPage(nodeId, byId, params.get('solver'));
+}
+
+// ============================================================ solver page (UI only; the math lives in the solver .js files)
+function solverPage(rootId, byId, solverParam){
+  const root = byId.get(rootId);
+  document.getElementById('title').textContent = `Solve: ${root.label}`;
+  document.title = `Solve: ${root.label}`;
+
+  // prepare the sub-graph once; it is used for drawing and handed to every solver call
+  const prep = MetricCore.prepare(GRAPH, rootId);
+  const SN = prep.nodes, SE = prep.edges;
+  const leaves = prep.leaves.map(id => byId.get(id));
+  const rank = prep.rank;
+
+  app.innerHTML = `<main class="single">
+    <div id="graph" role="img" aria-label="Graph of ${esc(root.label)} and its inputs"></div>
+    <p class="cap">${esc(root.label)} is on the left; its inputs spread to the right. Arrows point from each input to the metric it feeds. Drag to pan, scroll to zoom.</p>
+    <div class="solverbar" role="group" aria-label="Choose a solver">${SOLVERS.map(s =>
+      `<button class="sbtn" data-id="${s.id}" aria-pressed="false"><b>${s.name}</b><span>${s.input}</span></button>`).join('')}</div>
+    <p class="solverq" id="solverq">Choose a solver to analyze ${esc(root.label)}.</p>
+    <section class="inputs" id="inputs" hidden>
+      <div class="inrow">
+        <div><h2>Periods</h2><div id="periodForm"></div></div>
+        <div><h2>Snapshot values</h2>
+          <p class="sub" style="margin:0 0 8px">Only the ${leaves.length} counts that feed ${esc(root.label)} are needed. Everything else is computed.</p>
+          <div class="tablewrap" id="snapTable"></div>
+          <div class="btnrow"><button class="btn" id="fillBtn">Fill with example values</button><button class="btn" id="clearBtn">Clear</button>
+            <button class="btn primary" id="runBtn">Run</button><button class="btn" id="saveBtn" hidden>Download results JSON</button></div>
+          <div class="msg" id="runMsg" aria-live="polite"></div></div>
+      </div>
+    </section>
+    <div id="results"></div>
+  </main>`;
+
+  // ---------------------------------------------------------- solver choice, periods and snapshot inputs
+  let solver = null, periods = [], lastResult = null, lastEvaluated = null;
+  const sbtns = [...document.querySelectorAll('.sbtn')];
+  function choose(id){
+    solver = SOLVERS.find(s => s.id === id);
+    sbtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+    document.getElementById('solverq').textContent = `${solver.name}: ${solver.q}`;
+    document.getElementById('inputs').hidden = false;
+    document.getElementById('results').innerHTML = ''; document.getElementById('runMsg').textContent = '';
+    document.getElementById('saveBtn').hidden = true; lastResult = null;
+    drawGraph(null); renderPeriodForm();
+  }
+  sbtns.forEach(b => b.onclick = () => choose(b.dataset.id));
+
+  // Default period names come from the examples file when there is one.
+  const exKeys = EXAMPLE ? Object.keys(EXAMPLE.snapshots) : [];
+  const trendLabels = () => (EXAMPLE && EXAMPLE.trend_labels) || (exKeys.length >= 3 ? exKeys : null);
+  function renderPeriodForm(){
+    const pf = document.getElementById('periodForm');
+    const last = exKeys[exKeys.length - 1] || 'Period 1', prev = exKeys[exKeys.length - 2] || 'Period 1';
+    if (solver.periods === 'one') {
+      pf.innerHTML = `<label class="f" for="p0">Period</label><input type="text" id="p0" value="${esc(last)}">`;
+    } else if (solver.periods === 'two') {
+      pf.innerHTML = `<label class="f" for="p0">Reference (expected or earlier)</label><input type="text" id="p0" value="${esc(prev)}">
+        <label class="f" for="p1" style="margin-top:10px">Subject (actual or later)</label><input type="text" id="p1" value="${esc(exKeys.length > 1 ? last : 'Period 2')}">`;
+    } else {
+      const tl = trendLabels(), def = tl && tl.length >= 3 && tl.length <= 12 ? tl.length : 4;
+      pf.innerHTML = `<label class="f" for="count">Number of periods</label><select id="count">${[3,4,5,6,7,8,9,10,11,12].map(k => `<option${k === def ? ' selected' : ''}>${k}</option>`).join('')}</select>
+        <p class="sub" style="margin:8px 0 0">The first period is the fixed baseline. Periods are treated as evenly spaced.</p><div class="periods" id="plist"></div>`;
+      const fillLabels = () => { const k = +document.getElementById('count').value, old = [...document.querySelectorAll('#plist input')].map(i => i.value), tl = trendLabels() || [];
+        document.getElementById('plist').innerHTML = Array.from({length: k}, (_, i) =>
+          `<input type="text" id="p${i}" aria-label="Period ${i + 1} name" value="${esc(old[i] || tl[i] || `Period ${i + 1}`)}">`).join('');
+        document.querySelectorAll('#plist input').forEach(i => i.oninput = syncPeriods); syncPeriods(); };
+      document.getElementById('count').onchange = fillLabels; fillLabels(); return;
+    }
+    pf.querySelectorAll('input').forEach(i => i.oninput = syncPeriods); syncPeriods();
+  }
+  function syncPeriods(){
+    periods = [...document.querySelectorAll('#periodForm input[type=text]')].map((i, k) => i.value.trim() || `Period ${k + 1}`);
+    renderSnapTable();
+  }
+  const cache = {};
+  function renderSnapTable(){
+    document.querySelectorAll('#snapTable input').forEach(i => { cache[i.dataset.k] = i.value; });
+    document.getElementById('snapTable').innerHTML = `<table class="inputs"><thead><tr><th>Count</th>${periods.map(p => `<th>${esc(p)}</th>`).join('')}</tr></thead><tbody>
+      ${leaves.map(n => `<tr><td class="lbl">${esc(n.label)}<small>${esc(n.unit)}</small></td>${periods.map((p, k) =>
+        `<td><input type="number" step="any" inputmode="decimal" data-leaf="${n.id}" data-col="${k}" data-k="${n.id}|${k}" aria-label="${esc(n.label)}, ${esc(p)}" value="${esc(cache[`${n.id}|${k}`] ?? '')}"></td>`).join('')}</tr>`).join('')}
+      </tbody></table>`;
+  }
+  if (!EXAMPLE) document.getElementById('fillBtn').hidden = true;
+  // Example fill. The first and last periods use the example snapshots exactly. Middle periods start from a
+  // straight line between them, then each value is moved up or down by 3% to 5% so the trend has real
+  // variation to explain. Each click is a new draw; the draw number is shown so a result can be repeated.
+  let draw = 0;
+  const seeded = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const hash = str => [...str].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261);
+  document.getElementById('fillBtn').onclick = () => {
+    const snaps = EXAMPLE.snapshots, k = periods.length;
+    // 1) every period name matches an example snapshot: use those values exactly
+    const exact = periods.every(p => p in snaps);
+    // 2) otherwise: one period -> last snapshot; two -> last two; more -> first and last snapshots with
+    //    straight-line middle periods, each moved up or down 3% to 5%
+    const A = snaps[exKeys[k === 2 ? Math.max(0, exKeys.length - 2) : (k === 1 ? exKeys.length - 1 : 0)]], B = snaps[exKeys[exKeys.length - 1]];
+    draw += 1;
+    document.querySelectorAll('#snapTable input').forEach(i => {
+      const leaf = i.dataset.leaf, c = +i.dataset.col;
+      let v;
+      if (exact) v = snaps[periods[c]][leaf];
+      else {
+        const a = A[leaf], b = B[leaf]; if (a === undefined || b === undefined) return;
+        v = k === 1 ? a : a + (b - a) * c / (k - 1);
+        if (k > 2 && c > 0 && c < k - 1) {
+          const rnd = seeded(hash(`${rootId}|${k}|${draw}|${leaf}|${c}`));
+          const size = 0.03 + 0.02 * rnd(); v *= 1 + (rnd() < 0.5 ? -size : size);
+        }
+      }
+      if (v === undefined) return;
+      if (byId.get(leaf).unit === 'count' && !exact) v = Math.round(v);
+      i.value = Math.round(v * 1000) / 1000; i.classList.remove('bad'); });
+    document.getElementById('runMsg').textContent = exact ? 'Filled from the example snapshots with the same names.'
+      : k > 2 ? `Example values, draw ${draw}: the first and last periods are example snapshots; each middle value is the straight-line value moved up or down 3% to 5%. Click again for a different draw.` : '';
+  };
+  document.getElementById('clearBtn').onclick = () => { document.querySelectorAll('#snapTable input').forEach(i => { i.value = ''; delete cache[i.dataset.k]; }); };
+  document.getElementById('runBtn').onclick = run;
+  document.getElementById('saveBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify(lastResult, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${rootId}_${lastResult.solver}_results.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  // ---------------------------------------------------------- run: collect snapshots, call the solver module
+  function run(){
+    const msg = document.getElementById('runMsg'); msg.className = 'msg'; msg.textContent = '';
+    const snaps = periods.map(p => ({id: p, values: {}})); let missing = 0;
+    document.querySelectorAll('#snapTable input').forEach(i => { const v = i.value.trim();
+      if (v === '' || !isFinite(+v)) { i.classList.add('bad'); missing++; } else { i.classList.remove('bad'); snaps[+i.dataset.col].values[i.dataset.leaf] = +v; } });
+    if (missing) { msg.className = 'msg err'; msg.textContent = `${missing} value${missing > 1 ? 's are' : ' is'} missing or not a number. They're outlined in red.`; return; }
+    let R;
+    try {
+      // the page evaluates the snapshots with the core, then hands the prepared graph and evaluated snapshots to the math
+      const ev = snaps.map(s => MetricCore.evaluate(prep, s));
+      lastEvaluated = ev;
+      if (solver.id === 'composition') R = MetricComposition.composition(prep, ev[0]);
+      else if (solver.id === 'sensitivity') R = MetricSensitivity.sensitivity(prep, ev[0]);
+      else if (solver.id === 'comparison') R = MetricComparison.comparison(prep, ev[0], ev[1]);
+      else R = MetricTrend.trend(prep, ev);
+    } catch (err) { msg.className = 'msg err'; msg.textContent = `Can't run: ${err.message}.`; return; }
+    lastResult = R; document.getElementById('saveBtn').hidden = false;
+    drawGraph(R); drawResults(R);
+    msg.textContent = `Ran ${solver.name.toLowerCase()} on ${periods.length} period${periods.length > 1 ? 's' : ''}.`;
+  }
+
+  // ---------------------------------------------------------- formatting
+  const rootUnit = root.unit;
+  const fmtVal = (v, unit) => v === undefined || v === null || !isFinite(v) ? 'n/a'
+    : unit === 'ratio' ? (v * 100).toFixed(1) + '%' : unit === 'rate' ? v.toFixed(3).replace(/^(-?)0\./, '$1.') : unit === 'multiple' ? v.toFixed(2) + 'x'
+    : unit === 'count' ? (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v).toLocaleString() : v.toFixed(2))
+    : v.toLocaleString(undefined, {maximumFractionDigits: 3});
+  const sgn = x => (x > 0 ? '+' : x < 0 ? '−' : '');
+  const fmtEff = x => { if (x === null || !isFinite(x)) return 'n/a';
+    const [scale, dp, suffix] = rootUnit === 'ratio' ? [100, 1, ' pts'] : rootUnit === 'multiple' ? [1, 3, 'x'] : rootUnit === 'rate' ? [1, 3, ''] : [1, 2, ''];
+    const r = Math.round(Math.abs(x * scale) * 10 ** dp) / 10 ** dp;
+    const body = rootUnit === 'rate' ? r.toFixed(3).replace(/^0\./, '.') : r.toLocaleString(undefined, {minimumFractionDigits: dp, maximumFractionDigits: dp});
+    return `${r === 0 ? '' : sgn(x)}${body}${suffix}`; };
+  const fmtPct = x => x === null || !isFinite(x) ? 'n/a' : `${Math.round(x * 100)}%`;
+  const fmtEl = x => { const r = Math.round(Math.abs(x) * 100) / 100; return `${r === 0 ? '' : sgn(x)}${r.toFixed(2)}`; };
+
+  // ---------------------------------------------------------- graph layout (root on the left)
+  const ctx = document.createElement('canvas').getContext('2d'); ctx.font = '600 12.5px "IBM Plex Sans", system-ui, sans-serif';
+  const NW = id => Math.max(156, Math.ceil(ctx.measureText(byId.get(id).label).width) + 28);
+  const L = Math.max(...Object.values(rank)) + 1;
+  const layers = Array.from({length: L}, () => []); SN.forEach(n => layers[rank[n.id]].push(n.id));
+  const pos = new Map(); const setPos = () => layers.forEach(l => l.forEach((id, i) => pos.set(id, i / Math.max(1, l.length - 1)))); setPos();
+  const avg = (a, d) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : d;
+  for (let it = 0; it < 12; it++) {
+    for (let l = 1; l < L; l++) { layers[l].sort((a, b) => avg(prep.outputs.get(a).map(e => pos.get(e.to)), pos.get(a)) - avg(prep.outputs.get(b).map(e => pos.get(e.to)), pos.get(b))); setPos(); }
+    for (let l = L - 2; l >= 0; l--) { layers[l].sort((a, b) => avg(prep.inputs.get(a).map(e => pos.get(e.from)), pos.get(a)) - avg(prep.inputs.get(b).map(e => pos.get(e.from)), pos.get(b))); setPos(); }
+  }
+  const nb = id => prep.inputs.get(id).map(e => e.from).concat(prep.outputs.get(id).map(e => e.to));
+  const H = 58, STEP = H + 16, HGAP = 120, TOP = 20;
+  const colW = layers.map(l => Math.max(...l.map(NW)));
+  const colX = []; let cx = 30; colW.forEach((w, i) => { colX[i] = cx; cx += w + HGAP; });
+  const tallest = Math.max(...layers.map(l => l.length)) * STEP;
+  const yc = new Map();
+  layers.forEach(l => l.forEach((id, i) => yc.set(id, TOP + (l.length === 1 ? (tallest - STEP) / 2 : i * (tallest - STEP) / (l.length - 1)))));
+  for (let it = 0; it < 40; it++) layers.forEach(l => {
+    l.forEach(id => { const ns = nb(id); if (ns.length) yc.set(id, 0.5 * yc.get(id) + 0.5 * ns.reduce((s, v) => s + yc.get(v), 0) / ns.length); });
+    for (let i = 1; i < l.length; i++) if (yc.get(l[i]) < yc.get(l[i - 1]) + STEP) yc.set(l[i], yc.get(l[i - 1]) + STEP);
+    const over = yc.get(l[l.length - 1]) - (TOP + tallest - STEP); if (over > 0) l.forEach(id => yc.set(id, yc.get(id) - over));
+    for (let i = l.length - 2; i >= 0; i--) if (yc.get(l[i]) > yc.get(l[i + 1]) - STEP) yc.set(l[i], yc.get(l[i + 1]) - STEP);
+    if (yc.get(l[0]) < TOP) { const d = TOP - yc.get(l[0]); l.forEach(id => yc.set(id, yc.get(id) + d)); }
+  });
+  const geo = new Map(); layers.forEach((l, li) => l.forEach(id => geo.set(id, {x: colX[li] + (colW[li] - NW(id)) / 2, y: yc.get(id), w: NW(id)})));
+  const totalW = cx - HGAP + 30, totalH = tallest + 40;
+
+  const svg = d3.select('#graph').append('svg');
+  svg.append('defs').append('marker').attr('id', 'arrow').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
+    .attr('markerUnits', 'userSpaceOnUse').attr('markerWidth', 9).attr('markerHeight', 9).attr('orient', 'auto').append('path').attr('d', 'M0 1L10 5L0 9Z');
+  const g = svg.append('g');
+  const zoom = d3.zoom().scaleExtent([0.25, 2.5]).on('zoom', ev => g.attr('transform', ev.transform)); svg.call(zoom).on('dblclick.zoom', null);
+  const fit = () => { const r = document.getElementById('graph').getBoundingClientRect(); const k = Math.min(r.width / totalW, r.height / totalH, 1.1);
+    svg.call(zoom.transform, d3.zoomIdentity.translate((r.width - totalW * k) / 2, (r.height - totalH * k) / 2).scale(k)); };
+  const ends = e => { const a = geo.get(e.from), b = geo.get(e.to);
+    const x1 = a.x, y1 = a.y + H / 2, x2 = b.x + b.w + 2, y2 = b.y + H / 2, m = (x1 - x2) * 0.5; return {x1, y1, x2, y2, m}; };
+  const pathD = e => { const p = ends(e); return `M${p.x1},${p.y1} C${p.x1 - p.m},${p.y1} ${p.x2 + p.m},${p.y2} ${p.x2},${p.y2}`; };
+  const mid = e => { const p = ends(e); return [(p.x1 + 3 * (p.x1 - p.m) + 3 * (p.x2 + p.m) + p.x2) / 8, (p.y1 + p.y2) / 2]; };
+
+  // ---------------------------------------------------------- sparklines (display only)
+  const fitted = ys => { const s = MetricTrend.olsSlope(ys), n = ys.length, tb = (n - 1) / 2, yb = ys.reduce((a, b) => a + b, 0) / n;
+    return ys.map((_, t) => yb + s * (t - tb)); };
+  function sparkPath(ys, w, h, lo, hi){
+    const n = ys.length, f = fitted(ys);
+    if (lo === undefined) { lo = Math.min(...ys, ...f); hi = Math.max(...ys, ...f); }
+    if (hi - lo < 1e-12) { hi = lo + 1; lo = lo - 1; }
+    const X = t => 3 + t * (w - 6) / (n - 1), Y = v => h - 3 - (v - lo) / (hi - lo) * (h - 6);
+    const line = ys.map((v, t) => `${t ? 'L' : 'M'}${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+    const fit = `M${X(0).toFixed(1)},${Y(f[0]).toFixed(1)}L${X(n - 1).toFixed(1)},${Y(f[n - 1]).toFixed(1)}`;
+    return {line, fit, pts: ys.map((v, t) => [X(t), Y(v)]), zeroY: lo < 0 && hi > 0 ? Y(0) : null};
+  }
+  function sparkSVG(ys, cls, w = 120, h = 30, lo, hi){
+    const p = sparkPath(ys, w, h, lo, hi);
+    return `<svg class="spark ${cls}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(ys.map(v => +v.toPrecision(4)).join(', '))}">
+      ${p.zeroY !== null ? `<line class="zero" x1="0" x2="${w}" y1="${p.zeroY}" y2="${p.zeroY}"/>` : ''}
+      <path class="fit" d="${p.fit}"/><path class="ln" d="${p.line}"/>${p.pts.map(([x, y]) => `<circle class="pt" cx="${x}" cy="${y}" r="2"/>`).join('')}</svg>`;
+  }
+  const dir = x => x > 1e-12 ? 'up' : x < -1e-12 ? 'down' : 'flat';
+  function rootChart(P, ys, proj){
+    const n = P.length, w = 700, h = 210, padL = 110, padR = 200, padT = 28, padB = 30, f = fitted(ys);
+    const all = [...ys, ...f, ...(proj || [])];
+    let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.15 || 0.01; lo -= pad; hi += pad;
+    const X = t => padL + t * (w - padL - padR) / (n - 1), Y = v => padT + (hi - v) / (hi - lo) * (h - padT - padB);
+    const ticks = [lo + (hi - lo) * 0.1, (lo + hi) / 2, hi - (hi - lo) * 0.1];
+    const path = (vs, upto) => vs.slice(0, upto).map((v, t) => `${t ? 'L' : 'M'}${X(t)},${Y(v)}`).join('');
+    let projSvg = '';
+    if (proj) {
+      const last = n - 1, pv = proj[last], av = ys[last], gap = av - pv;
+      projSvg = `<path d="${path(proj, n)}" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2 4"/>
+        <line x1="${X(last)}" x2="${X(last)}" y1="${Y(pv)}" y2="${Y(av)}" stroke="var(--${gap > 0 ? 'upc' : 'downc'})" stroke-width="3"/>
+        <circle cx="${X(last)}" cy="${Y(pv)}" r="5" fill="var(--panel)" stroke="var(--muted)" stroke-width="2"/>
+        <text class="ax" x="${X(last) + 14}" y="${Y(pv) - 2}">projected ${fmtVal(pv, rootUnit)}</text>
+        <text class="lab" x="${X(last) + 14}" y="${(Y(pv) + Y(av)) / 2 + 12}" style="text-anchor:start;fill:var(--${gap > 0 ? 'upc' : 'downc'})">${fmtEff(gap)} vs projection</text>`;
+    }
+    return `<svg class="rootchart" viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px" role="img" aria-label="${esc(root.label)} by period with fitted trend line${proj ? ' and projection for the latest period' : ''}">
+      ${ticks.map(v => `<line x1="${padL - 28}" x2="${w - padR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="ax" x="${padL - 34}" y="${Y(v) + 4}" text-anchor="end">${fmtVal(v, rootUnit)}</text>`).join('')}
+      <path d="M${X(0)},${Y(f[0])}L${X(n - 1)},${Y(f[n - 1])}" fill="none" stroke="var(--${R_DIR === 'down' ? 'downc' : 'upc'})" stroke-width="2" stroke-dasharray="6 4"/>
+      ${projSvg}
+      <path d="${path(ys, n)}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      ${ys.map((v, t) => `<circle cx="${X(t)}" cy="${Y(v)}" r="4" fill="var(--ink)"/><text class="lab" x="${X(t)}" y="${proj && t === n - 1 && v < proj[n - 1] ? Y(v) + 20 : Y(v) - 10}">${fmtVal(v, rootUnit)}</text>
+        <text class="ax" x="${X(t)}" y="${h - 8}" text-anchor="middle">${esc(P[t])}</text>`).join('')}</svg>`;
+  }
+  let R_DIR = 'up';
+
+  // how each solver's results are shown on the graph
+  const VIEW = {
+    composition: R => ({
+      edgeVal: e => R.edges[e.index].contribution, yard: e => R.edges[e.index].contribution === null,
+      edgeTxt: e => { const x = R.edges[e.index]; return x.contribution !== null ? fmtEff(x.contribution) : e.role === 'denominator' ? 'yardstick' : fmtPct(x.share_of_parent); },
+      lines: n => { const x = R.nodes[n.id]; return [fmtVal(x.value, n.unit), x.contribution !== null ? fmtEff(x.contribution) : 'yardstick']; } }),
+    sensitivity: R => ({
+      edgeVal: e => R.edges[e.index].elasticity, yard: () => false, edgeTxt: e => fmtEl(R.edges[e.index].elasticity),
+      lines: n => [fmtVal(R.nodes[n.id].value, n.unit), `elasticity ${fmtEl(R.nodes[n.id].elasticity)}`] }),
+    comparison: R => ({
+      edgeVal: e => R.edges[e.index].effect, yard: () => false, edgeTxt: e => fmtEff(R.edges[e.index].effect),
+      lines: n => { const x = R.nodes[n.id]; return [`${fmtVal(x.reference_value, n.unit)} → ${fmtVal(x.subject_value, n.unit)}`, fmtEff(x.effect)]; } }),
+    trend: R => ({
+      edgeVal: e => R.edges[e.index].slope, yard: () => false, edgeTxt: e => `${fmtEff(R.edges[e.index].slope)}/period`,
+      spark: n => R.nodes[n.id].values,
+      lines: n => { const x = R.nodes[n.id]; return [`${fmtVal(x.values[0], n.unit)} → ${fmtVal(x.values[x.values.length - 1], n.unit)}`, `${fmtEff(x.slope)}/period`]; } }),
+  };
+
+  function drawGraph(R){
+    g.selectAll('*').remove();
+    const v = R ? VIEW[R.solver](R) : null;
+    const vals = v ? SE.map(v.edgeVal).filter(x => x !== null && isFinite(x)).map(Math.abs) : [];
+    const mx = Math.max(1e-12, ...vals);
+    g.append('g').selectAll('path').data(SE).join('path')
+      .attr('class', e => { let c = 'edge' + (e.role === 'denominator' ? ' den' : '') + (e.sign === -1 ? ' neg' : '');
+        if (v) { const x = v.edgeVal(e); c += v.yard(e) ? ' yard' : x > 1e-12 ? ' pos' : x < -1e-12 ? ' negv' : ''; } return c; })
+      .attr('d', pathD).attr('marker-end', 'url(#arrow)')
+      .style('stroke-width', e => { if (!v) return null; const x = v.edgeVal(e); return x !== null && isFinite(x) ? `${1 + 5 * Math.abs(x) / mx}px` : null; })
+      .append('title').text(e => `${byId.get(e.from).label} → ${byId.get(e.to).label}${e.role ? ` (${e.role})` : e.sign === -1 ? ' (subtracted)' : ''}`);
+    if (v) g.append('g').selectAll('text').data(SE).join('text').attr('class', 'elab').attr('x', e => mid(e)[0]).attr('y', e => mid(e)[1]).text(v.edgeTxt);
+    const ng = g.append('g').selectAll('g').data(SN).join('g')
+      .attr('class', n => `node ${n.kind}${n.id === rootId ? ' root' : ''}`).attr('transform', n => `translate(${geo.get(n.id).x},${geo.get(n.id).y})`);
+    ng.append('rect').attr('width', n => geo.get(n.id).w).attr('height', H).attr('rx', 6);
+    ng.each(function(n){ const s = d3.select(this), w = geo.get(n.id).w;
+      if (!v) { s.append('text').attr('class', 't1').attr('x', w / 2).attr('y', H / 2).text(n.label); return; }
+      const lines = v.lines(n);
+      s.append('text').attr('class', 't1').attr('x', w / 2).attr('y', 14).text(n.label);
+      if (v.spark) {                       // trend: draw the node's values over the periods, with its fitted line
+        const sw = Math.min(110, w - 40), sp = sparkPath(v.spark(n), sw, 16);
+        const gsp = s.append('g').attr('transform', `translate(${(w - sw) / 2},${22})`);
+        gsp.append('path').attr('class', 'nspfit').attr('d', sp.fit);
+        gsp.append('path').attr('class', 'nsp').attr('d', sp.line);
+        gsp.append('title').text(`${n.label}: ${v.spark(n).map(x => fmtVal(x, n.unit)).join(', ')}`);
+      } else s.append('text').attr('class', 't2').attr('x', w / 2).attr('y', 30).text(lines[0]);
+      s.append('text').attr('class', 't3').attr('x', w / 2).attr('y', 46).text(lines[1]); });
+    if (!R) fit();
+  }
+  drawGraph(null);
+  addEventListener('resize', fit);
+  if (solverParam && SOLVERS.some(s => s.id === solverParam)) choose(solverParam);
+
+  // ---------------------------------------------------------- summary and table
+  function drawResults(R){
+    const order = prep.order.map(id => byId.get(id));
+    const top = (get, k = 3) => prep.leaves.filter(id => get(id) !== null).sort((a, b) => Math.abs(get(b)) - Math.abs(get(a))).slice(0, k);
+    const cls = x => x > 1e-12 ? 'up' : x < -1e-12 ? 'down' : '';
+    const check = (ok, text) => `<p class="check ${ok ? '' : 'bad'}">Check: ${text}</p>`;
+    let summary = '', head = '', body = '';
+    if (R.solver === 'composition') {
+      const t = top(id => R.nodes[id].contribution);
+      summary = `<h3>What ${esc(root.label)} is made of in ${esc(R.period)}</h3>
+        <p>${esc(root.label)} is ${fmtVal(R.check.root_value, rootUnit)}. The largest pieces are ${t.map(id => `${esc(byId.get(id).label)} (${fmtEff(R.nodes[id].contribution)})`).join(', ')}.</p>
+        <p>Inputs on the denominator side are the yardstick everything is divided by, so they carry no share of the number. They show each input's share of its parent instead. To see how much they matter, use sensitivity or comparison.</p>
+        ${check(R.check.pass, `the pieces add up to ${fmtEff(R.check.leaf_sum)}, and ${esc(root.label)} is ${fmtEff(R.check.root_value)}.`)}`;
+      head = `<th>Node</th><th>Kind</th><th>Value</th><th>Share of ${esc(root.label)}</th>`;
+      body = order.map(n => { const x = R.nodes[n.id]; return `<tr><td>${esc(n.label)}</td><td>${KIND[n.kind]}</td><td>${fmtVal(x.value, n.unit)}</td>
+        <td class="${x.contribution !== null ? cls(x.contribution) : ''}">${x.contribution !== null ? fmtEff(x.contribution) : 'yardstick'}</td></tr>`; }).join('');
+    }
+    if (R.solver === 'sensitivity') {
+      const t = top(id => R.nodes[id].elasticity);
+      summary = `<h3>What would move ${esc(root.label)} in ${esc(R.period)}</h3>
+        <p>${esc(root.label)} is ${fmtVal(R.root_value, rootUnit)}. The strongest levers are ${t.map(id => { const el = R.nodes[id].elasticity;
+          return `${esc(byId.get(id).label)}: a 1% rise moves it ${el >= 0 ? 'up' : 'down'} ${Math.abs(el).toFixed(2)}%`; }).join('; ')}.</p>
+        <p>These are local effects for small moves. For a large change, enter both periods and use comparison instead.</p>`;
+      head = `<th>Node</th><th>Kind</th><th>Value</th><th>Elasticity</th><th>Effect of a 1% rise</th>`;
+      body = order.map(n => { const x = R.nodes[n.id]; return `<tr><td>${esc(n.label)}</td><td>${KIND[n.kind]}</td><td>${fmtVal(x.value, n.unit)}</td>
+        <td class="${cls(x.elasticity)}">${fmtEl(x.elasticity)}</td><td class="${cls(x.elasticity)}">${fmtEff(x.effect_of_1pct)}</td></tr>`; }).join('');
+    }
+    if (R.solver === 'comparison') {
+      const t = top(id => R.nodes[id].effect), rn = R.nodes[rootId];
+      summary = `<h3>Why ${esc(root.label)} differs between ${esc(R.reference)} and ${esc(R.subject)}</h3>
+        <p>${esc(root.label)} moved from ${fmtVal(rn.reference_value, rootUnit)} to ${fmtVal(rn.subject_value, rootUnit)} (${fmtEff(R.change)}).
+        The largest drivers are ${t.map(id => `${esc(byId.get(id).label)} (${fmtEff(R.nodes[id].effect)})`).join(', ')}.</p>
+        ${R.offsets.length ? `<p>Inputs to ${R.offsets.map(id => esc(byId.get(id).label)).join(', ')} changed but cancelled out, so they get no effect.</p>` : ''}
+        ${check(R.check.pass, `the count effects add up to ${fmtEff(R.check.leaf_sum)}, matching the change of ${fmtEff(R.change)}.`)}`;
+      head = `<th>Node</th><th>Kind</th><th>${esc(R.reference)}</th><th>${esc(R.subject)}</th><th>Effect on ${esc(root.label)}</th>`;
+      body = order.map(n => { const x = R.nodes[n.id]; return `<tr><td>${esc(n.label)}</td><td>${KIND[n.kind]}</td><td>${fmtVal(x.reference_value, n.unit)}</td>
+        <td>${fmtVal(x.subject_value, n.unit)}</td><td class="${cls(x.effect)}">${fmtEff(x.effect)}</td></tr>`; }).join('');
+    }
+    if (R.solver === 'trend') {
+      const t = top(id => R.nodes[id].slope), rv = R.root_values, P = R.periods, n = P.length;
+      R_DIR = dir(R.slope);
+      const allEff = order.flatMap(n => R.nodes[n.id].effects);
+      const elo = Math.min(0, ...allEff), ehi = Math.max(0, ...allEff);
+      // projection check: fit each input through every period except the last, project the last, explain the gap
+      let proj = null, G = null, projErr = '';
+      try {
+        const prior = lastEvaluated.slice(0, -1), lastP = P[n - 1];
+        const path = P.map((_, k) => MetricCore.evaluate(prep, MetricTrend.projectLeaves(prep, prior, k, `${P[k]} projected`)));
+        proj = path.map(e => e.values[rootId]);
+        G = MetricComparison.comparison(prep, path[n - 1], lastEvaluated[n - 1]);
+        G.label = `${esc(P[0])}–${esc(P[n - 2])}`; G.lastP = lastP;
+      } catch (err) { projErr = err.message; }
+      const g3 = G ? top(id => G.nodes[id].effect) : [];
+      summary = `<h3>Why ${esc(root.label)} is trending over ${n} periods</h3>
+        ${rootChart(P, rv, proj)}
+        <div class="legendline"><span><i></i>${esc(root.label)} each period</span><span><i class="d"></i>Trend fitted through all ${n} periods: ${fmtEff(R.slope)} per period</span>
+          ${proj ? `<span><i class="p"></i>Projection from ${G.label} only</span>` : ''}</div>
+        <p>${esc(root.label)} went from ${fmtVal(rv[0], rootUnit)} in ${esc(P[0])} to ${fmtVal(rv[n - 1], rootUnit)} in ${esc(P[n - 1])},
+        a straight-line trend of ${fmtEff(R.slope)} per period. The largest drivers of that trend are ${t.map(id => `${esc(byId.get(id).label)} (${fmtEff(R.nodes[id].slope)} per period)`).join(', ')}.</p>
+        ${G ? `<p><b>Latest period against projection.</b> Projecting each input forward from ${G.label} put ${esc(G.lastP)} at ${fmtVal(proj[n - 1], rootUnit)}.
+          It came in at ${fmtVal(rv[n - 1], rootUnit)}, ${fmtEff(Math.abs(G.change)).replace(/^\+/, '')} ${G.change > 0 ? 'above' : G.change < 0 ? 'below' : 'in line with'} the projection.
+          The biggest reasons are ${g3.map(id => `${esc(byId.get(id).label)} (${fmtEff(G.nodes[id].effect)})`).join(', ')}.
+          ${n - 1 < 3 ? 'With only two earlier periods, the projection is just the line through them.' : ''}</p>
+          ${check(G.check.pass, `the count effects on the gap add up to ${fmtEff(G.check.leaf_sum)}, matching the gap of ${fmtEff(G.change)}.`)}` :
+          `<p class="check bad">The projection check couldn't run: ${esc(projErr)}.</p>`}
+        <p>In the table, <b>Shape</b> shows each node's own values, <b>Effect over time</b> shows how far it has pushed ${esc(root.label)} away from ${esc(P[0])} in each period (all on one scale), and <b>${esc(P[n - 1])} vs projection</b> shows its part in the gap. Dashed lines are fitted trends. With few periods this describes the pattern; it doesn't test whether the trend is real.</p>
+        ${check(R.check.pass, `the count slopes add up to ${fmtEff(R.check.leaf_sum)} per period, matching the overall trend of ${fmtEff(R.slope)}.`)}`;
+      head = `<th>Node</th><th>Kind</th>${P.map(p => `<th>${esc(p)}</th>`).join('')}<th class="sph">Shape</th><th class="sph">Effect over time</th><th>Trend effect per period</th>${G ? `<th>${esc(P[n - 1])} vs projection</th>` : ''}`;
+      body = order.map(n => { const x = R.nodes[n.id]; return `<tr><td>${esc(n.label)}</td><td>${KIND[n.kind]}</td>${x.values.map(v => `<td>${fmtVal(v, n.unit)}</td>`).join('')}
+        <td class="sp">${sparkSVG(x.values, 'val')}</td><td class="sp">${sparkSVG(x.effects, dir(x.slope), 120, 30, elo, ehi)}</td>
+        <td class="${cls(x.slope)}">${fmtEff(x.slope)}</td>${G ? `<td class="${cls(G.nodes[n.id].effect)}">${fmtEff(G.nodes[n.id].effect)}</td>` : ''}</tr>`; }).join('');
+    }
+    document.getElementById('results').innerHTML = `<div class="summary">${summary}</div><div class="reswrap"><table class="res"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+}
+</script>
+</body>
+</html>
