@@ -125,7 +125,7 @@ h3{font-size:14px;font-weight:600;margin:20px 0 8px}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ajv/8.17.1/ajv7.bundle.min.js"></script>
-<script src="metric_validation.js"></script>
+<script src="../validation/metric_validation.js"></script>
 <script>
 // Validation lives in metric_validation.js; the loaded schema decides what is valid.
 let validator = null;
@@ -140,9 +140,9 @@ let controller = null;
 // ---- Everything is read at run time; nothing is embedded. Override any file with ?graph=, ?schema= or ?examples=.
 const PARAMS = new URLSearchParams(location.search);
 const SOURCES = {
-  graph: PARAMS.get('graph') || 'baseball_graph.json',
-  schema: PARAMS.get('schema') || 'metric_graph.schema.json',
-  examples: PARAMS.get('examples') || 'baseball.examples.json',
+  graph: PARAMS.get('graph') || '../ontology/baseball_graph.json',
+  schema: PARAMS.get('schema') || '../ontology/metric_graph.schema.json',
+  examples: PARAMS.get('examples') || '../ontology/baseball.examples.json',
 };
 const CARRY = ['graph', 'schema', 'examples'].filter(k => PARAMS.has(k)).map(k => `&${k}=${encodeURIComponent(PARAMS.get(k))}`).join('');
 async function loadJSON(url){
@@ -155,7 +155,7 @@ async function loadJSON(url){
 // When the page is opened from disk, fetch() can't read neighbouring files. The fallback lets the user
 // pick the JSON files instead; they're kept for this browser tab so the other page doesn't ask again.
 const STORE_KEY = 'metricGraphFiles';
-// Opened from disk: browsers block reading .json, so load the script copy X.json.js written by sync_data_files.py.
+// Opened from disk: browsers block reading .json, so load the script copy X.json.js written by validation/sync_data_files.py.
 const baseName = p => p.split(/[\\/]/).pop();
 function loadScript(src){
   return new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src;
@@ -192,9 +192,9 @@ function loadFailed(target, err, onReady){
   const fromDisk = location.protocol === 'file:';
   const page = esc(location.pathname.split('/').pop()) + esc(location.search);
   target.innerHTML = `<div class="report"><h2>The graph files couldn't be loaded</h2><p>${esc(err.message)}.</p>
-    ${fromDisk ? `<p>This page was opened from disk, so it reads the <code>.json.js</code> copy of each data file in the same folder. If those are missing, run <code>python sync_data_files.py</code> in the folder (it writes them from the <code>.json</code> files), then reload. You can also:</p>
+    ${fromDisk ? `<p>This page was opened from disk, so it reads the <code>.json.js</code> copies in <code>ontology/</code>. If those are missing, run <code>python validation/sync_data_files.py</code> from the prototype directory, then reload. You can also:</p>
       <p><button class="btn" id="pickBtn">Choose the JSON files</button> <span class="sub">Select <code>${esc(SOURCES.schema)}</code>, <code>${esc(SOURCES.graph)}</code> and, optionally, <code>${esc(SOURCES.examples)}</code>. They're remembered for this tab.</span></p>
-      <p>or serve the folder: run <code>python -m http.server 8000</code> in the folder with these files, then open <code>http://localhost:8000/${page}</code>.</p>
+      <p>or serve the prototype: run <code>python -m http.server 8000</code> from the prototype directory, then open <code>http://localhost:8000/ui/${page}</code>.</p>
       <input type="file" id="pickInput" accept=".json,application/json" multiple hidden>
       <p class="sub" id="pickMsg" aria-live="polite"></p>`
     : `<p>Check that the file exists next to this page, or pass its location with <code>?graph=</code> or <code>?schema=</code>.</p>`}</div>`;
@@ -462,7 +462,7 @@ function render(GRAPH, signal){
   addEventListener('keydown', ev => { if (ev.key === 'Escape') select(null); }, {signal});
 }
 
-const missing = [typeof d3 === 'undefined' && 'D3', typeof window.ajv7 === 'undefined' && 'ajv', typeof MetricValidation === 'undefined' && 'metric_validation.js'].filter(Boolean);
+const missing = [typeof d3 === 'undefined' && 'D3', typeof window.ajv7 === 'undefined' && 'ajv', typeof MetricValidation === 'undefined' && '../validation/metric_validation.js'].filter(Boolean);
 if (missing.length) {
   document.getElementById('stage').innerHTML = `<div class="report"><h2>${missing.join(' and ')} didn't load</h2><p>This page loads D3 and ajv from cdnjs.cloudflare.com. Check your internet connection, then reload. Nothing is shown until the graph can be validated.</p></div>`;
 } else {

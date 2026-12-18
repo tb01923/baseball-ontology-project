@@ -86,15 +86,15 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sel)}tr.sel{background:v
   </section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ajv/8.17.1/ajv7.bundle.min.js"></script>
-<script src="metric_validation.js"></script>
-<script src="metric_core.js"></script>
-<script src="metric_aggregate.js"></script>
-<script src="baseball_generator.js"></script>
+<script src="../validation/metric_validation.js"></script>
+<script src="../calculations/metric_core.js"></script>
+<script src="../calculations/metric_aggregate.js"></script>
+<script src="../calculations/baseball_generator.js"></script>
 <script>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
 const PARAMS = new URLSearchParams(location.search);
-const SOURCES = {graph: PARAMS.get('graph') || 'baseball_graph.json', schema: PARAMS.get('schema') || 'metric_graph.schema.json'};
+const SOURCES = {graph: PARAMS.get('graph') || '../ontology/baseball_graph.json', schema: PARAMS.get('schema') || '../ontology/metric_graph.schema.json'};
 const baseName = p => p.split(/[\\/]/).pop();
 const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(`couldn't read ${src}`)); document.head.appendChild(s); });
 async function load(path){
@@ -105,9 +105,9 @@ const f3 = v => v === null || v === undefined || !isFinite(v) ? '–' : v.toFixe
 
 let GRAPH, PREP, PREP_AVG, AGG, BRONZE = null, role = 'batter', grain = 'season', chosen = null, totals = {};
 const ROLE_DIM = {batter: 'bb:Dim_Batter', pitcher: 'bb:Dim_Pitcher'};
-const missing = [typeof window.ajv7 === 'undefined' && 'ajv', typeof MetricValidation === 'undefined' && 'metric_validation.js',
-  typeof MetricCore === 'undefined' && 'metric_core.js', typeof MetricAggregate === 'undefined' && 'metric_aggregate.js',
-  typeof BaseballGenerator === 'undefined' && 'baseball_generator.js'].filter(Boolean);
+const missing = [typeof window.ajv7 === 'undefined' && 'ajv', typeof MetricValidation === 'undefined' && '../validation/metric_validation.js',
+  typeof MetricCore === 'undefined' && '../calculations/metric_core.js', typeof MetricAggregate === 'undefined' && '../calculations/metric_aggregate.js',
+  typeof BaseballGenerator === 'undefined' && '../calculations/baseball_generator.js'].filter(Boolean);
 if (missing.length) $('status').innerHTML = `<span style="color:var(--err)">${missing.join(', ')} didn't load. Check your connection and that the files are in this folder.</span>`;
 else Promise.all([load(SOURCES.schema), load(SOURCES.graph)]).then(([schema, graph]) => {
   const v = MetricValidation.create(window.ajv7.default || window.ajv7, schema).validate(graph);
@@ -115,7 +115,7 @@ else Promise.all([load(SOURCES.schema), load(SOURCES.graph)]).then(([schema, gra
   GRAPH = graph; PREP = MetricCore.prepare(GRAPH, 'ops'); PREP_AVG = MetricCore.prepare(GRAPH, 'batting_average'); AGG = MetricAggregate.create(GRAPH);
   $('status').innerHTML = `<span class="ok">${esc(SOURCES.graph)} passed schema and graph-rule checks</span>`;
   $('genBtn').disabled = false; generate();
-}).catch(err => { $('status').innerHTML = `<span style="color:var(--err)">${esc(err.message)}. If you opened this from disk, run python sync_data_files.py in the folder first.</span>`; });
+}).catch(err => { $('status').innerHTML = `<span style="color:var(--err)">${esc(err.message)}. If you opened this from disk, run <code>python validation/sync_data_files.py</code> from the prototype directory first.</span>`; });
 
 // slash line from silver counts, computed by the same core the solver uses
 function line(counts){
