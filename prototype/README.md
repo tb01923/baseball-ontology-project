@@ -132,13 +132,5 @@ From the project root:
 
 ```sh
 cd prototype
-python3 -m http.server 8000
+open ui/index.html
 ```
-
-Open `http://localhost:8000/ui/index.html`.
-
-The pages can also be opened directly with `file://` if the JSON wrapper scripts have been generated. D3 and AJV are loaded from CDNs, so an internet connection is required for the explorer and solver pages.
-
-## Typical Flow
-
-The UI loads the graph and ontology data from `ontology/`, uses modules in `calculations/` to generate and calculate values, and uses `validation/metric_validation.js` to validate the graph before rendering.
