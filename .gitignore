@@ -20,6 +20,7 @@ venv/
 env/
 ENV/
 .python-version
+/model/generated/baseball-with-examples.ttl
 
 # Distribution / packaging
 build/

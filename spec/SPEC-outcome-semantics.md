@@ -17,7 +17,7 @@ python3 -c "import rdflib; g=rdflib.Graph().parse('model/baseball.ttl', format='
 ```
 
 ## Project Structure
-- Outcome classes and axioms in `model/baseball.owl.rdf` and `model/baseball.ttl`
+- Outcome classes and axioms in `model/generated/baseball.owl.rdf` and `model/baseball.ttl`
 - `model/examples/outcomes.ttl`
 - README table and diagrams in `model/README.md`
 

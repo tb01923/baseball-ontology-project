@@ -9,7 +9,7 @@ The ontology IRI and term namespace are `https://baseball-ontology-project.com/o
 | File | Format | Purpose |
 |---|---|---|
 | [`baseball.ttl`](baseball.ttl) | Turtle / RDF | Editable source of the OWL ontology: classes, properties, axioms, and reference individuals. Open this file in Protégé. |
-| [`baseball.owl.rdf`](baseball.owl.rdf) | RDF/XML | Generated serialization of the same ontology. Do not edit it independently. |
+| [`generated/baseball.owl.rdf`](generated/baseball.owl.rdf) | RDF/XML | Generated serialization of the same ontology. Do not edit it independently. |
 | [`examples/events.ttl`](examples/events.ttl) | Turtle / RDF | Players, memberships, pitches, and an unfinished batter turn for exploring roles. |
 | [`examples/outcomes.ttl`](examples/outcomes.ttl) | Turtle / RDF | Completed appearances illustrating hits, non-at-bats, and additional at-bat outcomes. |
 | [`examples/ops.ttl`](examples/ops.ttl) | Turtle / RDF | Four completed appearances used to compare batter and pitcher contributions. |
@@ -20,11 +20,11 @@ The ontology IRI and term namespace are `https://baseball-ontology-project.com/o
 | [`requirements.txt`](requirements.txt) | pip requirements | Pins RDFLib for serialization and the Python checks. |
 | [`AGENTS.md`](AGENTS.md) | Markdown | Instructions for agents maintaining the model and this README. |
 
-Turtle and RDF/XML are different syntaxes for RDF, not different models. The examples are separate RDF graphs, not imports of the ontology. The older [`prototype/ontology/baseball_ontology.ttl`](../prototype/ontology/baseball_ontology.ttl) uses a different namespace and is not synchronized with this model.
+Turtle and RDF/XML are different syntaxes for RDF, not different models. Edit `baseball.ttl`; generated model assets belong in `generated/`. The examples are separate, hand-maintained RDF graphs, not imports of the ontology. The older [`prototype/ontology/baseball_ontology.ttl`](../prototype/ontology/baseball_ontology.ttl) uses a different namespace and is not synchronized with this model.
 
 ## Open in Protégé
 
-1. In Protégé, choose **File → Open** and select `model/baseball.ttl` from the project directory.
+1. In Protégé, choose **File → Open** and select `model/baseball.ttl` or the equivalent generated `model/generated/baseball.owl.rdf` from the project directory.
 2. Explore **Entities → Classes**, **Object properties**, **Data properties**, and **Individuals**. Select `PlateAppearance` to inspect its outcome restriction, or `Hitter` to inspect its equivalent-class definition.
 3. Select an OWL 2 DL reasoner such as HermiT from the **Reasoner** menu and start it. The ontology alone contains the outcome individuals; load the combined example graph below to explore inferred example classifications.
 
@@ -36,6 +36,8 @@ From the project root, create a local Python environment and a combined Turtle f
 python3 -m venv .venv
 .venv/bin/python -m pip install -r model/requirements.txt
 .venv/bin/python - <<'PY'
+from pathlib import Path
+
 from rdflib import Graph
 
 graph = Graph()
@@ -46,11 +48,12 @@ for path in (
     "model/examples/ops.ttl",
 ):
     graph.parse(path, format="turtle")
-graph.serialize(destination=".venv/baseball-with-examples.ttl", format="turtle")
+Path("model/generated").mkdir(parents=True, exist_ok=True)
+graph.serialize(destination="model/generated/baseball-with-examples.ttl", format="turtle")
 PY
 ```
 
-Open `.venv/baseball-with-examples.ttl` in Protégé and start HermiT. In the inferred individual types, `ex:twoWayPlayer` should be both a `Hitter` and a `Pitcher`; `ex:singleAppearance` should be a `Hit`, `AtBat`, `OnBaseEvent`, and `OBPDenominatorEvent`. `ex:errorAppearance` and `ex:fieldersChoiceAppearance` should be inferred as `AtBat` and `OBPDenominatorEvent`. The example data is illustrative; it is not a complete historical game.
+Open `model/generated/baseball-with-examples.ttl` in Protégé and start HermiT. This optional combined file is generated from the ontology and hand-maintained examples and is ignored by Git. In the inferred individual types, `ex:twoWayPlayer` should be both a `Hitter` and a `Pitcher`; `ex:singleAppearance` should be a `Hit`, `AtBat`, `OnBaseEvent`, and `OBPDenominatorEvent`. `ex:errorAppearance` and `ex:fieldersChoiceAppearance` should be inferred as `AtBat` and `OBPDenominatorEvent`. The example data is illustrative; it is not a complete historical game.
 
 ## Model visualization
 
@@ -269,4 +272,4 @@ After installing the requirements as shown above, run these commands from the pr
 .venv/bin/python -m unittest discover -s model/validation -v
 ```
 
-The first command replaces `model/baseball.owl.rdf` with a serialization of `model/baseball.ttl`. The tests compare the RDF graphs, including blank nodes, check selected definitions and examples, and verify local documentation links, term and individual indexes, and named relationships in the structural diagram. They do not verify every prose statement or diagram. They do **not** replace an OWL 2 DL profile check or a HermiT consistency and inference check in Protégé.
+The first command creates `model/generated/` if necessary and replaces `model/generated/baseball.owl.rdf` with a serialization of `model/baseball.ttl`. The tests compare the RDF graphs, including blank nodes, check selected definitions and examples, and verify local documentation links, term and individual indexes, and named relationships in the structural diagram. They do not verify every prose statement or diagram. They do **not** replace an OWL 2 DL profile check or a HermiT consistency and inference check in Protégé.

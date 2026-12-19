@@ -18,7 +18,7 @@ No browser server or build tool is required.
 
 ## Project Structure
 - `model/README.md`
-- `model/baseball.owl.rdf`
+- `model/generated/baseball.owl.rdf`
 - `model/baseball.ttl`
 - `model/examples/`
 - `model/diagrams/`

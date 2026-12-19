@@ -1,3 +1,7 @@
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,10 +17,26 @@ class OntologyPublicationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.turtle = Graph().parse(MODEL / "baseball.ttl", format="turtle")
-        cls.rdfxml = Graph().parse(MODEL / "baseball.owl.rdf", format="xml")
+        cls.rdfxml = Graph().parse(MODEL / "generated" / "baseball.owl.rdf", format="xml")
 
     def test_serializations_describe_the_same_graph(self):
         self.assertTrue(isomorphic(self.turtle, self.rdfxml))
+
+    def test_serializer_creates_publication_in_generated_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            model = Path(directory) / "model"
+            validation = model / "validation"
+            validation.mkdir(parents=True)
+            shutil.copy2(MODEL / "baseball.ttl", model / "baseball.ttl")
+            shutil.copy2(MODEL / "validation" / "serialize.py", validation / "serialize.py")
+            subprocess.run([sys.executable, str(validation / "serialize.py")], check=True)
+            publication = model / "generated" / "baseball.owl.rdf"
+            self.assertTrue(publication.is_file())
+            self.assertFalse((model / "baseball.owl.rdf").exists())
+            self.assertTrue(isomorphic(
+                Graph().parse(model / "baseball.ttl", format="turtle"),
+                Graph().parse(publication, format="xml"),
+            ))
 
     def test_domain_entities_are_declared(self):
         for name in (

@@ -18,7 +18,7 @@ python3 -c "import rdflib; g=rdflib.Graph().parse('model/baseball.ttl', format='
 ```
 
 ## Project Structure
-- `model/baseball.owl.rdf`
+- `model/generated/baseball.owl.rdf`
 - `model/baseball.ttl`
 - `model/examples/ops.ttl`
 - `model/README.md`

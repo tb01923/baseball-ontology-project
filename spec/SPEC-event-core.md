@@ -16,7 +16,7 @@ The primary user is a learner studying rigorous OWL 2 modeling in Protege. The c
 Expected V1 validation commands:
 
 ```sh
-python3 -c "import rdflib; g=rdflib.Graph().parse('model/baseball.owl.rdf', format='xml'); print(len(g))"
+python3 -c "import rdflib; g=rdflib.Graph().parse('model/generated/baseball.owl.rdf', format='xml'); print(len(g))"
 python3 -c "import rdflib; g=rdflib.Graph().parse('model/baseball.ttl', format='turtle'); print(len(g))"
 ```
 
@@ -24,7 +24,7 @@ No runtime application command is required in V1.
 
 ## Project Structure
 - `model/baseball.ttl` — canonical editable ontology source
-- `model/baseball.owl.rdf` — generated equivalent RDF/XML publication
+- `model/generated/baseball.owl.rdf` — generated equivalent RDF/XML publication
 - `model/README.md` — model documentation and diagrams
 - `model/examples/*.ttl` — Protege-ready demonstration individuals
 - `model/validation/` — local ontology and documentation checks
