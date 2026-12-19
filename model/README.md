@@ -10,13 +10,19 @@ The ontology IRI and term namespace are `https://baseball-ontology-project.com/o
 |---|---|---|
 | [`baseball.ttl`](baseball.ttl) | Turtle / RDF | Editable source of the OWL ontology: classes, properties, axioms, and reference individuals. Open this file in Protégé. |
 | [`generated/baseball.owl.rdf`](generated/baseball.owl.rdf) | RDF/XML | Generated serialization of the same ontology. Do not edit it independently. |
+| [`generated/explorer-model.json`](generated/explorer-model.json) | JSON | Generated node-and-edge projection for a future explorer. |
+| [`generated/explorer-schema.json`](generated/explorer-schema.json) | JSON Schema | Generated Draft-07 schema and lineage-predicate metadata for the projection. |
 | [`examples/events.ttl`](examples/events.ttl) | Turtle / RDF | Players, memberships, pitches, and an unfinished batter turn for exploring roles. |
 | [`examples/outcomes.ttl`](examples/outcomes.ttl) | Turtle / RDF | Completed appearances illustrating hits, non-at-bats, and additional at-bat outcomes. |
 | [`examples/ops.ttl`](examples/ops.ttl) | Turtle / RDF | Four completed appearances used to compare batter and pitcher contributions. |
-| [`validation/serialize.py`](validation/serialize.py) | Python | Generates RDF/XML from the Turtle source. |
+| [`validation/generate.py`](validation/generate.py) | Python | Generates or checks all three publications from Turtle. |
+| [`validation/serialize.py`](validation/serialize.py), [`validation/explorer_projection.py`](validation/explorer_projection.py) | Python | Compatibility entry points for the unified generator; the latter also contains projection logic. |
+| [`validation/explorer_validator.mjs`](validation/explorer_validator.mjs) | JavaScript module | Validates the projection against its generated schema and graph rules. |
+| [`validation/validate_explorer.mjs`](validation/validate_explorer.mjs) | Node.js | Command-line wrapper for the JavaScript validator. |
 | [`validation/test_model.py`](validation/test_model.py) | Python | Checks ontology declarations, example outcome values, and serialization equivalence. |
 | [`validation/test_metrics.py`](validation/test_metrics.py) | Python | Checks shared metric definitions and the example contributions. |
 | [`validation/test_documentation.py`](validation/test_documentation.py) | Python | Checks local links, term and individual indexes, and structural-diagram relationships. |
+| [`validation/test_generate.py`](validation/test_generate.py), [`validation/test_projection.py`](validation/test_projection.py), [`validation/test_explorer_validator.mjs`](validation/test_explorer_validator.mjs) | Python and JavaScript | Check unified generation, drift, schema, graph rules, and module portability. |
 | [`requirements.txt`](requirements.txt) | pip requirements | Pins RDFLib for serialization and the Python checks. |
 | [`AGENTS.md`](AGENTS.md) | Markdown | Instructions for agents maintaining the model and this README. |
 
@@ -263,13 +269,37 @@ The [W3C OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) explains classes, ind
 - **Derived roles and outcomes:** equivalence axioms allow a reasoner to classify examples; they do not execute aggregation or arithmetic. Formula strings are explanatory, not executable rules.
 - **Current gaps:** the two serializations must be kept synchronized; non-at-bat outcomes such as catcher interference, event-to-dimension paths, and a one-batter restriction are not yet present. The examples do not implement correction handling, cache invalidation, or production metric computation.
 
-## Regenerate and check
+## Explorer projection and validation
 
-After installing the requirements as shown above, run these commands from the project root:
+The generated JSON is a view for a future JavaScript explorer, not an alternative ontology or the prototype's graph format. `nodes` contain full IRI `id`s, asserted `types`, and `literals` with a predicate, lexical value, and optional datatype or language. Named URI targets, including external datatypes, have nodes even if their type is unknown. RDFLib may normalize literal lexical forms when parsing. `edges` have `subject`, `predicate`, `object`, and `kind`; their source direction is preserved.
 
-```sh
-.venv/bin/python model/validation/serialize.py
-.venv/bin/python -m unittest discover -s model/validation -v
+- `asserted` edges represent named-subject, named-object RDF triples. Named `rdf:type` values appear in node `types` instead of as edges.
+- `domainRange` edges are display projections derived from an object property's declared domain and range. They are **not** asserted instance relationships and do not imply that any instance exists. Other named classes and properties remain available even where a domain or range is missing.
+- Anonymous-node statements, including OWL restrictions and lists, are omitted; `omittedBlankNodeStatements` reports how many source triples involve a blank node. The projection is not a complete RDF serialization and contains no reasoner-derived facts. Formula strings remain descriptive, and missing dimension paths are not invented.
+
+The generated Draft-07 schema describes the JSON structure and ontology-derived IRI vocabularies. `explorer_validator.mjs` supports the subset of Draft-07 keywords emitted by this generator, not arbitrary schemas; unsupported keywords are reported as errors. It also checks duplicate identities, dangling edges, supported `domainRange` projections, and cycles in metric-input lineage. Cycles in general ontology relationships are allowed. The module has no Node or browser dependencies and can be imported by either environment:
+
+```js
+import { validateProjection } from './model/validation/explorer_validator.mjs';
+
+// model and schema are parsed JSON objects.
+const result = validateProjection(model, schema); // { valid, errors }
 ```
 
-The first command creates `model/generated/` if necessary and replaces `model/generated/baseball.owl.rdf` with a serialization of `model/baseball.ttl`. The tests compare the RDF graphs, including blank nodes, check selected definitions and examples, and verify local documentation links, term and individual indexes, and named relationships in the structural diagram. They do not verify every prose statement or diagram. They do **not** replace an OWL 2 DL profile check or a HermiT consistency and inference check in Protégé.
+Validation does not perform OWL reasoning, validate baseball event records, or prove that model content matches Turtle, even if the schema is current. Use the source comparison command below to check all generated artifacts. No explorer or metric computation is implemented here.
+
+## Regenerate and check
+
+After installing the Python requirements as shown above, run these commands from the project root. Node.js 18 or later is needed for the JavaScript command and tests.
+
+```sh
+.venv/bin/python model/validation/generate.py
+.venv/bin/python model/validation/generate.py --check
+.venv/bin/python -m unittest discover -s model/validation -v
+node model/validation/validate_explorer.mjs
+node --test model/validation/test_explorer_validator.mjs
+```
+
+The first command creates `model/generated/` if necessary and replaces the RDF/XML, JSON model, and JSON schema from `model/baseball.ttl`. The non-writing `--check` reports missing, invalid, or stale files; it compares RDF graphs including blank nodes and compares the JSON artifacts byte-for-byte. The old `serialize.py` and `explorer_projection.py` commands are compatibility aliases that also generate or check all three files. All three entry points accept `--source` and `--output-dir` to use alternate paths. The Node validator defaults to the generated model and schema; pass a model path and schema path as two arguments to validate other files.
+
+The tests compare the RDF graphs, including blank nodes, check selected definitions and examples, and verify local documentation links, term and individual indexes, and named relationships in the structural diagram. They do not verify every prose statement or diagram. They do **not** replace an OWL 2 DL profile check or a HermiT consistency and inference check in Protégé.

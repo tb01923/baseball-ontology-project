@@ -1,4 +1,3 @@
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,17 +23,17 @@ class OntologyPublicationTests(unittest.TestCase):
 
     def test_serializer_creates_publication_in_generated_directory(self):
         with tempfile.TemporaryDirectory() as directory:
-            model = Path(directory) / "model"
-            validation = model / "validation"
-            validation.mkdir(parents=True)
-            shutil.copy2(MODEL / "baseball.ttl", model / "baseball.ttl")
-            shutil.copy2(MODEL / "validation" / "serialize.py", validation / "serialize.py")
-            subprocess.run([sys.executable, str(validation / "serialize.py")], check=True)
-            publication = model / "generated" / "baseball.owl.rdf"
+            model = Path(directory)
+            output = model / "generated"
+            subprocess.run([
+                sys.executable, str(MODEL / "validation" / "serialize.py"),
+                "--source", str(MODEL / "baseball.ttl"), "--output-dir", str(output),
+            ], check=True)
+            publication = output / "baseball.owl.rdf"
             self.assertTrue(publication.is_file())
             self.assertFalse((model / "baseball.owl.rdf").exists())
             self.assertTrue(isomorphic(
-                Graph().parse(model / "baseball.ttl", format="turtle"),
+                self.turtle,
                 Graph().parse(publication, format="xml"),
             ))
 

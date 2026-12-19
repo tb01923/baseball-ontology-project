@@ -6,6 +6,8 @@ Publish a browsable, Protege-ready model package that explains the ontology and 
 ## Tech Stack
 - RDF/XML
 - Turtle
+- Generated explorer JSON and Draft-07 JSON Schema
+- Browser-compatible JavaScript model validator
 - Mermaid in Markdown
 - Protege-compatible OWL 2 annotations
 
@@ -19,6 +21,7 @@ No browser server or build tool is required.
 ## Project Structure
 - `model/README.md`
 - `model/generated/baseball.owl.rdf`
+- `model/generated/explorer-model.json` and `model/generated/explorer-schema.json`
 - `model/baseball.ttl`
 - `model/examples/`
 - `model/diagrams/`
@@ -41,6 +44,7 @@ Use concise documentation sections for each class and property:
 - Verify every documented class/property exists in both RDF serializations.
 - Verify RDF/XML and Turtle contain identical ontology axioms.
 - Verify examples open and produce the expected inferences in Protege.
+- Check explorer artifacts against freshly generated Turtle-derived output and run their JavaScript validator and tests; see `model/README.md` for commands.
 
 ## Boundaries
 - Always: include namespace, ontology version, imports, class/property indexes, diagrams, and common OWL 2 pitfalls.
@@ -52,6 +56,7 @@ Use concise documentation sections for each class and property:
 - Mermaid diagrams cover ontology structure, plate-appearance grain, and metric lineage.
 - A new learner can open each example in Protege and execute the documented reasoning checks.
 - Every public RDF term is discoverable from the README.
+- A generated JSON projection exposes entity relationships and metric lineage for a future viewer; its documented validator checks the projection without claiming OWL reasoning or event-record validation. See [`SPEC-explorer-projection.md`](SPEC-explorer-projection.md).
 
 ## Out of Scope (Deferred)
 - SVG/PDF generated assets
