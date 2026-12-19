@@ -1,0 +1,21 @@
+{
+  "name": "baseball-ontology-project",
+  "version": "1.0.0",
+  "description": "Exploring the ideas expressed in: https://akaphenom.medium.com/turning-data-lake-architecture-right-side-out-1c021e3f1004",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tb01923/baseball-ontology-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tb01923/baseball-ontology-project/issues"
+  },
+  "homepage": "https://github.com/tb01923/baseball-ontology-project#readme"
+}

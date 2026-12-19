@@ -1,0 +1,10 @@
+@prefix bb: <https://baseball-ontology-project.com/ontology/v1/> .
+@prefix ex: <https://baseball-ontology-project.com/example/> .
+
+ex:singleAppearance a bb:CompletedPlateAppearance ; bb:hasOutcome bb:single .
+ex:walkAppearance a bb:CompletedPlateAppearance ; bb:hasOutcome bb:walk .
+ex:flyAppearance a bb:CompletedPlateAppearance ; bb:hasOutcome bb:sacrificeFly .
+ex:errorAppearance a bb:CompletedPlateAppearance ; bb:hasOutcome bb:reachedOnError .
+ex:fieldersChoiceAppearance a bb:CompletedPlateAppearance ; bb:hasOutcome bb:fieldersChoice .
+ex:otherOutAppearance a bb:CompletedPlateAppearance ; bb:hasOutcome bb:otherOut .
+ex:uncaughtThirdStrikeAppearance a bb:CompletedPlateAppearance ; bb:hasOutcome bb:strikeout .

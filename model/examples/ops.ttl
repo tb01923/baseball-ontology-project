@@ -1,0 +1,17 @@
+@prefix bb: <https://baseball-ontology-project.com/ontology/v1/> .
+@prefix ex: <https://baseball-ontology-project.com/example/> .
+
+ex:metricBatter a bb:Player ; bb:displayName "Example batter" .
+ex:metricPitcherOne a bb:Player ; bb:displayName "Pitcher of record" .
+ex:metricPitcherTwo a bb:Player ; bb:displayName "Relief pitcher" .
+
+ex:metricSingle a bb:CompletedPlateAppearance ; bb:batter ex:metricBatter ;
+    bb:pitcherOfRecord ex:metricPitcherOne ; bb:hasOutcome bb:single .
+ex:homeRunAppearance a bb:CompletedPlateAppearance ; bb:batter ex:metricBatter ;
+    bb:pitcherOfRecord ex:metricPitcherOne ; bb:hasOutcome bb:homeRun .
+ex:metricWalk a bb:CompletedPlateAppearance ; bb:batter ex:metricBatter ;
+    bb:pitcherOfRecord ex:metricPitcherTwo ; bb:hasOutcome bb:walk .
+ex:metricFly a bb:CompletedPlateAppearance ; bb:batter ex:metricBatter ;
+    bb:pitcherOfRecord ex:metricPitcherTwo ; bb:hasOutcome bb:sacrificeFly .
+ex:lastPitch a bb:Pitch ; bb:inPlateAppearance ex:homeRunAppearance ;
+    bb:thrownBy ex:metricPitcherTwo ; bb:batterFaced ex:metricBatter .

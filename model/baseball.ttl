@@ -1,0 +1,282 @@
+@prefix bb: <https://baseball-ontology-project.com/ontology/v1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://baseball-ontology-project.com/ontology/v1/> a owl:Ontology ;
+    owl:versionInfo "1.0" ;
+    rdfs:label "Baseball ontology" ;
+    rdfs:comment "Baseball events and the shared semantic foundation for OPS and OPS Against." .
+
+bb:Player a owl:Class ; rdfs:label "Player" ;
+    rdfs:comment "A player has a stable identity; hitting and pitching describe participation, not exclusive kinds of person." .
+bb:League a owl:Class ; rdfs:label "League" .
+bb:Location a owl:Class ; rdfs:label "Location" .
+bb:Team a owl:Class ; rdfs:label "Team" .
+bb:Game a owl:Class ; rdfs:label "Game" .
+bb:HalfInning a owl:Class ; rdfs:label "Half inning" .
+bb:PlayerMembership a owl:Class ; rdfs:label "Player membership" ;
+    rdfs:comment "A player's membership in a team during a validity interval; it is not the time at which a source was observed." .
+bb:PlateAppearanceOutcome a owl:Class ; rdfs:label "Plate appearance outcome" .
+bb:PlateAppearance a owl:Class ; rdfs:label "Plate appearance" ;
+    rdfs:comment "A batter's turn, the shared event grain for hitter and pitcher metrics. An unfinished turn may have no final outcome." ;
+    rdfs:subClassOf [
+        a owl:Restriction ; owl:onProperty bb:hasOutcome ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass bb:PlateAppearanceOutcome
+    ] .
+bb:CompletedPlateAppearance a owl:Class ; rdfs:label "Completed plate appearance" ;
+    rdfs:comment "A plate appearance with a final outcome. OWL's open-world semantics does not flag an omitted outcome as a data validation error." ;
+    rdfs:subClassOf bb:PlateAppearance, [
+        a owl:Restriction ; owl:onProperty bb:hasOutcome ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass bb:PlateAppearanceOutcome
+    ] .
+bb:Pitch a owl:Class ; rdfs:label "Pitch" ;
+    rdfs:subClassOf [
+        a owl:Restriction ; owl:onProperty bb:inPlateAppearance ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass bb:PlateAppearance
+    ] .
+
+bb:Hitter a owl:Class ; rdfs:label "Hitter" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        bb:Player [ a owl:Restriction ; owl:onProperty bb:batterIn ; owl:someValuesFrom bb:PlateAppearance ]
+    ) ] ;
+    rdfs:comment "A player participating as the batter in a plate appearance; a player can also be a pitcher." .
+bb:Pitcher a owl:Class ; rdfs:label "Pitcher" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        bb:Player [ a owl:Restriction ; owl:onProperty bb:threw ; owl:someValuesFrom bb:Pitch ]
+    ) ] ;
+    rdfs:comment "A player who threw a pitch; pitcher-of-record responsibility is a separate relationship." .
+
+bb:memberOf a owl:ObjectProperty ; rdfs:domain bb:Team ; rdfs:range bb:League .
+bb:locatedAt a owl:ObjectProperty ; rdfs:domain bb:Team ; rdfs:range bb:Location .
+bb:playedAt a owl:ObjectProperty ; rdfs:domain bb:Game ; rdfs:range bb:Location .
+bb:inGame a owl:ObjectProperty ; rdfs:range bb:Game .
+bb:inHalfInning a owl:ObjectProperty ; rdfs:domain bb:PlateAppearance ; rdfs:range bb:HalfInning .
+bb:batter a owl:ObjectProperty ; rdfs:domain bb:PlateAppearance ; rdfs:range bb:Player ;
+    owl:inverseOf bb:batterIn ; rdfs:comment "The batter charged with the plate appearance." .
+bb:batterIn a owl:ObjectProperty ; rdfs:domain bb:Player ; rdfs:range bb:PlateAppearance .
+bb:pitcherOfRecord a owl:ObjectProperty ; rdfs:domain bb:PlateAppearance ; rdfs:range bb:Player ;
+    rdfs:comment "The pitcher charged with the outcome, who need not have thrown the final pitch." .
+bb:hasOutcome a owl:ObjectProperty ; rdfs:domain bb:PlateAppearance ; rdfs:range bb:PlateAppearanceOutcome .
+bb:inPlateAppearance a owl:ObjectProperty ; rdfs:domain bb:Pitch ; rdfs:range bb:PlateAppearance ;
+    owl:inverseOf bb:hasPitch .
+bb:hasPitch a owl:ObjectProperty ; rdfs:domain bb:PlateAppearance ; rdfs:range bb:Pitch .
+bb:thrownBy a owl:ObjectProperty ; rdfs:domain bb:Pitch ; rdfs:range bb:Player ; owl:inverseOf bb:threw .
+bb:threw a owl:ObjectProperty ; rdfs:domain bb:Player ; rdfs:range bb:Pitch .
+bb:batterFaced a owl:ObjectProperty ; rdfs:domain bb:Pitch ; rdfs:range bb:Player .
+bb:membershipPlayer a owl:ObjectProperty ; rdfs:domain bb:PlayerMembership ; rdfs:range bb:Player .
+bb:membershipTeam a owl:ObjectProperty ; rdfs:domain bb:PlayerMembership ; rdfs:range bb:Team .
+bb:hasPlayer a owl:ObjectProperty ; rdfs:domain bb:Team ; rdfs:range bb:Player ;
+    rdfs:comment "A player associated with the team; use PlayerMembership for a time-bounded assertion." .
+bb:battingTeam a owl:ObjectProperty ; rdfs:range bb:Team .
+bb:fieldingTeam a owl:ObjectProperty ; rdfs:range bb:Team .
+bb:homeTeam a owl:ObjectProperty ; rdfs:domain bb:Game ; rdfs:range bb:Team .
+bb:awayTeam a owl:ObjectProperty ; rdfs:domain bb:Game ; rdfs:range bb:Team .
+
+bb:stablePlayerId a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:stableLeagueId a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:stableLocationId a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:stableTeamId a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:stableGameId a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:stablePlateAppearanceId a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:stablePitchId a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:stableOutcomeId a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:displayName a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:name a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:abbreviation a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:bats a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:throws a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:leagueLevel a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:city a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:region a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:country a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:postalCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:latitude a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+bb:longitude a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+bb:effectiveStart a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+bb:effectiveEnd a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+bb:sourceSystemIds a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "A namespace-qualified source-system identifier; multiple values may be recorded." .
+bb:provenanceMetadata a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:correctionMetadata a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:gameDate a owl:DatatypeProperty ; rdfs:range xsd:dateTime ;
+    rdfs:comment "Calendar date represented at midnight; OWL 2 DL does not include xsd:date in its datatype map." .
+bb:scheduledSeason a owl:DatatypeProperty ; rdfs:range xsd:integer .
+bb:gameType a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:status a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:scheduledStartTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+bb:effectiveStartTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+bb:effectiveEndTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+bb:sourceEventTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+bb:observedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+bb:correctedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+bb:plateAppearanceNumberInGame a owl:DatatypeProperty ; rdfs:range xsd:positiveInteger .
+bb:pitchNumberInPlateAppearance a owl:DatatypeProperty ; rdfs:range xsd:positiveInteger .
+bb:inning a owl:DatatypeProperty ; rdfs:range xsd:positiveInteger .
+bb:isTop a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+bb:outsBefore a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+bb:batterSide a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:pitcherSide a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:pitcherRole a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:pitchResultCode a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:pitchType a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:ballsBefore a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+bb:strikesBefore a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+bb:ballsAfter a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+bb:strikesAfter a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+bb:isFinalPitchInPlateAppearance a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+bb:code a owl:DatatypeProperty ; rdfs:range xsd:string .
+bb:isAtBat a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain bb:PlateAppearanceOutcome ; rdfs:range xsd:boolean .
+bb:isHit a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain bb:PlateAppearanceOutcome ; rdfs:range xsd:boolean .
+bb:isOnBase a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain bb:PlateAppearanceOutcome ; rdfs:range xsd:boolean ;
+    rdfs:comment "Counts toward the OBP numerator (hits, walks and hit by pitch), not every way of physically reaching base." .
+bb:isInObpDenominator a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain bb:PlateAppearanceOutcome ; rdfs:range xsd:boolean .
+bb:isSacrifice a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain bb:PlateAppearanceOutcome ; rdfs:range xsd:boolean .
+bb:totalBases a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain bb:PlateAppearanceOutcome ; rdfs:range xsd:nonNegativeInteger .
+bb:sourceSystemMappings a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+bb:single a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "SINGLE" ;
+    bb:isAtBat true ; bb:isHit true ; bb:isOnBase true ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 1 .
+bb:double a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "DOUBLE" ;
+    bb:isAtBat true ; bb:isHit true ; bb:isOnBase true ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 2 .
+bb:triple a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "TRIPLE" ;
+    bb:isAtBat true ; bb:isHit true ; bb:isOnBase true ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 3 .
+bb:homeRun a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "HOME_RUN" ;
+    bb:isAtBat true ; bb:isHit true ; bb:isOnBase true ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 4 .
+bb:strikeout a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "STRIKEOUT" ;
+    rdfs:comment "Includes a strikeout on which the batter reaches first after an uncaught third strike." ;
+    bb:isAtBat true ; bb:isHit false ; bb:isOnBase false ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 0 .
+bb:battedBallOut a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "BATTED_BALL_OUT" ;
+    bb:isAtBat true ; bb:isHit false ; bb:isOnBase false ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 0 .
+bb:reachedOnError a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "REACHED_ON_ERROR" ;
+    rdfs:comment "A batter reaches because of a defensive error, scored as the plate appearance result rather than a hit or strikeout." ;
+    bb:isAtBat true ; bb:isHit false ; bb:isOnBase false ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 0 .
+bb:fieldersChoice a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "FIELDERS_CHOICE" ;
+    rdfs:comment "The batter reaches on a play scored as a fielder's choice rather than a hit." ;
+    bb:isAtBat true ; bb:isHit false ; bb:isOnBase false ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 0 .
+bb:otherOut a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "OTHER_OUT" ;
+    rdfs:comment "A non-sacrifice batter out counted as an at-bat that is not represented by strikeout or battedBallOut." ;
+    bb:isAtBat true ; bb:isHit false ; bb:isOnBase false ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 0 .
+bb:walk a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "WALK" ;
+    bb:isAtBat false ; bb:isHit false ; bb:isOnBase true ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 0 .
+bb:intentionalWalk a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "INTENTIONAL_WALK" ;
+    bb:isAtBat false ; bb:isHit false ; bb:isOnBase true ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 0 .
+bb:hitByPitch a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "HIT_BY_PITCH" ;
+    bb:isAtBat false ; bb:isHit false ; bb:isOnBase true ; bb:isInObpDenominator true ; bb:isSacrifice false ; bb:totalBases 0 .
+bb:sacrificeFly a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "SACRIFICE_FLY" ;
+    bb:isAtBat false ; bb:isHit false ; bb:isOnBase false ; bb:isInObpDenominator true ; bb:isSacrifice true ; bb:totalBases 0 .
+bb:sacrificeBunt a owl:NamedIndividual, bb:PlateAppearanceOutcome ; bb:code "SACRIFICE_BUNT" ;
+    bb:isAtBat false ; bb:isHit false ; bb:isOnBase false ; bb:isInObpDenominator false ; bb:isSacrifice true ; bb:totalBases 0 .
+
+[] a owl:AllDifferent ; owl:distinctMembers (
+    bb:single bb:double bb:triple bb:homeRun bb:strikeout bb:battedBallOut
+    bb:reachedOnError bb:fieldersChoice bb:otherOut
+    bb:walk bb:intentionalWalk bb:hitByPitch bb:sacrificeFly bb:sacrificeBunt
+) .
+
+bb:AtBat a owl:Class ; rdfs:label "At-bat" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        bb:PlateAppearance [ a owl:Restriction ; owl:onProperty bb:hasOutcome ;
+            owl:someValuesFrom [ a owl:Restriction ; owl:onProperty bb:isAtBat ; owl:hasValue true ] ]
+    ) ] .
+bb:Hit a owl:Class ; rdfs:label "Hit plate appearance" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        bb:PlateAppearance [ a owl:Restriction ; owl:onProperty bb:hasOutcome ;
+            owl:someValuesFrom [ a owl:Restriction ; owl:onProperty bb:isHit ; owl:hasValue true ] ]
+    ) ] .
+bb:OnBaseEvent a owl:Class ; rdfs:label "OBP numerator event" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        bb:PlateAppearance [ a owl:Restriction ; owl:onProperty bb:hasOutcome ;
+            owl:someValuesFrom [ a owl:Restriction ; owl:onProperty bb:isOnBase ; owl:hasValue true ] ]
+    ) ] .
+bb:OBPDenominatorEvent a owl:Class ; rdfs:label "OBP denominator event" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        bb:PlateAppearance [ a owl:Restriction ; owl:onProperty bb:hasOutcome ;
+            owl:someValuesFrom [ a owl:Restriction ; owl:onProperty bb:isInObpDenominator ; owl:hasValue true ] ]
+    ) ] .
+
+bb:CountDefinition a owl:Class ; rdfs:label "Count definition" ;
+    rdfs:comment "A semantic definition of an additive measure, not a computed value." .
+bb:Metric a owl:Class ; rdfs:label "Metric definition" .
+bb:DerivedRatio a owl:Class ; rdfs:subClassOf bb:Metric ; rdfs:label "Derived ratio or sum of ratios" .
+bb:Dimension a owl:Class ; rdfs:label "Dimension" .
+bb:usesCountDefinition a owl:ObjectProperty ; rdfs:domain bb:Metric ; rdfs:range bb:CountDefinition .
+bb:countsOutcome a owl:ObjectProperty ; rdfs:domain bb:CountDefinition ; rdfs:range bb:PlateAppearanceOutcome ;
+    rdfs:comment "An outcome included by an outcome-specific count definition." .
+bb:hasCountInput a owl:ObjectProperty ; rdfs:domain bb:CountDefinition ; rdfs:range bb:CountDefinition ;
+    rdfs:comment "A count or additive measure used by this definition; weights are described by its formula." .
+bb:usesMeasure a owl:ObjectProperty ; rdfs:domain bb:Metric .
+bb:hasDimension a owl:ObjectProperty ; rdfs:domain bb:Metric ; rdfs:range bb:Dimension .
+bb:groupingPath a owl:DatatypeProperty ; rdfs:domain bb:Metric ; rdfs:range xsd:string ;
+    rdfs:comment "A documented relationship path; an executable metric profile must interpret this separately." .
+bb:formula a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "Human-readable formula, not an OWL arithmetic rule." .
+
+bb:SinglesCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Singles" ;
+    bb:countsOutcome bb:single ; bb:formula "COUNT appearances with outcome single" .
+bb:DoublesCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Doubles" ;
+    bb:countsOutcome bb:double ; bb:formula "COUNT appearances with outcome double" .
+bb:TriplesCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Triples" ;
+    bb:countsOutcome bb:triple ; bb:formula "COUNT appearances with outcome triple" .
+bb:HomeRunsCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Home runs" ;
+    bb:countsOutcome bb:homeRun ; bb:formula "COUNT appearances with outcome homeRun" .
+bb:WalksCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Walks" ;
+    bb:countsOutcome bb:walk, bb:intentionalWalk ; bb:formula "COUNT appearances with outcome walk or intentionalWalk" .
+bb:HitByPitchCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Hit by pitch" ;
+    bb:countsOutcome bb:hitByPitch ; bb:formula "COUNT appearances with outcome hitByPitch" .
+bb:SacrificeFliesCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Sacrifice flies" ;
+    bb:countsOutcome bb:sacrificeFly ; bb:formula "COUNT appearances with outcome sacrificeFly" .
+bb:StrikeoutsCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Strikeouts" ;
+    bb:countsOutcome bb:strikeout ; bb:formula "COUNT appearances with outcome strikeout" .
+bb:BattedBallOutsCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Batted-ball outs" ;
+    bb:countsOutcome bb:battedBallOut ; bb:formula "COUNT appearances with outcome battedBallOut" .
+bb:ReachedOnErrorCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Reached on error" ;
+    bb:countsOutcome bb:reachedOnError ; bb:formula "COUNT appearances with outcome reachedOnError" .
+bb:FieldersChoiceCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Reached on fielder's choice" ;
+    bb:countsOutcome bb:fieldersChoice ; bb:formula "COUNT appearances with outcome fieldersChoice" .
+bb:OtherOutsCount a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Other outs" ;
+    bb:countsOutcome bb:otherOut ; bb:formula "COUNT appearances with outcome otherOut" .
+bb:Hits a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Hits" ;
+    bb:formula "COUNT appearances where outcome.isHit = true" ;
+    bb:hasCountInput bb:SinglesCount, bb:DoublesCount, bb:TriplesCount, bb:HomeRunsCount .
+bb:TotalBases a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "Total bases" ;
+    bb:formula "SUM outcome.totalBases", "SinglesCount + 2 * DoublesCount + 3 * TriplesCount + 4 * HomeRunsCount" ;
+    bb:hasCountInput bb:SinglesCount, bb:DoublesCount, bb:TriplesCount, bb:HomeRunsCount .
+bb:AtBats a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "At-bats" ;
+    bb:formula "COUNT appearances where outcome.isAtBat = true" ;
+    bb:hasCountInput bb:Hits, bb:StrikeoutsCount, bb:BattedBallOutsCount,
+        bb:ReachedOnErrorCount, bb:FieldersChoiceCount, bb:OtherOutsCount .
+bb:TimesOnBase a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "OBP numerator" ;
+    bb:formula "COUNT appearances where outcome.isOnBase = true" ;
+    bb:hasCountInput bb:Hits, bb:WalksCount, bb:HitByPitchCount .
+bb:OBPDenominator a owl:NamedIndividual, bb:CountDefinition ; rdfs:label "OBP denominator" ;
+    bb:formula "COUNT appearances where outcome.isInObpDenominator = true" ;
+    bb:hasCountInput bb:AtBats, bb:WalksCount, bb:HitByPitchCount, bb:SacrificeFliesCount .
+bb:OnBasePercentage a owl:NamedIndividual, bb:DerivedRatio ; rdfs:label "On-base percentage" ;
+    bb:formula "TimesOnBase / OBPDenominator" ; bb:usesMeasure bb:TimesOnBase, bb:OBPDenominator .
+bb:SluggingPercentage a owl:NamedIndividual, bb:DerivedRatio ; rdfs:label "Slugging percentage" ;
+    bb:formula "TotalBases / AtBats" ; bb:usesMeasure bb:TotalBases, bb:AtBats .
+bb:PlayerDimension a owl:NamedIndividual, bb:Dimension ; rdfs:label "Player" .
+bb:GameDimension a owl:NamedIndividual, bb:Dimension ; rdfs:label "Game" .
+bb:SeasonDimension a owl:NamedIndividual, bb:Dimension ; rdfs:label "Season" .
+bb:TeamDimension a owl:NamedIndividual, bb:Dimension ; rdfs:label "Team" .
+bb:ParkDimension a owl:NamedIndividual, bb:Dimension ; rdfs:label "Park location" .
+bb:HandednessDimension a owl:NamedIndividual, bb:Dimension ; rdfs:label "Handedness" .
+bb:TimeDimension a owl:NamedIndividual, bb:Dimension ; rdfs:label "Time" .
+bb:OPS a owl:NamedIndividual, bb:Metric, bb:DerivedRatio ; rdfs:label "On-base plus slugging" ;
+    bb:formula "OnBasePercentage + SluggingPercentage" ; bb:groupingPath "batter" ;
+    bb:usesMeasure bb:OnBasePercentage, bb:SluggingPercentage ;
+    bb:usesCountDefinition bb:Hits, bb:TotalBases, bb:AtBats, bb:TimesOnBase, bb:OBPDenominator ;
+    bb:hasDimension bb:PlayerDimension, bb:GameDimension, bb:SeasonDimension, bb:TeamDimension,
+        bb:ParkDimension, bb:HandednessDimension, bb:TimeDimension .
+bb:OPSAgainst a owl:NamedIndividual, bb:Metric, bb:DerivedRatio ; rdfs:label "OPS against" ;
+    bb:formula "OnBasePercentage + SluggingPercentage" ; bb:groupingPath "pitcherOfRecord" ;
+    bb:usesMeasure bb:OnBasePercentage, bb:SluggingPercentage ;
+    bb:usesCountDefinition bb:Hits, bb:TotalBases, bb:AtBats, bb:TimesOnBase, bb:OBPDenominator ;
+    bb:hasDimension bb:PlayerDimension, bb:GameDimension, bb:SeasonDimension, bb:TeamDimension,
+        bb:ParkDimension, bb:HandednessDimension, bb:TimeDimension .

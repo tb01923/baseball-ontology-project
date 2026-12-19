@@ -1,0 +1,25 @@
+@prefix bb: <https://baseball-ontology-project.com/ontology/v1/> .
+@prefix ex: <https://baseball-ontology-project.com/example/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:twoWayPlayer a bb:Player ; bb:displayName "Example two-way player" .
+ex:otherPlayer a bb:Player ; bb:displayName "Example other player" .
+ex:teamA a bb:Team .
+ex:teamB a bb:Team .
+ex:membershipA a bb:PlayerMembership ;
+    bb:membershipPlayer ex:twoWayPlayer ; bb:membershipTeam ex:teamA ;
+    bb:effectiveStart "2024-01-01T00:00:00Z"^^xsd:dateTime ;
+    bb:effectiveEnd "2024-12-31T23:59:59Z"^^xsd:dateTime .
+ex:membershipB a bb:PlayerMembership ;
+    bb:membershipPlayer ex:twoWayPlayer ; bb:membershipTeam ex:teamB ;
+    bb:effectiveStart "2024-06-01T00:00:00Z"^^xsd:dateTime .
+ex:unfinishedTurn a bb:PlateAppearance ; bb:batter ex:twoWayPlayer .
+ex:pitchOne a bb:Pitch ; bb:inPlateAppearance ex:unfinishedTurn ;
+    bb:thrownBy ex:otherPlayer ; bb:batterFaced ex:twoWayPlayer ;
+    bb:pitchNumberInPlateAppearance 1 .
+ex:pitchTwo a bb:Pitch ; bb:inPlateAppearance ex:unfinishedTurn ;
+    bb:thrownBy ex:otherPlayer ; bb:batterFaced ex:twoWayPlayer ;
+    bb:pitchNumberInPlateAppearance 2 .
+ex:otherTurn a bb:PlateAppearance ; bb:batter ex:otherPlayer .
+ex:pitchThree a bb:Pitch ; bb:inPlateAppearance ex:otherTurn ;
+    bb:thrownBy ex:twoWayPlayer ; bb:batterFaced ex:otherPlayer .
