@@ -100,6 +100,47 @@ function validateValue(value, schema, path, errors) {
   }
 }
 
+function expressionProblems(model, nodes, errors) {
+  const bb = model.ontology;
+  const types = ['PlateAppearanceCount', 'SumExpression', 'WeightedExpression', 'RatioExpression'];
+  const hasType = (node, type) => node?.types.includes(bb + type);
+  const targets = (node, property) => model.edges.filter(edge => edge.kind === 'asserted'
+    && edge.subject === node.id && edge.predicate === bb + property).map(edge => edge.object);
+  const expressions = targets_ => targets_.every(id => types.some(type => hasType(nodes.get(id), type)));
+  for (const node of model.nodes) {
+    if (hasType(node, 'PlateAppearanceCount')) {
+      const outcomes = targets(node, 'countsOutcome');
+      if (!outcomes.length || !outcomes.every(id => hasType(nodes.get(id), 'PlateAppearanceOutcome'))) {
+        errors.push(`${node.id}: count requires valid outcome filters`);
+      }
+    }
+    if (hasType(node, 'SumExpression')) {
+      const operands = targets(node, 'operand');
+      if (!operands.length || !expressions(operands)) errors.push(`${node.id}: sum requires valid operands`);
+      if (hasType(node, 'CountDefinition')) {
+        const refs = new Set(operands.flatMap(id => hasType(nodes.get(id), 'WeightedExpression')
+          ? targets(nodes.get(id), 'operand') : [id]));
+        const lineage = new Set(targets(node, 'hasCountInput'));
+        if (refs.size !== lineage.size || [...refs].some(id => !lineage.has(id))) {
+          errors.push(`${node.id}: count lineage does not match expression operands`);
+        }
+      }
+    }
+    if (hasType(node, 'WeightedExpression')) {
+      const operands = targets(node, 'operand');
+      const weights = node.literals.filter(literal => literal.predicate === bb + 'weight');
+      if (operands.length !== 1 || !expressions(operands)) errors.push(`${node.id}: weighted expression requires one operand`);
+      if (weights.length !== 1 || !/^\d+$/.test(weights[0].value)) errors.push(`${node.id}: invalid weight`);
+    }
+    if (hasType(node, 'RatioExpression')) {
+      for (const property of ['numerator', 'denominator']) {
+        const operands = targets(node, property);
+        if (operands.length !== 1 || !expressions(operands)) errors.push(`${node.id}: ratio requires one ${property}`);
+      }
+    }
+  }
+}
+
 function graphProblems(model, lineagePredicates, errors) {
   const nodes = new Map();
   for (const node of model.nodes) {
@@ -125,6 +166,7 @@ function graphProblems(model, lineagePredicates, errors) {
     }
   }
   if (errors.length) return;
+  expressionProblems(model, nodes, errors);
   const state = new Map();
   function visit(id, path) {
     state.set(id, 1);

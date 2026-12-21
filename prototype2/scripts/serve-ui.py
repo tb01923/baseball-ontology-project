@@ -1,4 +1,4 @@
-"""Serve the repository and open the graph explorer in Chrome."""
+"""Serve the repository and open the explorer home page."""
 
 import os
 import subprocess
@@ -8,7 +8,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 
 PORT = 8000
-URL = f"http://localhost:{PORT}/src/ui/graph-explorer.html"
+URL = f"http://localhost:{PORT}/src/ui/index.html"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):

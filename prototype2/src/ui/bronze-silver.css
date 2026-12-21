@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2330;
+  --muted: #525c6a;
+  --surface: #fff;
+  --background: #f6f7f9;
+  --border: #dfe3ea;
+  --accent: #136b61;
+  --edge: #667789;
+  --error: #a62218;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body { background: var(--background); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.header { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; padding: 1.25rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+.back { display: inline-block; margin-bottom: .75rem; color: var(--accent); font-size: .8125rem; }
+.eyebrow { color: var(--accent); font-size: .6875rem; font-weight: 750; letter-spacing: .12em; margin: 0 0 .375rem; }
+h1 { margin: 0; font-size: 1.375rem; line-height: 1.2; }
+h2 { margin: 0; font-size: 1.125rem; }
+.subtitle { margin: .375rem 0 0; color: var(--muted); font-size: .875rem; }
+.legend { display: flex; gap: .75rem; flex-wrap: wrap; color: var(--muted); font-size: .75rem; }
+.legend span { display: inline-flex; gap: .375rem; align-items: center; }
+.legend-line { width: 1.5rem; border-top: 2px solid var(--edge); }
+.legend-line.projected { border-top-style: dashed; }
+.legend-line.explanatory { border-top-style: dotted; }
+.workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 1rem 1.5rem; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+#status { margin: 0; color: var(--muted); font-size: .8125rem; }
+#status.error { color: var(--error); font-weight: 650; }
+.controls { display: flex; flex-wrap: wrap; gap: .25rem; }
+button { min-width: 2rem; min-height: 2rem; padding: .25rem .5rem; border: 1px solid #bdc7d0; border-radius: .25rem; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+button:focus-visible, a:focus-visible, summary:focus-visible, .node:focus-visible { outline: 3px solid #287bce; outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+.content { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1rem; flex: 1; min-height: 34rem; }
+.graph, .details { border: 1px solid var(--border); border-radius: .375rem; background: var(--surface); }
+.graph { overflow: hidden; min-height: 34rem; }
+.details { padding: 1.125rem; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.5; }
+.details p { color: var(--muted); }
+.details h3 { margin: 1rem 0 .375rem; font-size: .875rem; }
+.details ul { padding-left: 1.25rem; }
+.details details { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: .75rem; }
+.details summary { cursor: pointer; font-weight: 650; }
+.graph svg { display: block; width: 100%; height: 100%; cursor: grab; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.edge.domainRange { stroke-dasharray: 6 4; }
+.edge.explanatory { stroke-dasharray: 2 4; }
+.stage-label { fill: var(--muted); font-size: 13px; font-weight: 700; }
+.node { cursor: pointer; }
+.node rect { fill: #f1f8f6; stroke: var(--accent); stroke-width: 1.5; }
+.node.count rect { fill: #eef3f8; stroke: #456b89; }
+.node[aria-pressed="true"] rect { stroke: #1d2330; stroke-width: 3; }
+.node text { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.hint { margin: .625rem 0 0; color: var(--muted); font-size: .75rem; }
+.home { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; }
+.home-nav { display: grid; margin-top: 2rem; border-top: 1px solid var(--border); }
+.home-link { display: grid; gap: .375rem; padding: 1.25rem 0; border-bottom: 1px solid var(--border); color: var(--ink); text-decoration: none; }
+.home-link strong { color: var(--accent); font-size: 1.0625rem; }
+.home-link span { color: var(--muted); font-size: .875rem; }
+.home-link:hover strong { text-decoration: underline; }
+@media (max-width: 800px) {
+  .header { align-items: start; flex-direction: column; gap: .75rem; padding: 1rem; }
+  .workspace { padding: .75rem 1rem; }
+  .content { grid-template-columns: 1fr; }
+  .graph { min-height: 28rem; height: 55vh; }
+}

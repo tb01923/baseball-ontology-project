@@ -2,38 +2,68 @@
   "edges": [
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/BattedBallOutsCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
+      "object": "https://baseball-ontology-project.com/ontology/v1/battedBallOut",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
       "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/FieldersChoiceCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
+      "object": "https://baseball-ontology-project.com/ontology/v1/double",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
       "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/Hits",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
+      "object": "https://baseball-ontology-project.com/ontology/v1/fieldersChoice",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
       "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/OtherOutsCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
+      "object": "https://baseball-ontology-project.com/ontology/v1/flyOut",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
       "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/ReachedOnErrorCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
+      "object": "https://baseball-ontology-project.com/ontology/v1/foulOut",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
       "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/StrikeoutsCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
+      "object": "https://baseball-ontology-project.com/ontology/v1/homeRun",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/otherOut",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/reachedOnError",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/single",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/strikeout",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/triple",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
       "subject": "https://baseball-ontology-project.com/ontology/v1/AtBats"
     },
     {
@@ -65,6 +95,12 @@
       "object": "https://baseball-ontology-project.com/ontology/v1/Metric",
       "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
       "subject": "https://baseball-ontology-project.com/ontology/v1/DerivedRatio"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/DoublesCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/DoubleBasesTerm"
     },
     {
       "kind": "asserted",
@@ -128,6 +164,36 @@
     },
     {
       "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/DoublesCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/Hits"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/HomeRunsCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/Hits"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/SinglesCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/Hits"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/TriplesCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/Hits"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/HomeRunsCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/HomeRunBasesTerm"
+    },
+    {
+      "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/homeRun",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/countsOutcome",
       "subject": "https://baseball-ontology-project.com/ontology/v1/HomeRunsCount"
@@ -147,26 +213,44 @@
     {
       "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/AtBats",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPDenominator"
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPDenominatorExpression"
     },
     {
       "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/HitByPitchCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPDenominator"
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPDenominatorExpression"
     },
     {
       "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/SacrificeFliesCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPDenominator"
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPDenominatorExpression"
     },
     {
       "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/WalksCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPDenominator"
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPDenominatorExpression"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/HitByPitchCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPNumeratorExpression"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/Hits",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPNumeratorExpression"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/WalksCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OBPNumeratorExpression"
     },
     {
       "kind": "asserted",
@@ -212,7 +296,25 @@
     },
     {
       "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OPS"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/SluggingPercentage",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OPS"
+    },
+    {
+      "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/AtBats",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OPS"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/HitByPitchCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
       "subject": "https://baseball-ontology-project.com/ontology/v1/OPS"
     },
@@ -224,19 +326,19 @@
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/OBPDenominator",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/OPS"
-    },
-    {
-      "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/TimesOnBase",
+      "object": "https://baseball-ontology-project.com/ontology/v1/SacrificeFliesCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
       "subject": "https://baseball-ontology-project.com/ontology/v1/OPS"
     },
     {
       "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/TotalBases",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OPS"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/WalksCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
       "subject": "https://baseball-ontology-project.com/ontology/v1/OPS"
     },
@@ -296,7 +398,25 @@
     },
     {
       "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OPSAgainst"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/SluggingPercentage",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OPSAgainst"
+    },
+    {
+      "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/AtBats",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OPSAgainst"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/HitByPitchCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
       "subject": "https://baseball-ontology-project.com/ontology/v1/OPSAgainst"
     },
@@ -308,19 +428,19 @@
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/OBPDenominator",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/OPSAgainst"
-    },
-    {
-      "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/TimesOnBase",
+      "object": "https://baseball-ontology-project.com/ontology/v1/SacrificeFliesCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
       "subject": "https://baseball-ontology-project.com/ontology/v1/OPSAgainst"
     },
     {
       "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/TotalBases",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OPSAgainst"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/WalksCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition",
       "subject": "https://baseball-ontology-project.com/ontology/v1/OPSAgainst"
     },
@@ -338,13 +458,43 @@
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/OBPDenominator",
+      "object": "https://baseball-ontology-project.com/ontology/v1/OBPDenominatorExpression",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/denominator",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/OBPNumeratorExpression",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/numerator",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/AtBats",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesMeasure",
       "subject": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage"
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/TimesOnBase",
+      "object": "https://baseball-ontology-project.com/ontology/v1/HitByPitchCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesMeasure",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/Hits",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesMeasure",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/SacrificeFliesCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/usesMeasure",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/WalksCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesMeasure",
       "subject": "https://baseball-ontology-project.com/ontology/v1/OnBasePercentage"
     },
@@ -447,6 +597,18 @@
     {
       "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/AtBats",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/denominator",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/SluggingPercentage"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/TotalBases",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/numerator",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/SluggingPercentage"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/AtBats",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/usesMeasure",
       "subject": "https://baseball-ontology-project.com/ontology/v1/SluggingPercentage"
     },
@@ -482,24 +644,6 @@
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/HitByPitchCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/TimesOnBase"
-    },
-    {
-      "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/Hits",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/TimesOnBase"
-    },
-    {
-      "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/WalksCount",
-      "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/TimesOnBase"
-    },
-    {
-      "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/DoublesCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
       "subject": "https://baseball-ontology-project.com/ontology/v1/TotalBases"
@@ -521,6 +665,36 @@
       "object": "https://baseball-ontology-project.com/ontology/v1/TriplesCount",
       "predicate": "https://baseball-ontology-project.com/ontology/v1/hasCountInput",
       "subject": "https://baseball-ontology-project.com/ontology/v1/TotalBases"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/DoubleBasesTerm",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/TotalBases"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/HomeRunBasesTerm",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/TotalBases"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/SinglesCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/TotalBases"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/TripleBasesTerm",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/TotalBases"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/TriplesCount",
+      "predicate": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/TripleBasesTerm"
     },
     {
       "kind": "asserted",
@@ -671,6 +845,12 @@
       "object": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome",
       "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
       "subject": "https://baseball-ontology-project.com/ontology/v1/countsOutcome"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/RatioExpression",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/denominator"
     },
     {
       "kind": "asserted",
@@ -854,69 +1034,9 @@
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isAtBat"
-    },
-    {
-      "kind": "asserted",
-      "object": "http://www.w3.org/2001/XMLSchema#boolean",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isAtBat"
-    },
-    {
-      "kind": "asserted",
       "object": "http://www.w3.org/2001/XMLSchema#boolean",
       "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
       "subject": "https://baseball-ontology-project.com/ontology/v1/isFinalPitchInPlateAppearance"
-    },
-    {
-      "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isHit"
-    },
-    {
-      "kind": "asserted",
-      "object": "http://www.w3.org/2001/XMLSchema#boolean",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isHit"
-    },
-    {
-      "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator"
-    },
-    {
-      "kind": "asserted",
-      "object": "http://www.w3.org/2001/XMLSchema#boolean",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator"
-    },
-    {
-      "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isOnBase"
-    },
-    {
-      "kind": "asserted",
-      "object": "http://www.w3.org/2001/XMLSchema#boolean",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isOnBase"
-    },
-    {
-      "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isSacrifice"
-    },
-    {
-      "kind": "asserted",
-      "object": "http://www.w3.org/2001/XMLSchema#boolean",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/isSacrifice"
     },
     {
       "kind": "asserted",
@@ -995,6 +1115,12 @@
       "object": "http://www.w3.org/2001/XMLSchema#string",
       "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
       "subject": "https://baseball-ontology-project.com/ontology/v1/name"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/RatioExpression",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/numerator"
     },
     {
       "kind": "asserted",
@@ -1220,18 +1346,6 @@
     },
     {
       "kind": "asserted",
-      "object": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/totalBases"
-    },
-    {
-      "kind": "asserted",
-      "object": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "subject": "https://baseball-ontology-project.com/ontology/v1/totalBases"
-    },
-    {
-      "kind": "asserted",
       "object": "https://baseball-ontology-project.com/ontology/v1/Metric",
       "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
       "subject": "https://baseball-ontology-project.com/ontology/v1/usesCountDefinition"
@@ -1247,6 +1361,18 @@
       "object": "https://baseball-ontology-project.com/ontology/v1/Metric",
       "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
       "subject": "https://baseball-ontology-project.com/ontology/v1/usesMeasure"
+    },
+    {
+      "kind": "asserted",
+      "object": "https://baseball-ontology-project.com/ontology/v1/WeightedExpression",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/weight"
+    },
+    {
+      "kind": "asserted",
+      "object": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+      "subject": "https://baseball-ontology-project.com/ontology/v1/weight"
     }
   ],
   "format": "baseball-ontology-projection-v1",
@@ -1307,18 +1433,6 @@
       ]
     },
     {
-      "id": "https://baseball-ontology-project.com/ontology/v1/AtBat",
-      "literals": [
-        {
-          "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
-          "value": "At-bat"
-        }
-      ],
-      "types": [
-        "http://www.w3.org/2002/07/owl#Class"
-      ]
-    },
-    {
       "id": "https://baseball-ontology-project.com/ontology/v1/AtBats",
       "literals": [
         {
@@ -1327,12 +1441,13 @@
         },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/formula",
-          "value": "COUNT appearances where outcome.isAtBat = true"
+          "value": "COUNT appearances with an at-bat outcome"
         }
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1349,7 +1464,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1409,6 +1525,19 @@
       ]
     },
     {
+      "id": "https://baseball-ontology-project.com/ontology/v1/DoubleBasesTerm",
+      "literals": [
+        {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "predicate": "https://baseball-ontology-project.com/ontology/v1/weight",
+          "value": "2"
+        }
+      ],
+      "types": [
+        "https://baseball-ontology-project.com/ontology/v1/WeightedExpression"
+      ]
+    },
+    {
       "id": "https://baseball-ontology-project.com/ontology/v1/DoublesCount",
       "literals": [
         {
@@ -1422,7 +1551,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1439,7 +1569,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1518,7 +1649,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1530,12 +1662,13 @@
         },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/formula",
-          "value": "COUNT appearances where outcome.isHit = true"
+          "value": "SinglesCount + DoublesCount + TriplesCount + HomeRunsCount"
         }
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/SumExpression"
       ]
     },
     {
@@ -1555,6 +1688,19 @@
       ]
     },
     {
+      "id": "https://baseball-ontology-project.com/ontology/v1/HomeRunBasesTerm",
+      "literals": [
+        {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "predicate": "https://baseball-ontology-project.com/ontology/v1/weight",
+          "value": "4"
+        }
+      ],
+      "types": [
+        "https://baseball-ontology-project.com/ontology/v1/WeightedExpression"
+      ]
+    },
+    {
       "id": "https://baseball-ontology-project.com/ontology/v1/HomeRunsCount",
       "literals": [
         {
@@ -1568,7 +1714,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1608,23 +1755,6 @@
       ]
     },
     {
-      "id": "https://baseball-ontology-project.com/ontology/v1/OBPDenominator",
-      "literals": [
-        {
-          "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
-          "value": "OBP denominator"
-        },
-        {
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/formula",
-          "value": "COUNT appearances where outcome.isInObpDenominator = true"
-        }
-      ],
-      "types": [
-        "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
-      ]
-    },
-    {
       "id": "https://baseball-ontology-project.com/ontology/v1/OBPDenominatorEvent",
       "literals": [
         {
@@ -1634,6 +1764,20 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#Class"
+      ]
+    },
+    {
+      "id": "https://baseball-ontology-project.com/ontology/v1/OBPDenominatorExpression",
+      "literals": [],
+      "types": [
+        "https://baseball-ontology-project.com/ontology/v1/SumExpression"
+      ]
+    },
+    {
+      "id": "https://baseball-ontology-project.com/ontology/v1/OBPNumeratorExpression",
+      "literals": [],
+      "types": [
+        "https://baseball-ontology-project.com/ontology/v1/SumExpression"
       ]
     },
     {
@@ -1655,7 +1799,8 @@
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
         "https://baseball-ontology-project.com/ontology/v1/DerivedRatio",
-        "https://baseball-ontology-project.com/ontology/v1/Metric"
+        "https://baseball-ontology-project.com/ontology/v1/Metric",
+        "https://baseball-ontology-project.com/ontology/v1/SumExpression"
       ]
     },
     {
@@ -1677,7 +1822,8 @@
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
         "https://baseball-ontology-project.com/ontology/v1/DerivedRatio",
-        "https://baseball-ontology-project.com/ontology/v1/Metric"
+        "https://baseball-ontology-project.com/ontology/v1/Metric",
+        "https://baseball-ontology-project.com/ontology/v1/SumExpression"
       ]
     },
     {
@@ -1701,12 +1847,13 @@
         },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/formula",
-          "value": "TimesOnBase / OBPDenominator"
+          "value": "(Hits + WalksCount + HitByPitchCount) / (AtBats + WalksCount + HitByPitchCount + SacrificeFliesCount)"
         }
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/DerivedRatio"
+        "https://baseball-ontology-project.com/ontology/v1/DerivedRatio",
+        "https://baseball-ontology-project.com/ontology/v1/RatioExpression"
       ]
     },
     {
@@ -1723,7 +1870,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1784,11 +1932,35 @@
       ]
     },
     {
+      "id": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount",
+      "literals": [
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+          "value": "Count plate appearances whose outcome is one of the linked outcome values."
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+          "value": "Plate appearance count expression"
+        }
+      ],
+      "types": [
+        "http://www.w3.org/2002/07/owl#Class"
+      ]
+    },
+    {
       "id": "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome",
       "literals": [
         {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+          "value": "Version 1 of the supported scoring outcomes. Additional outcomes require deliberate classification; this is not a closed-world record constraint."
+        },
+        {
           "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
           "value": "Plate appearance outcome"
+        },
+        {
+          "predicate": "http://www.w3.org/2002/07/owl#versionInfo",
+          "value": "1"
         }
       ],
       "types": [
@@ -1841,6 +2013,22 @@
       ]
     },
     {
+      "id": "https://baseball-ontology-project.com/ontology/v1/RatioExpression",
+      "literals": [
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+          "value": "A ratio is undefined when its denominator is zero."
+        },
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+          "value": "Ratio expression"
+        }
+      ],
+      "types": [
+        "http://www.w3.org/2002/07/owl#Class"
+      ]
+    },
+    {
       "id": "https://baseball-ontology-project.com/ontology/v1/ReachedOnErrorCount",
       "literals": [
         {
@@ -1854,7 +2042,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1871,7 +2060,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1901,7 +2091,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -1918,7 +2109,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/DerivedRatio"
+        "https://baseball-ontology-project.com/ontology/v1/DerivedRatio",
+        "https://baseball-ontology-project.com/ontology/v1/RatioExpression"
       ]
     },
     {
@@ -1935,7 +2127,20 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
+      ]
+    },
+    {
+      "id": "https://baseball-ontology-project.com/ontology/v1/SumExpression",
+      "literals": [
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+          "value": "Sum expression"
+        }
+      ],
+      "types": [
+        "http://www.w3.org/2002/07/owl#Class"
       ]
     },
     {
@@ -1977,23 +2182,6 @@
       ]
     },
     {
-      "id": "https://baseball-ontology-project.com/ontology/v1/TimesOnBase",
-      "literals": [
-        {
-          "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
-          "value": "OBP numerator"
-        },
-        {
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/formula",
-          "value": "COUNT appearances where outcome.isOnBase = true"
-        }
-      ],
-      "types": [
-        "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
-      ]
-    },
-    {
       "id": "https://baseball-ontology-project.com/ontology/v1/TotalBases",
       "literals": [
         {
@@ -2002,16 +2190,26 @@
         },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/formula",
-          "value": "SUM outcome.totalBases"
-        },
-        {
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/formula",
           "value": "SinglesCount + 2 * DoublesCount + 3 * TriplesCount + 4 * HomeRunsCount"
         }
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/SumExpression"
+      ]
+    },
+    {
+      "id": "https://baseball-ontology-project.com/ontology/v1/TripleBasesTerm",
+      "literals": [
+        {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "predicate": "https://baseball-ontology-project.com/ontology/v1/weight",
+          "value": "3"
+        }
+      ],
+      "types": [
+        "https://baseball-ontology-project.com/ontology/v1/WeightedExpression"
       ]
     },
     {
@@ -2028,7 +2226,8 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
       ]
     },
     {
@@ -2045,7 +2244,20 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
-        "https://baseball-ontology-project.com/ontology/v1/CountDefinition"
+        "https://baseball-ontology-project.com/ontology/v1/CountDefinition",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceCount"
+      ]
+    },
+    {
+      "id": "https://baseball-ontology-project.com/ontology/v1/WeightedExpression",
+      "literals": [
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+          "value": "Weighted expression"
+        }
+      ],
+      "types": [
+        "http://www.w3.org/2002/07/owl#Class"
       ]
     },
     {
@@ -2087,34 +2299,8 @@
       "id": "https://baseball-ontology-project.com/ontology/v1/battedBallOut",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+          "value": "A non-sacrifice batted-ball out not represented by flyOut or foulOut."
         },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
@@ -2214,6 +2400,14 @@
       ]
     },
     {
+      "id": "https://baseball-ontology-project.com/ontology/v1/denominator",
+      "literals": [],
+      "types": [
+        "http://www.w3.org/2002/07/owl#FunctionalProperty",
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ]
+    },
+    {
       "id": "https://baseball-ontology-project.com/ontology/v1/displayName",
       "literals": [],
       "types": [
@@ -2223,36 +2417,6 @@
     {
       "id": "https://baseball-ontology-project.com/ontology/v1/double",
       "literals": [
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "2"
-        },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "DOUBLE"
@@ -2295,36 +2459,6 @@
       "id": "https://baseball-ontology-project.com/ontology/v1/fieldersChoice",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
-        {
           "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
           "value": "The batter reaches on a play scored as a fielder's choice rather than a hit."
         },
@@ -2346,6 +2480,23 @@
       ]
     },
     {
+      "id": "https://baseball-ontology-project.com/ontology/v1/flyOut",
+      "literals": [
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+          "value": "A non-sacrifice out on a fair fly ball."
+        },
+        {
+          "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
+          "value": "FLY_OUT"
+        }
+      ],
+      "types": [
+        "http://www.w3.org/2002/07/owl#NamedIndividual",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome"
+      ]
+    },
+    {
       "id": "https://baseball-ontology-project.com/ontology/v1/formula",
       "literals": [
         {
@@ -2355,6 +2506,23 @@
       ],
       "types": [
         "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      ]
+    },
+    {
+      "id": "https://baseball-ontology-project.com/ontology/v1/foulOut",
+      "literals": [
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+          "value": "A non-sacrifice batter out on a caught foul ball; use this instead of flyOut for a caught foul fly."
+        },
+        {
+          "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
+          "value": "FOUL_OUT"
+        }
+      ],
+      "types": [
+        "http://www.w3.org/2002/07/owl#NamedIndividual",
+        "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome"
       ]
     },
     {
@@ -2393,7 +2561,7 @@
       "literals": [
         {
           "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
-          "value": "A count or additive measure used by this definition; weights are described by its formula."
+          "value": "A count used by this definition; the structured expression gives operations and weights."
         }
       ],
       "types": [
@@ -2437,36 +2605,6 @@
       "id": "https://baseball-ontology-project.com/ontology/v1/hitByPitch",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
-        {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "HIT_BY_PITCH"
         }
@@ -2479,36 +2617,6 @@
     {
       "id": "https://baseball-ontology-project.com/ontology/v1/homeRun",
       "literals": [
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "4"
-        },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "HOME_RUN"
@@ -2558,36 +2666,6 @@
       "id": "https://baseball-ontology-project.com/ontology/v1/intentionalWalk",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
-        {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "INTENTIONAL_WALK"
         }
@@ -2598,55 +2676,10 @@
       ]
     },
     {
-      "id": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-      "literals": [],
-      "types": [
-        "http://www.w3.org/2002/07/owl#DatatypeProperty",
-        "http://www.w3.org/2002/07/owl#FunctionalProperty"
-      ]
-    },
-    {
       "id": "https://baseball-ontology-project.com/ontology/v1/isFinalPitchInPlateAppearance",
       "literals": [],
       "types": [
         "http://www.w3.org/2002/07/owl#DatatypeProperty"
-      ]
-    },
-    {
-      "id": "https://baseball-ontology-project.com/ontology/v1/isHit",
-      "literals": [],
-      "types": [
-        "http://www.w3.org/2002/07/owl#DatatypeProperty",
-        "http://www.w3.org/2002/07/owl#FunctionalProperty"
-      ]
-    },
-    {
-      "id": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-      "literals": [],
-      "types": [
-        "http://www.w3.org/2002/07/owl#DatatypeProperty",
-        "http://www.w3.org/2002/07/owl#FunctionalProperty"
-      ]
-    },
-    {
-      "id": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-      "literals": [
-        {
-          "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
-          "value": "Counts toward the OBP numerator (hits, walks and hit by pitch), not every way of physically reaching base."
-        }
-      ],
-      "types": [
-        "http://www.w3.org/2002/07/owl#DatatypeProperty",
-        "http://www.w3.org/2002/07/owl#FunctionalProperty"
-      ]
-    },
-    {
-      "id": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-      "literals": [],
-      "types": [
-        "http://www.w3.org/2002/07/owl#DatatypeProperty",
-        "http://www.w3.org/2002/07/owl#FunctionalProperty"
       ]
     },
     {
@@ -2713,6 +2746,14 @@
       ]
     },
     {
+      "id": "https://baseball-ontology-project.com/ontology/v1/numerator",
+      "literals": [],
+      "types": [
+        "http://www.w3.org/2002/07/owl#FunctionalProperty",
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ]
+    },
+    {
       "id": "https://baseball-ontology-project.com/ontology/v1/observedAt",
       "literals": [],
       "types": [
@@ -2720,41 +2761,23 @@
       ]
     },
     {
+      "id": "https://baseball-ontology-project.com/ontology/v1/operand",
+      "literals": [
+        {
+          "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+          "value": "An operand of a sum or weighted expression."
+        }
+      ],
+      "types": [
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ]
+    },
+    {
       "id": "https://baseball-ontology-project.com/ontology/v1/otherOut",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
-        {
           "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
-          "value": "A non-sacrifice batter out counted as an at-bat that is not represented by strikeout or battedBallOut."
+          "value": "A non-sacrifice batter out counted as an at-bat not represented by another supported outcome."
         },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
@@ -2852,36 +2875,6 @@
       "id": "https://baseball-ontology-project.com/ontology/v1/reachedOnError",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
-        {
           "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
           "value": "A batter reaches because of a defensive error, scored as the plate appearance result rather than a hit or strikeout."
         },
@@ -2906,36 +2899,6 @@
       "id": "https://baseball-ontology-project.com/ontology/v1/sacrificeBunt",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
-        {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "SACRIFICE_BUNT"
         }
@@ -2948,36 +2911,6 @@
     {
       "id": "https://baseball-ontology-project.com/ontology/v1/sacrificeFly",
       "literals": [
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "SACRIFICE_FLY"
@@ -3005,36 +2938,6 @@
     {
       "id": "https://baseball-ontology-project.com/ontology/v1/single",
       "literals": [
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "1"
-        },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "SINGLE"
@@ -3138,36 +3041,6 @@
       "id": "https://baseball-ontology-project.com/ontology/v1/strikeout",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
-        {
           "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
           "value": "Includes a strikeout on which the batter reaches first after an uncaught third strike."
         },
@@ -3217,46 +3090,8 @@
       ]
     },
     {
-      "id": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-      "literals": [],
-      "types": [
-        "http://www.w3.org/2002/07/owl#DatatypeProperty",
-        "http://www.w3.org/2002/07/owl#FunctionalProperty"
-      ]
-    },
-    {
       "id": "https://baseball-ontology-project.com/ontology/v1/triple",
       "literals": [
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "3"
-        },
         {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "TRIPLE"
@@ -3285,36 +3120,6 @@
       "id": "https://baseball-ontology-project.com/ontology/v1/walk",
       "literals": [
         {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isAtBat",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isHit",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isInObpDenominator",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isOnBase",
-          "value": "true"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/isSacrifice",
-          "value": "false"
-        },
-        {
-          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-          "predicate": "https://baseball-ontology-project.com/ontology/v1/totalBases",
-          "value": "0"
-        },
-        {
           "predicate": "https://baseball-ontology-project.com/ontology/v1/code",
           "value": "WALK"
         }
@@ -3323,8 +3128,16 @@
         "http://www.w3.org/2002/07/owl#NamedIndividual",
         "https://baseball-ontology-project.com/ontology/v1/PlateAppearanceOutcome"
       ]
+    },
+    {
+      "id": "https://baseball-ontology-project.com/ontology/v1/weight",
+      "literals": [],
+      "types": [
+        "http://www.w3.org/2002/07/owl#DatatypeProperty",
+        "http://www.w3.org/2002/07/owl#FunctionalProperty"
+      ]
     }
   ],
-  "omittedBlankNodeStatements": 117,
+  "omittedBlankNodeStatements": 157,
   "ontology": "https://baseball-ontology-project.com/ontology/v1/"
 }

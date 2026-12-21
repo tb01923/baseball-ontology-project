@@ -23,7 +23,7 @@ class PairedMetricsTests(unittest.TestCase):
             set(self.graph.objects(BB.OPS, BB.usesCountDefinition)),
             set(self.graph.objects(BB.OPSAgainst, BB.usesCountDefinition)),
         )
-        self.assertEqual(len(set(self.graph.objects(BB.OPS, BB.usesCountDefinition))), 5)
+        self.assertEqual(len(set(self.graph.objects(BB.OPS, BB.usesCountDefinition))), 6)
 
     def test_same_appearances_reconcile_and_rates_use_defined_denominators(self):
         appearances = set(self.graph.subjects(RDF.type, BB.CompletedPlateAppearance))
@@ -35,10 +35,19 @@ class PairedMetricsTests(unittest.TestCase):
 
         def contributions(events):
             outcomes = [self.graph.value(event, BB.hasOutcome) for event in events]
-            return tuple(
-                sum(int(self.graph.value(outcome, field).toPython()) for outcome in outcomes)
-                for field in (BB.isHit, BB.totalBases, BB.isAtBat, BB.isOnBase, BB.isInObpDenominator)
+            def count(definition):
+                eligible = set(self.graph.objects(definition, BB.countsOutcome))
+                return sum(outcome in eligible for outcome in outcomes)
+            singles, doubles, triples, home_runs = (
+                count(item) for item in
+                (BB.SinglesCount, BB.DoublesCount, BB.TriplesCount, BB.HomeRunsCount)
             )
+            hits = singles + doubles + triples + home_runs
+            bases = singles + 2 * doubles + 3 * triples + 4 * home_runs
+            at_bats = count(BB.AtBats)
+            on_base = hits + count(BB.WalksCount) + count(BB.HitByPitchCount)
+            denominator = at_bats + count(BB.WalksCount) + count(BB.HitByPitchCount) + count(BB.SacrificeFliesCount)
+            return hits, bases, at_bats, on_base, denominator
 
         self.assertEqual(contributions(hitter), (2, 5, 2, 3, 4))
         self.assertEqual(contributions(p1), (2, 5, 2, 2, 2))
@@ -77,10 +86,6 @@ class PairedMetricsTests(unittest.TestCase):
         expected = {
             BB.Hits: hit_counts,
             BB.TotalBases: hit_counts,
-            BB.AtBats: {BB.Hits, BB.StrikeoutsCount, BB.BattedBallOutsCount,
-                        BB.ReachedOnErrorCount, BB.FieldersChoiceCount, BB.OtherOutsCount},
-            BB.TimesOnBase: {BB.Hits, BB.WalksCount, BB.HitByPitchCount},
-            BB.OBPDenominator: {BB.AtBats, BB.WalksCount, BB.HitByPitchCount, BB.SacrificeFliesCount},
         }
         for measure, inputs in expected.items():
             with self.subTest(measure=measure):
@@ -91,7 +96,7 @@ class PairedMetricsTests(unittest.TestCase):
             self.graph,
         )
 
-    def test_intermediate_counts_reconcile_with_outcome_flags(self):
+    def test_intermediate_counts_reconcile_with_at_bat_outcomes(self):
         outcomes = list(self.graph.subjects(RDF.type, BB.PlateAppearanceOutcome))
 
         def count(definition):
@@ -107,21 +112,20 @@ class PairedMetricsTests(unittest.TestCase):
         walks = count(BB.WalksCount)
         hit_by_pitch = count(BB.HitByPitchCount)
         sacrifice_flies = count(BB.SacrificeFliesCount)
-        at_bats = sum(bool(self.graph.value(o, BB.isAtBat).toPython()) for o in outcomes)
+        at_bats = count(BB.AtBats)
         self.assertEqual(
             hits + sum(count(definition) for definition in (
                 BB.StrikeoutsCount, BB.BattedBallOutsCount, BB.ReachedOnErrorCount,
                 BB.FieldersChoiceCount, BB.OtherOutsCount,
-            )),
+            )) + sum(outcome in {BB.flyOut, BB.foulOut} for outcome in outcomes),
             at_bats,
         )
-        self.assertEqual(at_bats, 9)
+        self.assertEqual(at_bats, 11)
         self.assertEqual((hits, total_bases, walks, hit_by_pitch, sacrifice_flies), (4, 10, 2, 1, 1))
-        self.assertEqual(hits + walks + hit_by_pitch,
-                         sum(bool(self.graph.value(o, BB.isOnBase).toPython()) for o in outcomes))
-        self.assertEqual(at_bats + walks + hit_by_pitch + sacrifice_flies,
-                         sum(bool(self.graph.value(o, BB.isInObpDenominator).toPython()) for o in outcomes))
-        self.assertEqual(total_bases, sum(int(self.graph.value(o, BB.totalBases)) for o in outcomes))
+        self.assertEqual(set(self.graph.objects(BB.OBPNumeratorExpression, BB.operand)),
+                         {BB.Hits, BB.WalksCount, BB.HitByPitchCount})
+        self.assertEqual(set(self.graph.objects(BB.OBPDenominatorExpression, BB.operand)),
+                         {BB.AtBats, BB.WalksCount, BB.HitByPitchCount, BB.SacrificeFliesCount})
 
     def test_intermediate_counts_use_the_shared_example_appearances(self):
         appearances = set(self.graph.subjects(RDF.type, BB.CompletedPlateAppearance))

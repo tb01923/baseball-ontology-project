@@ -52,6 +52,38 @@ test('metric-input cycles fail but inverse ontology relationships may cycle', ()
   assert.deepEqual(validateProjection(inverse, schema), { valid: true, errors: [] });
 });
 
+test('malformed structured calculations fail rather than losing meaning', () => {
+  for (const [subject, predicate, expected] of [
+    ['SinglesCount', 'countsOutcome', /count.*outcome/i],
+    ['Hits', 'operand', /sum.*operand/i],
+    ['SluggingPercentage', 'denominator', /ratio.*denominator/i],
+  ]) {
+    const invalid = structuredClone(model);
+    invalid.edges = invalid.edges.filter(edge => !(edge.subject === bb + subject
+      && edge.predicate === bb + predicate && edge.kind === 'asserted'));
+    checkFailure(invalid, expected);
+  }
+  const missingWeight = structuredClone(model);
+  missingWeight.nodes.find(node => node.id === bb + 'DoubleBasesTerm').literals =
+    missingWeight.nodes.find(node => node.id === bb + 'DoubleBasesTerm').literals
+      .filter(literal => literal.predicate !== bb + 'weight');
+  checkFailure(missingWeight, /weight/i);
+});
+
+test('structured expression cycles are rejected', () => {
+  const cyclic = structuredClone(model);
+  cyclic.edges.push({ subject: bb + 'DoubleBasesTerm', predicate: bb + 'operand',
+    object: bb + 'TotalBases', kind: 'asserted' });
+  checkFailure(cyclic, /cycle|weighted.*operand/i);
+});
+
+test('aggregate lineage cannot contradict structured operands', () => {
+  const invalid = structuredClone(model);
+  invalid.edges = invalid.edges.filter(edge => !(edge.subject === bb + 'TotalBases'
+    && edge.predicate === bb + 'hasCountInput' && edge.object === bb + 'DoublesCount'));
+  checkFailure(invalid, /lineage.*operand/i);
+});
+
 test('display projections require supporting domain and range declarations', () => {
   const bogus = structuredClone(model);
   const display = bogus.edges.find(e => e.kind === 'domainRange' && e.object !== `${bb}Player`);

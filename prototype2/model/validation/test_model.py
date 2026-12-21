@@ -49,25 +49,17 @@ class OntologyPublicationTests(unittest.TestCase):
         self.assertIn((BB.gameDate, RDFS.range, XSD.dateTime), self.turtle)
         self.assertIn((BB.scheduledSeason, RDFS.range, XSD.integer), self.turtle)
 
-    def test_outcome_contributions_cover_hits_walks_and_sacrifices(self):
+    def test_at_bat_outcome_filter_includes_only_qualifying_results(self):
         expected = {
-            "single": (True, True, True, True, False, 1),
-            "homeRun": (True, True, True, True, False, 4),
-            "strikeout": (True, False, False, True, False, 0),
-            "reachedOnError": (True, False, False, True, False, 0),
-            "fieldersChoice": (True, False, False, True, False, 0),
-            "otherOut": (True, False, False, True, False, 0),
-            "walk": (False, False, True, True, False, 0),
-            "sacrificeFly": (False, False, False, True, True, 0),
-            "sacrificeBunt": (False, False, False, False, True, 0),
+            "single": True, "homeRun": True, "strikeout": True,
+            "reachedOnError": True, "fieldersChoice": True, "otherOut": True,
+            "walk": False, "intentionalWalk": False, "hitByPitch": False,
+            "sacrificeFly": False, "sacrificeBunt": False,
         }
-        fields = (BB.isAtBat, BB.isHit, BB.isOnBase, BB.isInObpDenominator,
-                  BB.isSacrifice, BB.totalBases)
-        for outcome, values in expected.items():
+        for outcome, qualifies in expected.items():
             with self.subTest(outcome=outcome):
                 self.assertIn((BB[outcome], RDF.type, BB.PlateAppearanceOutcome), self.turtle)
-                for field, value in zip(fields, values):
-                    self.assertIn((BB[outcome], field, Literal(value)), self.turtle)
+                self.assertEqual((BB.AtBats, BB.countsOutcome, BB[outcome]) in self.turtle, qualifies)
 
     def test_new_at_bat_outcomes_are_distinct_from_other_named_outcomes(self):
         groups = self.turtle.subjects(RDF.type, OWL.AllDifferent)

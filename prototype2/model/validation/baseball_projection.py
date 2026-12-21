@@ -5,7 +5,10 @@ from rdflib import BNode, Literal, Namespace, OWL, RDF, RDFS, URIRef
 
 FORMAT = "baseball-ontology-projection-v1"
 BB = Namespace("https://baseball-ontology-project.com/ontology/v1/")
-LINEAGE_PREDICATES = (BB.hasCountInput, BB.usesMeasure, BB.usesCountDefinition)
+LINEAGE_PREDICATES = (
+    BB.hasCountInput, BB.usesMeasure, BB.usesCountDefinition,
+    BB.operand, BB.numerator, BB.denominator,
+)
 
 
 def json_bytes(value):

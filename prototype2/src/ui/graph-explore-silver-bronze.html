@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bronze to silver | Baseball ontology</title>
+  <link rel="stylesheet" href="bronze-silver.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <a class="back" href="index.html">All explorers</a>
+        <p class="eyebrow">BASEBALL ONTOLOGY</p>
+        <h1>Bronze to silver</h1>
+        <p class="subtitle">Follow plate-appearance outcomes into counts and additive aggregates.</p>
+      </div>
+      <div class="legend" aria-label="Relationship legend">
+        <span><i class="legend-line"></i> Asserted lineage, reversed for display</span>
+        <span><i class="legend-line projected"></i> Domain / range projection</span>
+        <span><i class="legend-line explanatory"></i> Explanatory connection, not asserted</span>
+      </div>
+    </header>
+    <section class="workspace" aria-label="Bronze to silver graph">
+      <div class="toolbar">
+        <p id="status" role="status" aria-live="polite">Loading graph...</p>
+        <div class="controls" aria-label="Graph navigation">
+          <button type="button" id="zoom-in" aria-label="Zoom in" disabled>+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out" disabled>&minus;</button>
+          <button type="button" id="pan-left" aria-label="Pan left" disabled>&larr;</button>
+          <button type="button" id="pan-up" aria-label="Pan up" disabled>&uarr;</button>
+          <button type="button" id="pan-down" aria-label="Pan down" disabled>&darr;</button>
+          <button type="button" id="pan-right" aria-label="Pan right" disabled>&rarr;</button>
+          <button type="button" id="reset" disabled>Fit graph</button>
+        </div>
+      </div>
+      <div class="content">
+        <div id="graph" class="graph"></div>
+        <aside class="details" aria-labelledby="details-title" aria-live="polite">
+          <p class="eyebrow">NODE DETAILS</p>
+          <h2 id="details-title">Select a node</h2>
+          <p id="details-intro">Choose a node to see its formulas and dimension information.</p>
+          <div id="node-details"></div>
+          <details id="model-gaps">
+            <summary>Projection limitations</summary>
+            <p>These relationships have no source class specified in the projection:</p>
+            <ul id="gaps"></ul>
+            <p>Missing projection data does not prove a fact is absent from the ontology.</p>
+          </details>
+        </aside>
+      </div>
+      <p class="hint">Select a node for details &middot; Drag to pan &middot; Scroll to zoom</p>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" integrity="sha384-su5kReKyYlIFrI62mbQRKXHzFobMa7BHp1cK6julLPbnYcCW9NIZKJiTODjLPeDh" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ajv/8.17.1/ajv7.bundle.min.js" integrity="sha384-jcZuBwUEZ1r+ExnGT1U2RKoTYhFvRYDAgO5ygTRwiirVTHAh9zS50vkEpBa6FfEX" crossorigin="anonymous"></script>
+  <script src="../../model/generated/baseball-model-json-companion.js"></script>
+  <script src="../../model/generated/baseball-schema-json-companion.js"></script>
+  <script src="bronze-silver-data.js"></script>
+  <script src="bronze-silver.js" onerror="document.getElementById('status').textContent = 'Unable to load graph files or required libraries.'"></script>
+</body>
+</html>

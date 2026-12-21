@@ -40,11 +40,18 @@ class ProjectionTests(unittest.TestCase):
 
     def test_literal_types_and_unknown_property_domains_are_preserved(self):
         nodes = {node["id"]: node for node in self.projection["nodes"]}
-        single = nodes[str(BB.single)]
+        double_bases = nodes[str(BB.DoubleBasesTerm)]
         self.assertIn({
-            "predicate": str(BB.isSacrifice), "value": "false",
-            "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-        }, single["literals"])
+            "predicate": str(BB.weight), "value": "2",
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+        }, double_bases["literals"])
+        for expected in (
+            edge(BB.TotalBases, BB.operand, BB.DoubleBasesTerm),
+            edge(BB.DoubleBasesTerm, BB.operand, BB.DoublesCount),
+            edge(BB.SluggingPercentage, BB.numerator, BB.TotalBases),
+            edge(BB.SluggingPercentage, BB.denominator, BB.AtBats),
+        ):
+            self.assertIn(expected, self.projection["edges"])
         self.assertIn({
             "predicate": str(BB.formula), "value": "TotalBases / AtBats",
         }, nodes[str(BB.SluggingPercentage)]["literals"])
