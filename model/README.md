@@ -10,19 +10,22 @@ The ontology IRI and term namespace are `https://baseball-ontology-project.com/o
 |---|---|---|
 | [`baseball.ttl`](baseball.ttl) | Turtle / RDF | Editable source of the OWL ontology: classes, properties, axioms, and reference individuals. Open this file in Protégé. |
 | [`generated/baseball.owl.rdf`](generated/baseball.owl.rdf) | RDF/XML | Generated serialization of the same ontology. Do not edit it independently. |
-| [`generated/explorer-model.json`](generated/explorer-model.json) | JSON | Generated node-and-edge projection for a future explorer. |
-| [`generated/explorer-schema.json`](generated/explorer-schema.json) | JSON Schema | Generated Draft-07 schema and lineage-predicate metadata for the projection. |
+| [`generated/baseball-model.json`](generated/baseball-model.json) | JSON | Generated node-and-edge projection for the explorer. |
+| [`generated/baseball-schema.json`](generated/baseball-schema.json) | JSON Schema | Generated Draft-07 schema and lineage-predicate metadata for the projection. |
+| [`generated/baseball-model-json-companion.js`](generated/baseball-model-json-companion.js), [`generated/baseball-schema-json-companion.js`](generated/baseball-schema-json-companion.js) | JavaScript | Generated copies for opening the explorer directly from disk. |
+| [`../src/ui/graph-explorer.html`](../src/ui/graph-explorer.html) | HTML | D3 viewer for the generated projection. |
 | [`examples/events.ttl`](examples/events.ttl) | Turtle / RDF | Players, memberships, pitches, and an unfinished batter turn for exploring roles. |
 | [`examples/outcomes.ttl`](examples/outcomes.ttl) | Turtle / RDF | Completed appearances illustrating hits, non-at-bats, and additional at-bat outcomes. |
 | [`examples/ops.ttl`](examples/ops.ttl) | Turtle / RDF | Four completed appearances used to compare batter and pitcher contributions. |
-| [`validation/generate.py`](validation/generate.py) | Python | Generates or checks all three publications from Turtle. |
-| [`validation/serialize.py`](validation/serialize.py), [`validation/explorer_projection.py`](validation/explorer_projection.py) | Python | Compatibility entry points for the unified generator; the latter also contains projection logic. |
-| [`validation/explorer_validator.mjs`](validation/explorer_validator.mjs) | JavaScript module | Validates the projection against its generated schema and graph rules. |
-| [`validation/validate_explorer.mjs`](validation/validate_explorer.mjs) | Node.js | Command-line wrapper for the JavaScript validator. |
+| [`validation/generate.py`](validation/generate.py) | Python | Generates or checks all five publications from Turtle. |
+| [`validation/serialize.py`](validation/serialize.py), [`validation/baseball_projection.py`](validation/baseball_projection.py) | Python | Compatibility entry points for the unified generator; the latter also contains projection logic. |
+| [`validation/baseball_validator.mjs`](validation/baseball_validator.mjs) | JavaScript module | Validates the projection against its generated schema and graph rules. |
+| [`validation/validate_baseball.mjs`](validation/validate_baseball.mjs) | Node.js | Command-line wrapper for the JavaScript validator. |
 | [`validation/test_model.py`](validation/test_model.py) | Python | Checks ontology declarations, example outcome values, and serialization equivalence. |
 | [`validation/test_metrics.py`](validation/test_metrics.py) | Python | Checks shared metric definitions and the example contributions. |
 | [`validation/test_documentation.py`](validation/test_documentation.py) | Python | Checks local links, term and individual indexes, and structural-diagram relationships. |
-| [`validation/test_generate.py`](validation/test_generate.py), [`validation/test_projection.py`](validation/test_projection.py), [`validation/test_explorer_validator.mjs`](validation/test_explorer_validator.mjs) | Python and JavaScript | Check unified generation, drift, schema, graph rules, and module portability. |
+| [`validation/test_generate.py`](validation/test_generate.py), [`validation/test_projection.py`](validation/test_projection.py), [`validation/test_baseball_validator.mjs`](validation/test_baseball_validator.mjs) | Python and JavaScript | Check unified generation, drift, schema, graph rules, and module portability. |
+| [`validation/test_graph_explorer.mjs`](validation/test_graph_explorer.mjs), [`validation/test_graph_explorer_browser.mjs`](validation/test_graph_explorer_browser.mjs) | JavaScript | Check graph behavior and direct-open Chrome rendering and failure states. |
 | [`requirements.txt`](requirements.txt) | pip requirements | Pins RDFLib for serialization and the Python checks. |
 | [`AGENTS.md`](AGENTS.md) | Markdown | Instructions for agents maintaining the model and this README. |
 
@@ -271,22 +274,44 @@ The [W3C OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) explains classes, ind
 
 ## Explorer projection and validation
 
-The generated JSON is a view for a future JavaScript explorer, not an alternative ontology or the prototype's graph format. `nodes` contain full IRI `id`s, asserted `types`, and `literals` with a predicate, lexical value, and optional datatype or language. Named URI targets, including external datatypes, have nodes even if their type is unknown. RDFLib may normalize literal lexical forms when parsing. `edges` have `subject`, `predicate`, `object`, and `kind`; their source direction is preserved.
+The generated JSON is a view for the JavaScript explorer, not an alternative ontology or the prototype's graph format. `nodes` contain full IRI `id`s, asserted `types`, and `literals` with a predicate, lexical value, and optional datatype or language. Named URI targets, including external datatypes, have nodes even if their type is unknown. RDFLib may normalize literal lexical forms when parsing. `edges` have `subject`, `predicate`, `object`, and `kind`; their source direction is preserved.
 
 - `asserted` edges represent named-subject, named-object RDF triples. Named `rdf:type` values appear in node `types` instead of as edges.
 - `domainRange` edges are display projections derived from an object property's declared domain and range. They are **not** asserted instance relationships and do not imply that any instance exists. Other named classes and properties remain available even where a domain or range is missing.
 - Anonymous-node statements, including OWL restrictions and lists, are omitted; `omittedBlankNodeStatements` reports how many source triples involve a blank node. The projection is not a complete RDF serialization and contains no reasoner-derived facts. Formula strings remain descriptive, and missing dimension paths are not invented.
 
-The generated Draft-07 schema describes the JSON structure and ontology-derived IRI vocabularies. `explorer_validator.mjs` supports the subset of Draft-07 keywords emitted by this generator, not arbitrary schemas; unsupported keywords are reported as errors. It also checks duplicate identities, dangling edges, supported `domainRange` projections, and cycles in metric-input lineage. Cycles in general ontology relationships are allowed. The module has no Node or browser dependencies and can be imported by either environment:
+The generated Draft-07 schema describes the JSON structure and ontology-derived IRI vocabularies. `baseball_validator.mjs` supports the subset of Draft-07 keywords emitted by this generator, not arbitrary schemas; unsupported keywords are reported as errors. It also checks duplicate identities, dangling edges, supported `domainRange` projections, and cycles in metric-input lineage. Cycles in general ontology relationships are allowed. The module has no Node or browser dependencies and can be imported by either environment:
 
 ```js
-import { validateProjection } from './model/validation/explorer_validator.mjs';
+import { validateProjection } from './model/validation/baseball_validator.mjs';
 
 // model and schema are parsed JSON objects.
 const result = validateProjection(model, schema); // { valid, errors }
 ```
 
-Validation does not perform OWL reasoning, validate baseball event records, or prove that model content matches Turtle, even if the schema is current. Use the source comparison command below to check all generated artifacts. No explorer or metric computation is implemented here.
+Validation does not perform OWL reasoning, validate baseball event records, or prove that model content matches Turtle, even if the schema is current. Use the source comparison command below to check all generated artifacts. No metric computation is implemented here.
+
+### Open the graph explorer
+
+From the repository root, run:
+
+```sh
+npm start
+```
+
+This starts a local server on `127.0.0.1:8000` and opens [the graph explorer](http://localhost:8000/src/ui/graph-explorer.html) in Google Chrome on macOS, or the default browser on other platforms. Press `Ctrl+C` in the terminal to stop it. Node.js, npm, and Python 3 are required; an internet connection is needed to load D3 and AJV from cdnjs.
+
+The page shows all projected nodes and directed edges; drag to pan, scroll to zoom, or use the labeled navigation buttons. Dashed edges are display-only domain/range projections, not asserted instance relationships.
+
+Opening the HTML directly via `file://` may work, but Chrome can report `ERR_ACCESS_DENIED` for its local resources; use the local server above in that case.
+
+The page automatically loads the generated JavaScript companions and validates their contents against the generated schema. It also checks for duplicate node IDs and dangling edges. If validation fails, it displays `validation failed` and draws no graph. Unlike `baseball_validator.mjs`, the page does not check lineage cycles or whether domain/range projections have supporting assertions.
+
+The browser validates the companions, **not** the original JSON files. Run the generation command after changing Turtle and use `--check` to detect missing or stale JSON or companions. The viewer omits the same anonymous OWL restrictions as the projection and does not display calculations or node-detail panels.
+
+Earlier `explorer-*` artifact names and explorer-named validation scripts have been renamed; update external references to the baseball names listed above.
+
+The implementation uses [D3 zoom](https://d3js.org/d3-zoom), [D3 link forces](https://d3js.org/d3-force/link), and an [AJV custom keyword](https://ajv.js.org/guide/user-keywords.html) for the schema's lineage metadata.
 
 ## Regenerate and check
 
@@ -296,10 +321,14 @@ After installing the Python requirements as shown above, run these commands from
 .venv/bin/python model/validation/generate.py
 .venv/bin/python model/validation/generate.py --check
 .venv/bin/python -m unittest discover -s model/validation -v
-node model/validation/validate_explorer.mjs
-node --test model/validation/test_explorer_validator.mjs
+node model/validation/validate_baseball.mjs
+node --test model/validation/test_baseball_validator.mjs
+node --test model/validation/test_graph_explorer.mjs
+node --test model/validation/test_graph_explorer_browser.mjs
 ```
 
-The first command creates `model/generated/` if necessary and replaces the RDF/XML, JSON model, and JSON schema from `model/baseball.ttl`. The non-writing `--check` reports missing, invalid, or stale files; it compares RDF graphs including blank nodes and compares the JSON artifacts byte-for-byte. The old `serialize.py` and `explorer_projection.py` commands are compatibility aliases that also generate or check all three files. All three entry points accept `--source` and `--output-dir` to use alternate paths. The Node validator defaults to the generated model and schema; pass a model path and schema path as two arguments to validate other files.
+The first command creates `model/generated/` if necessary and replaces the RDF/XML, JSON model, JSON schema, and both JavaScript companions from `model/baseball.ttl`. The non-writing `--check` reports missing, invalid, or stale files; it compares RDF graphs including blank nodes and compares the JSON and JavaScript artifacts byte-for-byte. The `serialize.py` and `baseball_projection.py` entry points also generate or check all five files. All three entry points accept `--source` and `--output-dir` to use alternate paths. The Node validator defaults to the generated model and schema; pass a model path and schema path as two arguments to validate other files.
+
+The browser test requires Chrome and internet access. On macOS it uses the standard Chrome application path; elsewhere set `CHROME_BIN` to the Chrome executable.
 
 The tests compare the RDF graphs, including blank nodes, check selected definitions and examples, and verify local documentation links, term and individual indexes, and named relationships in the structural diagram. They do not verify every prose statement or diagram. They do **not** replace an OWL 2 DL profile check or a HermiT consistency and inference check in Protégé.

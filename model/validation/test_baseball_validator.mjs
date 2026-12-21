@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { validateProjection } from './explorer_validator.mjs';
+import { validateProjection } from './baseball_validator.mjs';
 
-const model = JSON.parse(await readFile(new URL('../generated/explorer-model.json', import.meta.url)));
-const schema = JSON.parse(await readFile(new URL('../generated/explorer-schema.json', import.meta.url)));
+const model = JSON.parse(await readFile(new URL('../generated/baseball-model.json', import.meta.url)));
+const schema = JSON.parse(await readFile(new URL('../generated/baseball-schema.json', import.meta.url)));
 const bb = 'https://baseball-ontology-project.com/ontology/v1/';
 
 function checkFailure(document, expected) {
@@ -91,7 +91,7 @@ test('literal datatypes, unexpected properties, and negative counts are rejected
 });
 
 test('the validator module can be imported without local or Node module dependencies', async () => {
-  const source = await readFile(new URL('./explorer_validator.mjs', import.meta.url));
+  const source = await readFile(new URL('./baseball_validator.mjs', import.meta.url));
   const module = await import(`data:text/javascript;base64,${source.toString('base64')}`);
   assert.deepEqual(module.validateProjection(model, schema), { valid: true, errors: [] });
 });
@@ -115,20 +115,20 @@ test('the browser module runs with no Node globals in an isolated module context
   `;
   const result = spawnSync(process.execPath, [
     '--experimental-vm-modules', '--input-type=module', '-e', script,
-    fileURLToPath(new URL('./explorer_validator.mjs', import.meta.url)),
-    fileURLToPath(new URL('../generated/explorer-model.json', import.meta.url)),
-    fileURLToPath(new URL('../generated/explorer-schema.json', import.meta.url)),
+    fileURLToPath(new URL('./baseball_validator.mjs', import.meta.url)),
+    fileURLToPath(new URL('../generated/baseball-model.json', import.meta.url)),
+    fileURLToPath(new URL('../generated/baseball-schema.json', import.meta.url)),
   ], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 });
 
 test('the Node command validates generated files and reports invalid JSON', () => {
-  const command = fileURLToPath(new URL('./validate_explorer.mjs', import.meta.url));
+  const command = fileURLToPath(new URL('./validate_baseball.mjs', import.meta.url));
   const valid = spawnSync(process.execPath, [command], { encoding: 'utf8' });
   assert.equal(valid.status, 0, valid.stderr);
   const invalid = spawnSync(process.execPath, [
     command, fileURLToPath(import.meta.url),
-    fileURLToPath(new URL('../generated/explorer-schema.json', import.meta.url)),
+    fileURLToPath(new URL('../generated/baseball-schema.json', import.meta.url)),
   ], { encoding: 'utf8' });
   assert.notEqual(invalid.status, 0);
   assert.match(invalid.stderr, /Unable to load/);

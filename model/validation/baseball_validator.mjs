@@ -137,7 +137,7 @@ function graphProblems(model, lineagePredicates, errors) {
   for (const id of nodes.keys()) if (!state.has(id)) visit(id, [id]);
 }
 
-// Supports the explicit Draft-07 subset emitted by explorer_projection.py, not arbitrary schemas.
+// Supports the explicit Draft-07 subset emitted by baseball_projection.py, not arbitrary schemas.
 export function validateProjection(model, schema) {
   const errors = [];
   schemaProblems(schema, '#', errors);

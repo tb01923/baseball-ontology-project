@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baseball ontology graph</title>
+  <link rel="stylesheet" href="graph-explorer.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">BASEBALL ONTOLOGY</p>
+        <h1>Graph explorer</h1>
+        <p class="subtitle">Explore the generated model and its relationships.</p>
+      </div>
+      <div class="legend" aria-label="Relationship legend">
+        <span><i class="legend-line"></i> Asserted</span>
+        <span><i class="legend-line projected"></i> Domain / range projection</span>
+      </div>
+    </header>
+    <section class="workspace" aria-label="Ontology graph">
+      <div class="toolbar">
+        <p id="status" role="status" aria-live="polite">Loading graph...</p>
+        <div class="controls" aria-label="Graph navigation">
+          <button type="button" id="zoom-in" aria-label="Zoom in" disabled>+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out" disabled>&minus;</button>
+          <button type="button" id="pan-left" aria-label="Pan left" disabled>&larr;</button>
+          <button type="button" id="pan-up" aria-label="Pan up" disabled>&uarr;</button>
+          <button type="button" id="pan-down" aria-label="Pan down" disabled>&darr;</button>
+          <button type="button" id="pan-right" aria-label="Pan right" disabled>&rarr;</button>
+          <button type="button" id="reset" disabled>Fit graph</button>
+        </div>
+      </div>
+      <div id="graph" class="graph"></div>
+      <p class="hint">Drag to pan &middot; Scroll to zoom &middot; Arrows show relationship direction</p>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" integrity="sha384-su5kReKyYlIFrI62mbQRKXHzFobMa7BHp1cK6julLPbnYcCW9NIZKJiTODjLPeDh" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ajv/8.17.1/ajv7.bundle.min.js" integrity="sha384-jcZuBwUEZ1r+ExnGT1U2RKoTYhFvRYDAgO5ygTRwiirVTHAh9zS50vkEpBa6FfEX" crossorigin="anonymous"></script>
+  <script src="../../model/generated/baseball-model-json-companion.js"></script>
+  <script src="../../model/generated/baseball-schema-json-companion.js"></script>
+  <script src="test.js"></script>
+  <script>
+    const showViewerLoadError = () => {
+      const status = document.getElementById('status');
+      status.textContent = 'Unable to load the viewer. Check local file access and Chrome permissions.';
+      status.classList.add('error');
+    };
+  </script>
+  <script src="graph-explorer.js" onerror="showViewerLoadError()"></script>
+</body>
+</html>

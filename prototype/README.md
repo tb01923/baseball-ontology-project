@@ -1,4 +1,5 @@
 # Baseball Ontology Prototype
+DO NOT MODIFY THIS DIRECTORY 
 
 The prototype is a browser-only application with no back end. It turns generated baseball event records into counts, derives AVG, OBP, SLG and OPS, and explains the resulting metrics. Data flows through three layers:
 

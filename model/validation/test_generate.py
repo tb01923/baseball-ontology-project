@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 import tempfile
@@ -10,7 +11,10 @@ from rdflib.compare import isomorphic
 
 MODEL = Path(__file__).resolve().parents[1]
 SCRIPTS = MODEL / "validation"
-ARTIFACTS = ("baseball.owl.rdf", "explorer-model.json", "explorer-schema.json")
+ARTIFACTS = (
+    "baseball.owl.rdf", "baseball-model.json", "baseball-schema.json",
+    "baseball-model-json-companion.js", "baseball-schema-json-companion.js",
+)
 
 
 class GenerationTests(unittest.TestCase):
@@ -73,7 +77,7 @@ class GenerationTests(unittest.TestCase):
                     path.write_bytes(content)
 
     def test_previous_entry_points_also_generate_every_artifact(self):
-        for script in ("serialize.py", "explorer_projection.py"):
+        for script in ("serialize.py", "baseball_projection.py"):
             with self.subTest(script=script), tempfile.TemporaryDirectory() as directory:
                 output = Path(directory) / "generated"
                 command = self.command(output, script)
@@ -84,6 +88,36 @@ class GenerationTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("baseball.owl.rdf", result.stderr)
                 self.assertFalse((output / "baseball.owl.rdf").exists())
+
+    def test_companions_are_executable_data_matching_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "generated"
+            source = Path(directory) / "source.ttl"
+            source.write_bytes((MODEL / "baseball.ttl").read_bytes())
+            with source.open("a", encoding="utf-8") as file:
+                file.write('\nbb:Player rdfs:label "quote \\"; window.injected = true; // \\u2028" .\n')
+            command = self.command(output)
+            command[command.index("--source") + 1] = str(source)
+            subprocess.run(command, check=True)
+            script = """
+                const fs = require('node:fs');
+                const vm = require('node:vm');
+                const context = vm.createContext({window: {}});
+                for (const path of process.argv.slice(1)) vm.runInContext(fs.readFileSync(path, 'utf8'), context);
+                process.stdout.write(JSON.stringify(context.window));
+            """
+            result = subprocess.run([
+                "node", "-e", script, str(output / "baseball-model-json-companion.js"),
+                str(output / "baseball-schema-json-companion.js"),
+            ], check=True, capture_output=True, text=True)
+            loaded = json.loads(result.stdout)
+            self.assertEqual(loaded, {
+                "EXPLORER_MODEL": json.loads((output / "baseball-model.json").read_text()),
+                "EXPLORER_SCHEMA": json.loads((output / "baseball-schema.json").read_text()),
+            })
+            before = {name: (output / name).read_bytes() for name in ARTIFACTS if name.endswith(".js")}
+            subprocess.run(command, check=True)
+            self.assertEqual(before, {name: (output / name).read_bytes() for name in before})
 
     def test_invalid_source_does_not_replace_existing_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:

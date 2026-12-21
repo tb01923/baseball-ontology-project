@@ -6,7 +6,7 @@ from pathlib import Path
 
 from rdflib import Graph, Namespace
 
-from explorer_projection import build_projection, build_schema, json_bytes
+from baseball_projection import build_projection, build_schema, json_bytes
 
 
 MODEL = Path(__file__).resolve().parents[1]
@@ -93,7 +93,7 @@ class ProjectionTests(unittest.TestCase):
         self.assertIn(str(BB.hasCountInput), schema["x-lineagePredicates"])
 
     def test_check_reports_each_stale_or_missing_artifact_without_overwriting(self):
-        script = MODEL / "validation" / "explorer_projection.py"
+        script = MODEL / "validation" / "baseball_projection.py"
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "generated"
             command = [sys.executable, str(script), "--output-dir", str(output)]
@@ -115,7 +115,7 @@ class ProjectionTests(unittest.TestCase):
             self.assertEqual(original, {path: path.read_bytes() for path in output.glob("*.json")})
 
     def test_source_changes_update_model_and_schema(self):
-        script = MODEL / "validation" / "explorer_projection.py"
+        script = MODEL / "validation" / "baseball_projection.py"
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "ontology.ttl"
             output = Path(directory) / "generated"
@@ -127,8 +127,8 @@ class ProjectionTests(unittest.TestCase):
                 file.write("\nbb:AddedProjectionTerm a owl:Class .\n")
             stale = subprocess.run(command + ["--check"], capture_output=True, text=True)
             self.assertNotEqual(stale.returncode, 0)
-            self.assertIn("explorer-model.json", stale.stderr)
-            self.assertIn("explorer-schema.json", stale.stderr)
+            self.assertIn("baseball-model.json", stale.stderr)
+            self.assertIn("baseball-schema.json", stale.stderr)
             self.assertEqual(original, {path.name: path.read_bytes() for path in output.glob("*.json")})
             subprocess.run(command, check=True)
             for name in original:

@@ -4,6 +4,8 @@
   "description": "Exploring the ideas expressed in: https://akaphenom.medium.com/turning-data-lake-architecture-right-side-out-1c021e3f1004",
   "main": "index.js",
   "scripts": {
+    "start": "python3 scripts/serve-ui.py",
+    "end": "node -e \"const { execSync } = require('child_process'); try { const out = execSync('lsof -ti tcp:8000', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); if (out) for (const pid of out.split(/\\s+/)) process.kill(Number(pid), 'SIGTERM'); } catch {}\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

@@ -8,6 +8,8 @@ The work-in-progress model describes players, teams, games, plate appearances, p
 
 The [domain requirements and examples](docs/domain-requirements.md) retain the original entity descriptions and longer-term goals. They are illustrative and may describe capabilities that are not implemented. See the [specifications](spec/capability-map.md) for the planned model scope.
 
+To open the graph explorer, run `npm start` from the repository root. The local server opens `http://localhost:8000/src/ui/graph-explorer.html`; press `Ctrl+C` in the terminal to stop it. See the [model README](model/README.md#open-the-graph-explorer) for details.
+
 ## Prototype
 
 The browser-only prototype explores baseball data, metrics, and lineage. See its [README](prototype/README.md) for components and running instructions. It is separate from the work-in-progress OWL model.

@@ -21,7 +21,7 @@ No browser server or build tool is required.
 ## Project Structure
 - `model/README.md`
 - `model/generated/baseball.owl.rdf`
-- `model/generated/explorer-model.json` and `model/generated/explorer-schema.json`
+- `model/generated/baseball-model.json` and `model/generated/baseball-schema.json`
 - `model/baseball.ttl`
 - `model/examples/`
 - `model/diagrams/`
@@ -56,12 +56,12 @@ Use concise documentation sections for each class and property:
 - Mermaid diagrams cover ontology structure, plate-appearance grain, and metric lineage.
 - A new learner can open each example in Protege and execute the documented reasoning checks.
 - Every public RDF term is discoverable from the README.
-- A generated JSON projection exposes entity relationships and metric lineage for a future viewer; its documented validator checks the projection without claiming OWL reasoning or event-record validation. See [`SPEC-explorer-projection.md`](SPEC-explorer-projection.md).
+- A generated JSON projection exposes entity relationships and metric lineage for a viewer; its documented validator checks the projection without claiming OWL reasoning or event-record validation. See [`SPEC-explorer-projection.md`](SPEC-explorer-projection.md) and [`SPEC-graph-explorer.md`](SPEC-graph-explorer.md).
 
 ## Out of Scope (Deferred)
 - SVG/PDF generated assets
 - Automated ontology website deployment
-- Interactive browser visualization
+- Interactive browser visualization in this publication scope; see the separate [`SPEC-graph-explorer.md`](SPEC-graph-explorer.md) delta.
 
 ## Open Questions
 - Whether Protege screenshots are acceptable in V1 or should remain text-first

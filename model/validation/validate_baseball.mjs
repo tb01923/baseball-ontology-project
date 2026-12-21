@@ -1,14 +1,14 @@
 import { readFile } from 'node:fs/promises';
-import { validateProjection } from './explorer_validator.mjs';
+import { validateProjection } from './baseball_validator.mjs';
 
 const args = process.argv.slice(2);
 if (args.length !== 0 && args.length !== 2) {
-  console.error('Usage: node model/validation/validate_explorer.mjs [model.json schema.json]');
+  console.error('Usage: node model/validation/validate_baseball.mjs [model.json schema.json]');
   process.exitCode = 2;
 } else {
   const [modelPath, schemaPath] = args.length ? args : [
-    new URL('../generated/explorer-model.json', import.meta.url),
-    new URL('../generated/explorer-schema.json', import.meta.url),
+    new URL('../generated/baseball-model.json', import.meta.url),
+    new URL('../generated/baseball-schema.json', import.meta.url),
   ];
   let documents;
   try {
