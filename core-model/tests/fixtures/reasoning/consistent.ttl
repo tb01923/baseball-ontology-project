@@ -1,0 +1,8 @@
+@prefix ex: <https://baseball-ontology-project.com/test/core-model/reasoning#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://baseball-ontology-project.com/test/core-model/reasoning> a owl:Ontology .
+ex:SpecificClass a owl:Class ;
+    rdfs:subClassOf ex:GeneralClass .
+ex:individual a owl:NamedIndividual, ex:SpecificClass .

@@ -1,0 +1,20 @@
+@prefix ex: <https://baseball-ontology-project.com/test/core-model/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:NameShape a sh:NodeShape ;
+    sh:targetClass ex:Player ;
+    sh:property ex:NamePropertyShape .
+
+ex:NamePropertyShape a sh:PropertyShape ;
+    sh:path ex:name ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string .
+
+ex:AgeShape a sh:NodeShape ;
+    sh:targetClass ex:Player ;
+    sh:property ex:AgePropertyShape .
+
+ex:AgePropertyShape a sh:PropertyShape ;
+    sh:path ex:age ;
+    sh:datatype xsd:integer .

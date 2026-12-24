@@ -13,7 +13,7 @@
 ## Model, generation, and lineage
 
 - [Prototype5 is frozen](docs/mdr/0013-freeze-prototype5-and-successor.md); change only freeze documentation or fixes needed to keep it runnable as it was.
-- [The successor's authoritative source](docs/mdr/0013-freeze-prototype5-and-successor.md) will be the root `core-model/` once created; Prototype5 is a historical reference, not its authority.
+- The successor's authoritative source is [`core-model/ontology.ttl`](core-model/ontology.ttl); run [`python core-model/scripts/check.py`](core-model/scripts/check.py) for its checks.
 - [Issues 12–14](docs/migration/PROTOTYPE5-INVENTORY.md#6-proposed-model-question-issues-before-slice-1) are deferred and must not be decided before their slices.
 - Build the [model first](docs/migration/PROTOTYPE5-INVENTORY.md#4-proposed-vertical-slices) and keep it source-neutral; do not implement dataset ingestion, source mappings, or statistic evaluation until their slice has started and dependent model slices are complete.
 - Preserve model identity and meaning through generation and the UI. Do not invent domain entities or relationships in generators or presentation code, including inferred relationships not explicitly modeled. Structural view and validation elements are distinct from domain facts.

@@ -22,6 +22,7 @@ regeneration, validation, and test commands.
 ## Project map
 
 - [`docs/migration/PROTOTYPE5-INVENTORY.md`](docs/migration/PROTOTYPE5-INVENTORY.md): working inventory and plan for the successor `core-model/`.
+- [`core-model/`](core-model/README.md): successor model skeleton, publication, and check command.
 - [`prototype5/core-model/`](prototype5/core-model/README.md): the current Prototype5 model, ownership, validation behavior, and known gaps.
 - [`prototype5/scripts/`](prototype5/scripts/): model publication and serving.
 - [`prototype5/generated/`](prototype5/generated/): derived RDF/XML and explorer data, not separate model authorities.

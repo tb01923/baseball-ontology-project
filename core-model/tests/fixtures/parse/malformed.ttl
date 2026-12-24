@@ -1,0 +1,3 @@
+@prefix ex: <https://baseball-ontology-project.com/test/core-model/parse#> .
+
+ex:subject ex:predicate "unterminated .

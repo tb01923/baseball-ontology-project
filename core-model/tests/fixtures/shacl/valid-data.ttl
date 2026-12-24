@@ -1,0 +1,4 @@
+@prefix ex: <https://baseball-ontology-project.com/test/core-model/> .
+
+ex:player1 a ex:Player ;
+    ex:name "Mina" .

@@ -343,7 +343,7 @@ items are listed below.
 | [3. Specify grain, completeness and record identity](#3-specify-grain-completeness-and-record-identity) | 25 | PlateAppearance, outcome, counts and grain | Decided: [0017](../mdr/0017-appearance-grain-and-identity.md) |
 | [4. Define formula and unknown/undefined semantics](#4-define-formula-and-unknownundefined-semantics) | 65 | Formula vocabulary, statistics and expressions | Decided: [0018](../mdr/0018-sparql-statistic-semantics.md) |
 | [5. Decide first-slice dimensions and attribution](#5-decide-first-slice-dimensions-and-attribution) | 22 | Dimensions, paths, side and event context | Decided: [0019](../mdr/0019-first-slice-dimensions.md) |
-| [6. Establish graph, validation and gate contracts](#6-establish-graph-validation-and-gate-contracts) | 7 | Enumerations, shapes associations and validation | Tooling decided: [ADR 0000](../adr/0000-successor-validation-tooling.md) |
+| [6. Establish graph, validation and gate contracts](#6-establish-graph-validation-and-gate-contracts) | 7 | Enumerations, shapes associations and validation | Tooling: [ADR 0000](../adr/0000-successor-validation-tooling.md); layout: [ADR 0001](../adr/0001-successor-core-model-layout.md); published-shapes entry point: [MDR 0027](../mdr/0027-generated-shapes-validation-entry-point.md); controls: [ADR 0002](../adr/0002-test-only-gate-controls.md); command and CI: [ADR 0003](../adr/0003-single-core-model-check-command.md) |
 | [7. Specify successor identity, version and lineage](#7-specify-successor-identity-version-and-lineage) | 7 | Core identity, paths and lineage vocabulary | Decided: [0021](../mdr/0021-version-and-lineage-granularity.md) |
 | [8. Separate explorer metadata from the domain ontology](#8-separate-explorer-metadata-from-the-domain-ontology) | 13 | Explorer nodes, layers, attributes, sources and structural metadata | Decided: [0022](../mdr/0022-explorer-metadata-and-applicability.md) |
 | [9. Define sample and time context](#9-define-sample-and-time-context) | 30 | Game, PlateAppearance, statistics and formula roots | Decided: [0023](../mdr/0023-sample-and-time-context.md) |
@@ -705,7 +705,7 @@ G5 lineage/propagation; G6 representation evidence.
 
 ### 6. Establish graph, validation and gate contracts
 
-**Status: Decided** for tooling: [ADR 0000](../adr/0000-successor-validation-tooling.md). Versions, graph contracts and controls remain open.
+**Status:** Tool selection is [ADR 0000](../adr/0000-successor-validation-tooling.md). The successor layout, published-shapes entry point, test-only controls, and check/CI command are recorded in [ADR 0001](../adr/0001-successor-core-model-layout.md), [MDR 0027](../mdr/0027-generated-shapes-validation-entry-point.md), [ADR 0002](../adr/0002-test-only-gate-controls.md), and [ADR 0003](../adr/0003-single-core-model-check-command.md). The implemented scope and its limits are in the [core-model README](../../core-model/README.md); domain validation and broader graph contracts remain open.
 
 **Question:** Which exact source and publication files, tools, inference,
 targets, equality and absence expectations make the accepted OWL 2 DL and
@@ -849,25 +849,20 @@ automatically official). **Affected:** those statistics and their formula
 expressions. **Requirements:** G4 scope and sources; G5 formulas and
 undefined/partial-input semantics; G6 decision evidence.
 
-## 7. Proposed G1 and G3 tooling
+## 7. Successor skeleton G1 and G3 checks
 
-These are proposals, **not implemented gate entry points**. All commands
-below are **unverified**: the named successor files and tests do not exist
-yet, and no proposed command was run in this repository. Tool choices,
-versions, inputs, inference and exit behavior need explicit decisions and
-documentation before enforcement. The existing read-only command
-`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python prototype5/scripts/generate.py --check`
-was run successfully for current Prototype5 artifacts only; it is not a
-G1, G3 or OWL 2 DL check.
+The root successor skeleton now runs the checks below through the single
+`python core-model/scripts/check.py` entry point, described in the
+[core-model README](../../core-model/README.md). These are checks of the
+empty skeleton and test-only controls, not evidence of full gate conformance.
 
-| Purpose | Proposed tool and command | Required evidence beyond the command |
+| Purpose | Current check | Scope and remaining work |
 |---|---|---|
-| G1 parse Turtle | Apache Jena RIOT: `riot --validate core-model/baseball.ttl` | **Unverified.** Also parse every input, assert parser errors fail, and test a deliberately malformed control. |
-| G1 parse RDF/XML publication | RIOT: `riot --validate core-model/generated/ontology.rdf` | **Unverified.** Resolve actual publication location/format; compare source with authorized publication, not just syntax. |
-| G1 OWL profile | ROBOT: `robot validate-profile --profile DL --input core-model/generated/ontology.rdf` | **Unverified.** Independently verify the OWL 2 DL profile with valid, deliberate profile-violation and tool-error controls; check command syntax/version before adoption. |
-| G1 inference and equality | An independent OWL 2 DL reasoner, invoked through an explicitly chosen runner | **Unverified; command TBD.** Test required inferences, class equivalences and individual equality/distinctness with positive and negative fixtures; no reasoner behavior assumed. |
-| G1/G3 shapes execution | pySHACL: `python -m pyshacl -s core-model/generated/shapes.ttl -f human core-model/tests/fixtures/valid.ttl` | **Unverified.** Decide inference and shapes graph first; run every supported graph with valid and invalid data and fail on checker errors. |
-| G3 report specificity | Python unittest with RDFLib/pySHACL: `python -m unittest discover -s core-model/tests -p 'test_shacl_reports.py'` | **Unverified; future tests.** For every negative fixture assert `sh:sourceShape`, `sh:sourceConstraintComponent`, `sh:focusNode`, and `sh:resultPath` when the expected result has one. Include an unrelated-violation control, valid control and checker-error case. |
+| G1 parsing | RIOT `--validate` parses all authored and generated Turtle files; unittest controls cover valid Turtle, malformed Turtle, and a missing input. | Turtle syntax only; RDF/XML publication is not implemented. |
+| G1 OWL profile | ROBOT `validate-profile --profile DL` checks `generated/ontology.ttl`; controls cover an OWL 2 DL fixture, a profile violation, and checker error. | Covers the empty generated ontology and fixtures, not a future domain ontology. |
+| G1 reasoning | ROBOT reasons over `generated/ontology.ttl` using HermiT; controls cover consistent and inconsistent ontologies and checker error. | Checks consistency, not domain entailment, equality, or intended inference policies. |
+| G3 SHACL | pySHACL runs test-only shapes and data with `inference="none"`; negative tests assert source shape, constraint component, focus node, and result path when present. | The published generated shapes graph is the validation entry point but is empty; tests do not establish domain validation. An unrelated violation is not accepted as the expected result. |
+| G9 controls | The unittest suite includes a passing control, deliberate violation, and checker-error case for parsing, profile, reasoning, and SHACL. | Controls establish only the listed behaviors; they do not detect every way a future change could weaken a gate. |
 
 ## 8. Risks, conflicts and unresolved classifications
 
@@ -879,17 +874,18 @@ G1, G3 or OWL 2 DL check.
   `sh:xone` reuses the event OWL list head; gen adds constraints to class
   IRIs and adds `sh:in` using OWL list heads. This does not implement
   the successor's 0004/0009/0010/0011 separate shapes graph and separate variant nodes.
-  Whether the actual ontology meets OWL 2 DL is **unverified**, not assumed
+  Whether Prototype5's actual ontology meets OWL 2 DL is **unverified**, not assumed
   to fail because of list sharing or punning.
 - **Laterality:** the two existing OWL classes share a list and do not assert
   individual distinctness. 0008 decides one Laterality concept and
   `owl:AllDifferent`, but leaves former class-term treatment open. The
   batting profile is outside 0008; unknown is not a third member.
-- **Incomplete validation:** value shapes apply when values are present;
-  neither they nor the event shape establish general record completeness.
-  OWL equality/open-world semantics and SHACL term matching differ. Existing
-  tests exercise invalid data but do not uniformly assert all G3 report
-  fields; no G3 conformance claim follows.
+- **Incomplete validation:** Prototype5's value shapes apply when values
+  are present; neither they nor the event shape establish general record
+  completeness. The successor skeleton's test-only suite now asserts the
+  required G3 fields for its SHACL negative controls, but the generated
+  shapes graph is empty and no domain validation or G3 conformance claim
+  follows. OWL equality/open-world semantics and SHACL term matching differ.
 - **Meaning and custom vocabulary:** current labels, formulas, enum
   membership and tests do not establish external correctness. Required
   standard comparisons, unknown propagation, dimension propagation, source

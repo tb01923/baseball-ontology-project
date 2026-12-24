@@ -1,0 +1,6 @@
+@prefix ex: <https://baseball-ontology-project.com/test/core-model/profile#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://baseball-ontology-project.com/test/core-model/profile-violation> a owl:Ontology .
+ex:chainProperty a owl:ObjectProperty, owl:FunctionalProperty ;
+    owl:propertyChainAxiom ( ex:chainProperty ex:chainProperty ) .

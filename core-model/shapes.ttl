@@ -1,0 +1,3 @@
+# Authored SHACL shapes for the successor model.
+@prefix bb: <https://baseball-ontology-project.com/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .

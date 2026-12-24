@@ -1,0 +1,10 @@
+@prefix ex: <https://baseball-ontology-project.com/test/core-model/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:BrokenShape a sh:NodeShape ;
+    sh:targetNode ex:player1 ;
+    sh:property ex:BrokenPropertyShape .
+
+ex:BrokenPropertyShape a sh:PropertyShape ;
+    sh:path ex:name ;
+    sh:minCount "not-an-integer" .

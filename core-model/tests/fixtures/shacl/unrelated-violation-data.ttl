@@ -1,0 +1,4 @@
+@prefix ex: <https://baseball-ontology-project.com/test/core-model/> .
+
+ex:player2 a ex:Player ;
+    ex:age "not-an-integer" .

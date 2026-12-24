@@ -1,0 +1,15 @@
+@prefix bb: <https://baseball-ontology-project.com/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://baseball-ontology-project.com/ontology> a owl:Ontology ;
+    owl:versionIRI <https://baseball-ontology-project.com/ontology/0.1.0> ;
+    rdfs:label "Baseball ontology successor model 0.1.0"@en ;
+    rdfs:seeAlso
+        <https://baseball-ontology-project.com/mdr/0005>,
+        <https://baseball-ontology-project.com/mdr/0006>,
+        <https://baseball-ontology-project.com/mdr/0009>,
+        <https://baseball-ontology-project.com/mdr/0010>,
+        <https://baseball-ontology-project.com/mdr/0013>,
+        <https://baseball-ontology-project.com/mdr/0021>,
+        <https://baseball-ontology-project.com/mdr/0027> .
