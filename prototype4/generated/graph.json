@@ -953,7 +953,17 @@
         },
         {
           "label": "Batting side",
-          "description": ""
+          "description": "",
+          "allowedValues": [
+            {
+              "id": "Left",
+              "label": "Left"
+            },
+            {
+              "id": "Right",
+              "label": "Right"
+            }
+          ]
         },
         {
           "label": "Decisive event",
@@ -965,7 +975,73 @@
         },
         {
           "label": "Final outcome",
-          "description": ""
+          "description": "",
+          "allowedValues": [
+            {
+              "id": "Single",
+              "label": "Single"
+            },
+            {
+              "id": "Double",
+              "label": "Double"
+            },
+            {
+              "id": "Triple",
+              "label": "Triple"
+            },
+            {
+              "id": "HomeRun",
+              "label": "Home run"
+            },
+            {
+              "id": "Walk",
+              "label": "Walk"
+            },
+            {
+              "id": "IntentionalWalk",
+              "label": "Intentional walk"
+            },
+            {
+              "id": "HitByPitchOutcome",
+              "label": "Hit by pitch"
+            },
+            {
+              "id": "SacrificeFly",
+              "label": "Sacrifice fly"
+            },
+            {
+              "id": "SacrificeHit",
+              "label": "Sacrifice hit"
+            },
+            {
+              "id": "Strikeout",
+              "label": "Strikeout"
+            },
+            {
+              "id": "GroundOut",
+              "label": "Ground out"
+            },
+            {
+              "id": "FlyOut",
+              "label": "Fly out"
+            },
+            {
+              "id": "LineOut",
+              "label": "Line out"
+            },
+            {
+              "id": "PopOut",
+              "label": "Pop out"
+            },
+            {
+              "id": "FieldersChoice",
+              "label": "Fielder's choice"
+            },
+            {
+              "id": "ReachedOnError",
+              "label": "Reached on error"
+            }
+          ]
         },
         {
           "label": "Game",
@@ -1015,11 +1091,95 @@
         },
         {
           "label": "Pitch outcome",
-          "description": "Intentional ball, ball, called strike, swinging strike, in play, or foul."
+          "description": "Intentional ball, ball, called strike, swinging strike, in play, or foul.",
+          "allowedValues": [
+            {
+              "id": "IntentionalBall",
+              "label": "Intentional ball"
+            },
+            {
+              "id": "Ball",
+              "label": "Ball"
+            },
+            {
+              "id": "CalledStrike",
+              "label": "Called strike"
+            },
+            {
+              "id": "SwingingStrike",
+              "label": "Swinging strike"
+            },
+            {
+              "id": "InPlay",
+              "label": "In play"
+            },
+            {
+              "id": "Foul",
+              "label": "Foul"
+            }
+          ]
         },
         {
           "label": "Pitch type",
-          "description": ""
+          "description": "",
+          "allowedValues": [
+            {
+              "id": "Changeup",
+              "label": "Changeup"
+            },
+            {
+              "id": "Curveball",
+              "label": "Curveball"
+            },
+            {
+              "id": "Cutter",
+              "label": "Cutter"
+            },
+            {
+              "id": "Eephus",
+              "label": "Eephus"
+            },
+            {
+              "id": "Forkball",
+              "label": "Forkball"
+            },
+            {
+              "id": "FourSeamFastball",
+              "label": "Four-seam fastball"
+            },
+            {
+              "id": "Knuckleball",
+              "label": "Knuckleball"
+            },
+            {
+              "id": "KnuckleCurve",
+              "label": "Knuckle-curve"
+            },
+            {
+              "id": "Screwball",
+              "label": "Screwball"
+            },
+            {
+              "id": "Sinker",
+              "label": "Sinker"
+            },
+            {
+              "id": "Slider",
+              "label": "Slider"
+            },
+            {
+              "id": "Slurve",
+              "label": "Slurve"
+            },
+            {
+              "id": "Splitter",
+              "label": "Splitter"
+            },
+            {
+              "id": "Sweeper",
+              "label": "Sweeper"
+            }
+          ]
         },
         {
           "label": "Pitcher ID",
@@ -1027,7 +1187,17 @@
         },
         {
           "label": "Pitching hand",
-          "description": ""
+          "description": "",
+          "allowedValues": [
+            {
+              "id": "Left",
+              "label": "Left"
+            },
+            {
+              "id": "Right",
+              "label": "Right"
+            }
+          ]
         }
       ],
       "dimensions": [],
@@ -1045,7 +1215,17 @@
             },
             {
               "label": "Pitching hand",
-              "description": ""
+              "description": "",
+              "allowedValues": [
+                {
+                  "id": "Left",
+                  "label": "Left"
+                },
+                {
+                  "id": "Right",
+                  "label": "Right"
+                }
+              ]
             }
           ],
           "dimensions": []
@@ -1063,7 +1243,17 @@
             },
             {
               "label": "Pitching hand",
-              "description": ""
+              "description": "",
+              "allowedValues": [
+                {
+                  "id": "Left",
+                  "label": "Left"
+                },
+                {
+                  "id": "Right",
+                  "label": "Right"
+                }
+              ]
             }
           ],
           "dimensions": []
@@ -1081,7 +1271,17 @@
             },
             {
               "label": "Pitching hand",
-              "description": ""
+              "description": "",
+              "allowedValues": [
+                {
+                  "id": "Left",
+                  "label": "Left"
+                },
+                {
+                  "id": "Right",
+                  "label": "Right"
+                }
+              ]
             }
           ],
           "dimensions": []
@@ -1095,11 +1295,95 @@
           "attributes": [
             {
               "label": "Pitch outcome",
-              "description": "Intentional ball, ball, called strike, swinging strike, in play, or foul."
+              "description": "Intentional ball, ball, called strike, swinging strike, in play, or foul.",
+              "allowedValues": [
+                {
+                  "id": "IntentionalBall",
+                  "label": "Intentional ball"
+                },
+                {
+                  "id": "Ball",
+                  "label": "Ball"
+                },
+                {
+                  "id": "CalledStrike",
+                  "label": "Called strike"
+                },
+                {
+                  "id": "SwingingStrike",
+                  "label": "Swinging strike"
+                },
+                {
+                  "id": "InPlay",
+                  "label": "In play"
+                },
+                {
+                  "id": "Foul",
+                  "label": "Foul"
+                }
+              ]
             },
             {
               "label": "Pitch type",
-              "description": ""
+              "description": "",
+              "allowedValues": [
+                {
+                  "id": "Changeup",
+                  "label": "Changeup"
+                },
+                {
+                  "id": "Curveball",
+                  "label": "Curveball"
+                },
+                {
+                  "id": "Cutter",
+                  "label": "Cutter"
+                },
+                {
+                  "id": "Eephus",
+                  "label": "Eephus"
+                },
+                {
+                  "id": "Forkball",
+                  "label": "Forkball"
+                },
+                {
+                  "id": "FourSeamFastball",
+                  "label": "Four-seam fastball"
+                },
+                {
+                  "id": "Knuckleball",
+                  "label": "Knuckleball"
+                },
+                {
+                  "id": "KnuckleCurve",
+                  "label": "Knuckle-curve"
+                },
+                {
+                  "id": "Screwball",
+                  "label": "Screwball"
+                },
+                {
+                  "id": "Sinker",
+                  "label": "Sinker"
+                },
+                {
+                  "id": "Slider",
+                  "label": "Slider"
+                },
+                {
+                  "id": "Slurve",
+                  "label": "Slurve"
+                },
+                {
+                  "id": "Splitter",
+                  "label": "Splitter"
+                },
+                {
+                  "id": "Sweeper",
+                  "label": "Sweeper"
+                }
+              ]
             },
             {
               "label": "Pitcher ID",
@@ -1107,7 +1391,17 @@
             },
             {
               "label": "Pitching hand",
-              "description": ""
+              "description": "",
+              "allowedValues": [
+                {
+                  "id": "Left",
+                  "label": "Left"
+                },
+                {
+                  "id": "Right",
+                  "label": "Right"
+                }
+              ]
             }
           ],
           "dimensions": []

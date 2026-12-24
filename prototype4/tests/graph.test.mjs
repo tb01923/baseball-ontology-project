@@ -56,3 +56,10 @@ test('accepts nodes without optional formulas or dimensions', () => {
   singles.dimensions = [];
   assert.equal(validateGraph(optional), optional);
 });
+
+test('rejects malformed attribute enumeration data', () => {
+  const invalid = structuredClone(graph);
+  const event = invalid.nodes.find(node => node.id === 'PlateAppearanceEvent');
+  event.attributes.find(attribute => attribute.label === 'Pitch type').allowedValues = [{ id: 'Slider' }];
+  assert.throws(() => validateGraph(invalid), /allowed values/i);
+});

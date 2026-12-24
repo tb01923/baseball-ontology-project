@@ -7,9 +7,10 @@ import unittest
 from pathlib import Path
 
 from rdflib import BNode, Graph, Literal, RDF, RDFS
+from rdflib.collection import Collection
 from rdflib.compare import isomorphic
 
-from test_model import BB, ROOT
+from test_model import BB, ROOT, SH
 
 
 SCRIPT = ROOT / "scripts" / "generate.py"
@@ -49,6 +50,46 @@ class GenerationTests(unittest.TestCase):
             self.assertTrue(any(attribute["label"] == "Pitch type" for attribute in pitch["attributes"]))
             self.assertEqual(pitch["dimensions"], [])
             self.assertEqual(event["iri"], str(BB.PlateAppearanceEvent))
+
+    def test_enumerations_are_published_with_their_attributes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            result = self.run_generator("--output-dir", output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            graph = json.loads((output / "graph.json").read_text())
+            expected = {
+                ("PlateAppearance", "Batting side"): {"Left", "Right"},
+                ("PlateAppearance", "Final outcome"): {"Single", "Walk", "IntentionalWalk"},
+                ("PlateAppearanceEvent", "Pitching hand"): {"Left", "Right"},
+                ("PlateAppearanceEvent", "Pitch type"): {"Curveball", "Slider", "FourSeamFastball"},
+                ("PlateAppearanceEvent", "Pitch outcome"): {"Ball", "CalledStrike", "InPlay"},
+            }
+            for (node_id, attribute_name), values in expected.items():
+                with self.subTest(attribute=attribute_name):
+                    node = next(node for node in graph["nodes"] if node["id"] == node_id)
+                    attribute = next(item for item in node["attributes"] if item["label"] == attribute_name)
+                    self.assertTrue(values <= {item["id"] for item in attribute["allowedValues"]})
+            event = next(node for node in graph["nodes"] if node["id"] == "PlateAppearanceEvent")
+            pitch = next(variant for variant in event["variantDetails"] if variant["id"] == "Pitch")
+            pitch_type = next(item for item in pitch["attributes"] if item["label"] == "Pitch type")
+            self.assertIn("Slider", {item["id"] for item in pitch_type["allowedValues"]})
+
+    def test_invalid_enumeration_definitions_fail_publication(self):
+        def missing_values(graph):
+            graph.remove((BB.PitchTypeValues, SH["in"], None))
+
+        def missing_target(graph):
+            graph.remove((BB.PitchingHandValues, SH.targetSubjectsOf, None))
+
+        def outcome_mismatch(graph):
+            head = graph.value(BB.PlateAppearanceOutcomeValues, SH["in"])
+            Collection(graph, head).append(BB.Slider)
+
+        for change in (missing_values, missing_target, outcome_mismatch):
+            with self.subTest(change=change.__name__):
+                result, output = self.generate_modified(change)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIsNone(output)
 
     def test_missing_and_ambiguous_metadata_is_rejected(self):
         def without_description(graph):

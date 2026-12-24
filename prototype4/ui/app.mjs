@@ -74,6 +74,14 @@ function showDetails(node) {
   appendList(details, 'Attributes', node.attributes, attribute => {
     const item = element('li', attribute.label);
     if (attribute.description) item.append(element('span', attribute.description, 'dimension-note'));
+    if (attribute.allowedValues) {
+      const values = element('details', undefined, 'attribute-values');
+      values.append(element('summary', `Allowed values for ${attribute.label} (${attribute.allowedValues.length})`));
+      const list = element('ul');
+      for (const value of attribute.allowedValues) list.append(element('li', value.label));
+      values.append(list);
+      item.append(values);
+    }
     return item;
   });
   appendList(details, 'Event variants', node.variants);

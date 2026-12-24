@@ -26,6 +26,14 @@ export function validateGraph(graph) {
         !Array.isArray(node.attributes) || !Array.isArray(node.variants) || !Array.isArray(node.dimensions)) {
       throw new Error('Invalid graph node.');
     }
+    for (const attribute of node.attributes) {
+      if (attribute.allowedValues !== undefined &&
+          (!Array.isArray(attribute.allowedValues) || !attribute.allowedValues.length ||
+           attribute.allowedValues.some(value => !value || typeof value.id !== 'string' || !value.id ||
+             typeof value.label !== 'string' || !value.label))) {
+        throw new Error(`Invalid allowed values: ${node.label}`);
+      }
+    }
     if (node.formula !== undefined) describeFormula(node.formula);
     ids.add(node.id);
   }

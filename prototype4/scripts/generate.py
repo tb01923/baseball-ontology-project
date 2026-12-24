@@ -12,11 +12,13 @@ from rdflib.compare import to_canonical_graph
 
 ROOT = Path(__file__).resolve().parents[1]
 BB = Namespace("https://baseball-ontology-project.com/prototype4#")
+SH = Namespace("http://www.w3.org/ns/shacl#")
 RDF_NS = str(RDF)
 XML_NS = "http://www.w3.org/XML/1998/namespace"
 ET.register_namespace("rdf", RDF_NS)
 ET.register_namespace("rdfs", str(RDFS))
 ET.register_namespace("bb", str(BB))
+ET.register_namespace("sh", str(SH))
 
 
 def one(graph, subject, predicate):
@@ -113,6 +115,26 @@ def dimensions(graph, subject):
     return result
 
 
+def attribute(graph, item):
+    result = {"label": label(graph, item),
+              "description": str(graph.value(item, RDFS.comment) or "")}
+    shapes = list(graph.objects(item, BB.valueShape))
+    if len(shapes) > 1:
+        raise ValueError(f"Multiple value shapes for attribute: {item}")
+    if shapes:
+        shape = shapes[0]
+        if ((shape, RDF.type, SH.PropertyShape) not in graph or
+                one(graph, shape, SH.path) != item or
+                one(graph, shape, SH.targetSubjectsOf) != item):
+            raise ValueError(f"Invalid value shape for attribute: {item}")
+        values = members(graph, shape, SH["in"])
+        if len(set(values)) != len(values):
+            raise ValueError(f"Duplicate enumeration values: {item}")
+        result["allowedValues"] = [{"id": identifier(value), "label": label(graph, value)}
+                                   for value in values]
+    return result
+
+
 def metadata(graph, subject, layer, nodes):
     node_id = identifier(subject)
     name = one(graph, subject, RDFS.label)
@@ -125,9 +147,7 @@ def metadata(graph, subject, layer, nodes):
         "id": node_id, "iri": str(subject), "label": str(name), "layer": layer,
         "description": str(description),
         "attributes": sorted(
-            ({"label": label(graph, item),
-              "description": str(graph.value(item, RDFS.comment) or "")}
-             for item in graph.objects(subject, BB.attribute)),
+            (attribute(graph, item) for item in graph.objects(subject, BB.attribute)),
             key=lambda item: item["label"]),
         "dimensions": dimensions(graph, subject),
     }
@@ -182,6 +202,9 @@ def project(graph):
     outcomes = sorted(graph.subjects(RDF.type, BB.Outcome), key=identifier)
     if not outcomes:
         raise ValueError("Model has no supported outcomes")
+    outcome_values = attribute(graph, BB.outcome).get("allowedValues")
+    if outcome_values is None or {value["id"] for value in outcome_values} != {identifier(outcome) for outcome in outcomes}:
+        raise ValueError("Plate-appearance outcome enumeration must match supported outcomes")
     return {"supportedOutcomes": [{"id": identifier(outcome), "label": label(graph, outcome)}
                                   for outcome in outcomes],
             "nodes": result, "edges": [{"source": a, "target": b, "kind": k}
@@ -196,7 +219,7 @@ def rdf_xml(graph):
         element = ET.SubElement(root, f"{{{RDF_NS}}}Description", {f"{{{RDF_NS}}}{attr}": str(subject)})
         for predicate, value in sorted(canonical.predicate_objects(subject), key=lambda pair: (pair[0].n3(), pair[1].n3())):
             uri = str(predicate)
-            for namespace in (str(BB), RDF_NS, str(RDFS)):
+            for namespace in (str(BB), RDF_NS, str(RDFS), str(SH)):
                 if uri.startswith(namespace):
                     child = ET.SubElement(element, f"{{{namespace}}}{uri[len(namespace):]}")
                     break

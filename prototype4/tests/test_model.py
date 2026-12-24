@@ -1,12 +1,14 @@
 import unittest
 from pathlib import Path
 
-from rdflib import Graph, Namespace, RDF, RDFS, URIRef
+from rdflib import Graph, Literal, Namespace, RDF, RDFS, URIRef
 from rdflib.collection import Collection
+from pyshacl import validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BB = Namespace("https://baseball-ontology-project.com/prototype4#")
+SH = Namespace("http://www.w3.org/ns/shacl#")
 
 
 class ModelTests(unittest.TestCase):
@@ -20,6 +22,56 @@ class ModelTests(unittest.TestCase):
         self.assertIn((prototype4.Game, RDF.type, prototype4.BronzeNode), self.graph)
         self.assertFalse(any(isinstance(term, URIRef) and str(term).startswith(prototype3)
                              for triple in self.graph for term in triple))
+
+    def test_enumerations_validate_record_values(self):
+        examples = {
+            BB.battingSide: BB.Left,
+            BB.pitchingHand: BB.Right,
+            BB.outcome: BB.Single,
+            BB.pitchOutcome: BB.CalledStrike,
+            BB.pitchType: BB.Slider,
+        }
+        serializations = {
+            "Turtle": self.graph,
+            "RDF/XML": Graph().parse(ROOT / "generated" / "baseball.owl.rdf", format="xml"),
+        }
+        for serialization, shapes in serializations.items():
+            for attribute, valid in examples.items():
+                with self.subTest(serialization=serialization, attribute=attribute):
+                    data = Graph()
+                    data.add((BB.ExampleRecord, attribute, valid))
+                    conforms, _, report = validate(data, shacl_graph=shapes)
+                    self.assertTrue(conforms, report)
+                    for invalid in (BB.UnsupportedValue, Literal("unsupported")):
+                        data.set((BB.ExampleRecord, attribute, invalid))
+                        conforms, results, report = validate(data, shacl_graph=shapes)
+                        self.assertFalse(conforms, report)
+                        self.assertIn((None, SH.resultPath, attribute), results)
+
+    def test_every_declared_enumeration_value_is_accepted(self):
+        for attribute in (BB.battingSide, BB.pitchingHand, BB.outcome, BB.pitchOutcome, BB.pitchType):
+            shape = self.graph.value(attribute, BB.valueShape)
+            self.assertIsNotNone(shape)
+            values = list(Collection(self.graph, self.graph.value(shape, SH["in"])))
+            self.assertTrue(values)
+            for value in values:
+                with self.subTest(attribute=attribute, value=value):
+                    data = Graph()
+                    data.add((BB.ExampleRecord, attribute, value))
+                    conforms, _, report = validate(data, shacl_graph=self.graph)
+                    self.assertTrue(conforms, report)
+
+    def test_enumerations_do_not_claim_record_completeness(self):
+        data = Graph()
+        data.add((BB.ExampleAppearance, RDF.type, BB.PlateAppearance))
+        conforms, _, report = validate(data, shacl_graph=self.graph)
+        self.assertTrue(conforms, report)
+
+    def test_plate_appearance_enumeration_matches_supported_outcomes(self):
+        shape = self.graph.value(predicate=SH.path, object=BB.outcome)
+        self.assertIsNotNone(shape)
+        allowed = set(Collection(self.graph, self.graph.value(shape, SH["in"])))
+        self.assertEqual(allowed, set(self.graph.subjects(RDF.type, BB.Outcome)))
 
     def test_nodes_and_event_variants_have_common_metadata(self):
         layers = (BB.BronzeNode, BB.SilverNode, BB.GoldNode)

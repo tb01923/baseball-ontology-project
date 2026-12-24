@@ -1,5 +1,6 @@
 @prefix bb: <https://baseball-ontology-project.com/prototype4#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
 
 bb:Game a bb:ModelNode, bb:BronzeNode ;
     rdfs:label "Game" ;
@@ -36,9 +37,9 @@ bb:IntentionalWalkSignal a bb:ModelNode ; rdfs:label "Intentional-walk signal" ;
 bb:game rdfs:label "Game" .
 bb:ballparkId rdfs:label "Ballpark ID" .
 bb:batterId rdfs:label "Batter ID" .
-bb:battingSide rdfs:label "Batting side" .
+bb:battingSide rdfs:label "Batting side" ; bb:valueShape bb:BattingSideValues .
 bb:opposingTeamId rdfs:label "Opposing team ID" .
-bb:outcome rdfs:label "Final outcome" .
+bb:outcome rdfs:label "Final outcome" ; bb:valueShape bb:PlateAppearanceOutcomeValues .
 bb:pitcherOfRecord rdfs:label "Pitcher of record" .
 bb:events rdfs:label "Events" ;
     rdfs:comment "Zero or more appearance events; order is established by each event's sequence." .
@@ -47,9 +48,10 @@ bb:eventSequence rdfs:label "Event sequence" ;
 bb:decisiveEvent rdfs:label "Decisive event" ;
     rdfs:comment "The event ending the appearance when known; it may be a pitch, automatic call, or intentional-walk signal." .
 bb:pitcherId rdfs:label "Pitcher ID" .
-bb:pitchingHand rdfs:label "Pitching hand" .
-bb:pitchType rdfs:label "Pitch type" .
+bb:pitchingHand rdfs:label "Pitching hand" ; bb:valueShape bb:PitchingHandValues .
+bb:pitchType rdfs:label "Pitch type" ; bb:valueShape bb:PitchTypeValues .
 bb:pitchOutcome rdfs:label "Pitch outcome" ;
+    bb:valueShape bb:PitchOutcomeValues ;
     rdfs:comment "Intentional ball, ball, called strike, swinging strike, in play, or foul." .
 
 bb:Single a bb:Outcome ; rdfs:label "Single" .
@@ -69,6 +71,56 @@ bb:LineOut a bb:Outcome ; rdfs:label "Line out" .
 bb:PopOut a bb:Outcome ; rdfs:label "Pop out" .
 bb:FieldersChoice a bb:Outcome ; rdfs:label "Fielder's choice" .
 bb:ReachedOnError a bb:Outcome ; rdfs:label "Reached on error" .
+
+bb:Left rdfs:label "Left" .
+bb:Right rdfs:label "Right" .
+
+bb:IntentionalBall rdfs:label "Intentional ball" .
+bb:Ball rdfs:label "Ball" .
+bb:CalledStrike rdfs:label "Called strike" .
+bb:SwingingStrike rdfs:label "Swinging strike" .
+bb:InPlay rdfs:label "In play" .
+bb:Foul rdfs:label "Foul" .
+
+bb:Changeup rdfs:label "Changeup" .
+bb:Curveball rdfs:label "Curveball" .
+bb:Cutter rdfs:label "Cutter" .
+bb:Eephus rdfs:label "Eephus" .
+bb:Forkball rdfs:label "Forkball" .
+bb:FourSeamFastball rdfs:label "Four-seam fastball" .
+bb:Knuckleball rdfs:label "Knuckleball" .
+bb:KnuckleCurve rdfs:label "Knuckle-curve" .
+bb:Screwball rdfs:label "Screwball" .
+bb:Sinker rdfs:label "Sinker" .
+bb:Slider rdfs:label "Slider" .
+bb:Slurve rdfs:label "Slurve" .
+bb:Splitter rdfs:label "Splitter" .
+bb:Sweeper rdfs:label "Sweeper" .
+
+bb:BattingSideValues a sh:PropertyShape ;
+    sh:targetSubjectsOf bb:battingSide ;
+    sh:path bb:battingSide ;
+    sh:in ( bb:Left bb:Right ) .
+bb:PitchingHandValues a sh:PropertyShape ;
+    sh:targetSubjectsOf bb:pitchingHand ;
+    sh:path bb:pitchingHand ;
+    sh:in ( bb:Left bb:Right ) .
+bb:PlateAppearanceOutcomeValues a sh:PropertyShape ;
+    sh:targetSubjectsOf bb:outcome ;
+    sh:path bb:outcome ;
+    sh:in ( bb:Single bb:Double bb:Triple bb:HomeRun bb:Walk bb:IntentionalWalk
+        bb:HitByPitchOutcome bb:SacrificeFly bb:SacrificeHit bb:Strikeout
+        bb:GroundOut bb:FlyOut bb:LineOut bb:PopOut bb:FieldersChoice bb:ReachedOnError ) .
+bb:PitchOutcomeValues a sh:PropertyShape ;
+    sh:targetSubjectsOf bb:pitchOutcome ;
+    sh:path bb:pitchOutcome ;
+    sh:in ( bb:IntentionalBall bb:Ball bb:CalledStrike bb:SwingingStrike bb:InPlay bb:Foul ) .
+bb:PitchTypeValues a sh:PropertyShape ;
+    sh:targetSubjectsOf bb:pitchType ;
+    sh:path bb:pitchType ;
+    sh:in ( bb:Changeup bb:Curveball bb:Cutter bb:Eephus bb:Forkball bb:FourSeamFastball
+        bb:Knuckleball bb:KnuckleCurve bb:Screwball bb:Sinker bb:Slider bb:Slurve
+        bb:Splitter bb:Sweeper ) .
 
 bb:BatterDimension a bb:Dimension ; rdfs:label "Batter" ;
     bb:path [ bb:steps ( bb:batterId ) ] .

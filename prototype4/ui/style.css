@@ -35,7 +35,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; height: calc(
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .65rem .8rem; border-bottom: 1px solid var(--border); }
 button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: .3rem; padding: .3rem .6rem; cursor: pointer; }
 button:hover { border-color: var(--muted); }
-button:focus-visible, .node:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+button:focus-visible, .node:focus-visible, .attribute-values summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .control-label, .hint { color: var(--muted); font-size: .78rem; }
 .control-label { margin-left: .5rem; }
 .hint { margin-left: .5rem; }
@@ -66,6 +66,8 @@ aside ul { padding-left: 1.2rem; }
 .kind, .muted, .dimension-note { color: var(--muted); }
 .formula { background: var(--background); border: 1px solid var(--border); padding: .6rem; font-family: ui-monospace, monospace; font-size: .78rem; overflow-wrap: anywhere; }
 .dimension-note { display: block; font-size: .8rem; }
+.attribute-values { margin-top: .2rem; }
+.attribute-values summary { color: var(--muted); cursor: pointer; font-size: .8rem; }
 .link-node { display: block; text-align: left; width: 100%; margin-top: .35rem; }
 @media (max-width: 760px) {
   main { display: flex; flex-direction: column; height: auto; min-height: 0; }

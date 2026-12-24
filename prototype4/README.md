@@ -41,6 +41,26 @@ the executable on your system. It starts an isolated temporary Chrome profile
 and local server, then stops both. The RDF tests check that the generated
 RDF/XML is graph-isomorphic to Turtle, including blank nodes.
 
+## Enumerated values
+
+The Turtle model defines SHACL allowed-value lists for batting side, pitching
+hand, plate-appearance outcome, pitch outcome, and pitch type. Values are
+model IRIs, not string literals; the explorer displays their labels in
+expandable lists. The generated RDF/XML contains the same shapes.
+
+After installing the requirements above, validate an RDF data file explicitly:
+
+```sh
+prototype4/.venv/bin/pyshacl -s prototype4/model/baseball.ttl path/to/data.ttl
+```
+
+The shapes check values where these properties occur; they do not require
+missing properties or validate record completeness. A loader does not run
+this validation automatically. The pitch-type list is an initial, extensible
+vocabulary based on [MLB's pitch-type glossary](https://www.mlb.com/glossary/pitch-types);
+additional classifications and source mappings may be needed. Values outside
+the current lists fail validation until the model is updated.
+
 ## Model and lineage
 
 - `model/baseball.ttl` is the only hand-maintained model.
@@ -88,9 +108,10 @@ decisive side unavailable. Multiple events must not multiply one appearance.
 The initial supported outcome list is in the Turtle file. Unknown,
 unsupported, or ambiguously classified outcomes do not imply zero
 contribution. The model describes definitions and lineage; it does not
-validate actual game records, generate games, calculate metrics, or implement
-an OWL reasoner. RDF/XML is a serialization of these RDF definitions, not a
-claim that OWL alone executes formulas or enforces complete records.
+automatically validate actual game records, generate games, calculate metrics,
+or implement an OWL reasoner. RDF/XML is a serialization of these RDF
+definitions, not a claim that OWL alone executes formulas or enforces complete
+records.
 
 Automatic dimension propagation, source-independent record completeness,
 formal transformation representation, and richer variant presentation are
