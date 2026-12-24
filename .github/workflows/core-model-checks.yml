@@ -14,12 +14,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
         with:
-          distribution: temurin
-          java-version: "21.0.13+11"
-      - uses: actions/setup-python@v5
+          distribution: zulu
+          java-version: "21.0.13.1"
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.9.6"
       - name: Install Apache Jena RIOT 6.4.0
@@ -27,6 +27,7 @@ jobs:
           curl --fail --location --silent --show-error \
             https://archive.apache.org/dist/jena/binaries/apache-jena-6.4.0.zip \
             --output "$RUNNER_TEMP/apache-jena.zip"
+          echo "ace2412aaba628a8c78fb4d10093240b7e8ada02764fbc132a530f851ed3bb019ef5be7c527ef88bf94fe9a56294f259755623894b566c10880577bb1a156104  $RUNNER_TEMP/apache-jena.zip" | sha512sum --check
           unzip -q "$RUNNER_TEMP/apache-jena.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/apache-jena-6.4.0/bin" >> "$GITHUB_PATH"
       - name: Install ROBOT 1.9.11
@@ -34,6 +35,9 @@ jobs:
           curl --fail --location --silent --show-error \
             https://github.com/ontodev/robot/releases/download/v1.9.11/robot.jar \
             --output "$RUNNER_TEMP/robot.jar"
+          robot_version=$(java -jar "$RUNNER_TEMP/robot.jar" --version)
+          echo "$robot_version"
+          test "$robot_version" = "ROBOT version 1.9.11"
           mkdir -p "$RUNNER_TEMP/robot-bin"
           printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' \
             "$RUNNER_TEMP/robot.jar" > "$RUNNER_TEMP/robot-bin/robot"
@@ -41,5 +45,16 @@ jobs:
           echo "$RUNNER_TEMP/robot-bin" >> "$GITHUB_PATH"
       - name: Install pinned Python dependencies
         run: python -m pip install -r core-model/requirements.txt
+      - name: Verify tool versions
+        run: |
+          java_version=$(java -version 2>&1)
+          printf '%s\n' "$java_version"
+          printf '%s\n' "$java_version" | grep -Eq '^openjdk version "21([.+"]|$)'
+          riot_version=$(riot --version)
+          printf '%s\n' "$riot_version"
+          test "$riot_version" = "Apache Jena RIOT version 6.4.0"
+          robot_version=$(robot --version)
+          printf '%s\n' "$robot_version"
+          test "$robot_version" = "ROBOT version 1.9.11"
       - name: Run all core-model checks
         run: python core-model/scripts/check.py
