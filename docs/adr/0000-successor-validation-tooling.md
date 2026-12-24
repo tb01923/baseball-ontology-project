@@ -25,9 +25,11 @@ unspecified. They support the OWL and shapes decisions in
 
 ## Consequences
 
-- The successor does not yet exist; this decision is not yet implemented.
-  Implementation and verification: **issue: TBD**.
-- Exact versions, commands, checked graphs, and expected reasoner results
+- The successor skeleton implements these tool choices. The current versions,
+  commands, checked graphs, and scope are documented in the
+  [core-model README](../../core-model/README.md); environment alignment is
+  recorded in [ADR 0004](0004-align-local-and-ci-tool-environments.md).
+- Domain-specific expected reasoner results and broader graph contracts
   remain open in the [inventory](../migration/PROTOTYPE5-INVENTORY.md#6-establish-graph-validation-and-gate-contracts).
   Verify tool capabilities and command behavior with valid, violating and
   checker-error controls before relying on them. If a selected tool or

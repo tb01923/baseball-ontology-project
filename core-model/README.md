@@ -27,11 +27,13 @@ conformance claim.
 
 ## Run
 
-Install the pinned dependencies into the repository's existing virtual
-environment, activate it, then run the single check command from the
-repository root:
+Use Python 3.12 and Java 21 locally, with Jena RIOT 6.4.0 and ROBOT 1.9.11
+available on `PATH`. Create a Python 3.12 virtual environment if needed,
+install the pinned dependencies, activate it, then run the single check
+command from the repository root:
 
 ```sh
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r core-model/requirements.txt
 source .venv/bin/activate
 python core-model/scripts/check.py
@@ -57,15 +59,19 @@ environment on 2026-12-24:
 
 | Tool | Observed version |
 |---|---|
-| Java runtime | OpenJDK 21.0.13.1 (2026-11-17) |
+| Java runtime | Homebrew OpenJDK 21.0.13.1 (2026-11-17) |
 | Apache Jena RIOT | 6.4.0 |
 | ROBOT | 1.9.11 |
-| Python in `.venv` | 3.9.6 |
+| Python in `.venv` | 3.12.16 |
 | pySHACL | 0.30.1 |
 | RDFLib | 7.1.4 |
 
-CI uses Java 21, Jena 6.4.0, ROBOT 1.9.11, Python 3.9.6, and the pinned
-Python package versions in `requirements.txt`.
+CI uses Azul Java 21.0.13.1, Jena 6.4.0, ROBOT 1.9.11, Python 3.12.16,
+and the pinned Python package versions in `requirements.txt`. Local and CI
+share the Python 3.12 minor and Java 21 major versions; Java distributions
+may differ. CI verifies the Jena archive's SHA-512 and the ROBOT JAR
+version and checks all three tool versions before running the checks; see
+[ADR 0004](../docs/adr/0004-align-local-and-ci-tool-environments.md).
 
 ## Check scope and limits
 
@@ -84,8 +90,10 @@ Python package versions in `requirements.txt`.
   validation.
 - **G9:** Parse, profile, reasoning, and SHACL controls include a passing
   case, a deliberate violation that fails validation, and a checker-error
-  case. These controls cover only the commands and fixtures described
-  here; they do not establish that changes cannot weaken the checks.
+  case. An isolated control also checks that the check command fails when
+  ROBOT exits with an error. These controls cover only the commands and
+  fixtures described here; they do not establish that changes cannot
+  weaken the checks.
 
 No datasets, source mappings, or statistic evaluation are implemented;
 they are deferred as described in the

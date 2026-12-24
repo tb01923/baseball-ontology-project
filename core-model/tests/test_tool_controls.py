@@ -1,4 +1,7 @@
+import os
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +12,38 @@ FIXTURES = CORE_MODEL / "tests" / "fixtures"
 
 
 class ToolControlTests(unittest.TestCase):
+    def test_check_command_fails_when_robot_exits_with_error(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            model = root / "core-model"
+            shutil.copytree(CORE_MODEL / "scripts", model / "scripts")
+            for name in ("ontology.ttl", "shapes.ttl", "explorer.ttl"):
+                shutil.copyfile(CORE_MODEL / name, model / name)
+
+            tools = root / "bin"
+            tools.mkdir()
+            for name, body in (
+                ("riot", "exit 0"),
+                ("robot", 'echo "intentional robot failure" >&2\nexit 73'),
+            ):
+                executable = tools / name
+                executable.write_text(f"#!/bin/sh\n{body}\n")
+                executable.chmod(0o755)
+
+            result = subprocess.run(
+                [sys.executable, str(model / "scripts" / "check.py")],
+                cwd=root,
+                env={**os.environ, "PATH": str(tools)},
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("== Validate generated ontology against OWL 2 DL ==", result.stdout)
+        self.assertIn("intentional robot failure", result.stderr)
+        self.assertNotIn("== Run core-model unittest suite ==", result.stdout)
+
     def run_riot(self, path):
         return subprocess.run(
             ["riot", "--validate", str(path)],
