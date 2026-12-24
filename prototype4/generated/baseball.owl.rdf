@@ -1,0 +1,680 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:bb="https://baseball-ontology-project.com/prototype4#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#AtBats">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Only listed qualifying outcomes are counted; unsupported outcomes remain unknown.</rdfs:comment>
+    <rdfs:label>At Bats</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb175e24571d9aef5436c51cd3a7bc4889735bc08f30593a1e55fa2cd1e75bdbc62" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#AutomaticBall">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>An automatic ball within a plate appearance.</rdfs:comment>
+    <rdfs:label>Automatic ball</rdfs:label>
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitcherId" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchingHand" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#AutomaticStrike">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>An automatic strike within a plate appearance.</rdfs:comment>
+    <rdfs:label>Automatic strike</rdfs:label>
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitcherId" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchingHand" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#BallparkDimension">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Dimension" />
+    <rdfs:label>Ballpark</rdfs:label>
+    <bb:path rdf:nodeID="cb170df84be611c12655f38333dc4f3e2c7369ad96cd604727ceec80b09d541a225" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#BatterDimension">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Dimension" />
+    <rdfs:label>Batter</rdfs:label>
+    <bb:path rdf:nodeID="cb12f23806c96b2567afa76f09195e97e759ad393746a12dd8cc80df847c4419f77" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#BattingSideDimension">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Dimension" />
+    <rdfs:comment>The decisive side; unknown if a side change leaves it unavailable.</rdfs:comment>
+    <rdfs:label>Batting side</rdfs:label>
+    <bb:path rdf:nodeID="cb8f450750bb0d689c8cc2fe657770a700987ae3353305919082209e5cb237707a" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Count">
+    <rdfs:comment>An unsupported or missing outcome has an unknown contribution, not a zero contribution.</rdfs:comment>
+    <bb:unknownOutcome rdf:resource="https://baseball-ontology-project.com/prototype4#Unknown" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Double">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Double</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Doubles">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Plate appearances scored as doubles.</rdfs:comment>
+    <rdfs:label>Doubles</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb254d906b8d551790faf3652cd12da9442ba1e9b5bbc65ec51b5e7ba145613e750" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#FieldersChoice">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Fielder's choice</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#FlyOut">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Fly out</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Game">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#BronzeNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>A game supplies the ballpark for its plate appearances.</rdfs:comment>
+    <rdfs:label>Game</rdfs:label>
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#ballparkId" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#GroundOut">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Ground out</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#HitByPitch">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Plate appearances scored as hit by pitch.</rdfs:comment>
+    <rdfs:label>Hit by Pitch</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb1ba48db70ec342bf2a2bde01c4b88a5ecb5975d81cb966abf5af6a553baf17deb" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#HitByPitchOutcome">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Hit by pitch</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Hits">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>The sum of singles, doubles, triples, and home runs.</rdfs:comment>
+    <rdfs:label>Hits</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb3a8808b6f8758f3e9f89b88ef6ddbfe9d8a38bd684207b7995bee753a61a7444" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#HomeRun">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Home run</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#HomeRuns">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Plate appearances scored as home runs.</rdfs:comment>
+    <rdfs:label>Home Runs</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb2474b200f947485ff5c6491e50bfe9a4a5e2c64d2cbaa350759053a9800572468" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#IntentionalWalk">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Intentional walk</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#IntentionalWalkSignal">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>A signal ending the plate appearance with an intentional walk.</rdfs:comment>
+    <rdfs:label>Intentional-walk signal</rdfs:label>
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitcherId" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchingHand" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#LineOut">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Line out</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#MatchupDimensions">
+    <bb:dimension rdf:resource="https://baseball-ontology-project.com/prototype4#BallparkDimension" />
+    <bb:dimension rdf:resource="https://baseball-ontology-project.com/prototype4#BatterDimension" />
+    <bb:dimension rdf:resource="https://baseball-ontology-project.com/prototype4#BattingSideDimension" />
+    <bb:dimension rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupPitcherDimension" />
+    <bb:dimension rdf:resource="https://baseball-ontology-project.com/prototype4#OpposingTeamDimension" />
+    <bb:dimension rdf:resource="https://baseball-ontology-project.com/prototype4#PitchingHandDimension" />
+    <bb:missingValue rdf:resource="https://baseball-ontology-project.com/prototype4#Unknown" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#MatchupPitcherDimension">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Dimension" />
+    <rdfs:comment>The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record.</rdfs:comment>
+    <rdfs:label>Matchup pitcher</rdfs:label>
+    <bb:path rdf:nodeID="cbc46c6137de39228fee78197145bf3f2351439136841823e8e2465f6f95b8c074" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#OBP">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#GoldNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>On-base percentage; undefined when its denominator is zero.</rdfs:comment>
+    <rdfs:label>OBP</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb2ad22e334064dc55c1ef8c0d2e2b4ee274cdaffd767d610a6cabd1927be2da147" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#OPS">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#GoldNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>OBP plus SLG. OPS Against is a matchup slice of this same definition.</rdfs:comment>
+    <rdfs:label>OPS</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb1efcfe1e7e0e9c5608a85e559d2549178530b3de15db47414c7336554183e36c3" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#OpposingTeamDimension">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Dimension" />
+    <rdfs:label>Opposing team</rdfs:label>
+    <bb:path rdf:nodeID="cb199d26ee955272651d737003e9820551a643af7ce0adf718cc745b089d182e08f" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Pitch">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>An actual thrown pitch.</rdfs:comment>
+    <rdfs:label>Pitch</rdfs:label>
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchOutcome" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchType" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitcherId" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchingHand" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#PitchingHandDimension">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Dimension" />
+    <rdfs:comment>The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent.</rdfs:comment>
+    <rdfs:label>Pitching hand</rdfs:label>
+    <bb:path rdf:nodeID="cb3577688b1d7e5340c6dbdfb307b41cc6b9f3abcdb0f8b6008f4e3c73726fdbc8" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#PlateAppearance">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#BronzeNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>A batter's turn, with a final outcome when known and a separate pitcher of record.</rdfs:comment>
+    <rdfs:label>Plate Appearance</rdfs:label>
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#batterId" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#battingSide" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#decisiveEvent" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#events" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#game" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#opposingTeamId" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#outcome" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitcherOfRecord" />
+    <bb:source rdf:resource="https://baseball-ontology-project.com/prototype4#Game" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#PlateAppearanceEvent">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#BronzeNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>An ordered event, primarily a pitch; automatic calls and intentional-walk signals are occasional alternatives.</rdfs:comment>
+    <rdfs:label>Plate Appearance Event</rdfs:label>
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#eventSequence" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchOutcome" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchType" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitcherId" />
+    <bb:attribute rdf:resource="https://baseball-ontology-project.com/prototype4#pitchingHand" />
+    <bb:source rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:variant rdf:resource="https://baseball-ontology-project.com/prototype4#AutomaticBall" />
+    <bb:variant rdf:resource="https://baseball-ontology-project.com/prototype4#AutomaticStrike" />
+    <bb:variant rdf:resource="https://baseball-ontology-project.com/prototype4#IntentionalWalkSignal" />
+    <bb:variant rdf:resource="https://baseball-ontology-project.com/prototype4#Pitch" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#PopOut">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Pop out</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#ReachedOnError">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Reached on error</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#SLG">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#GoldNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdfs:comment>Slugging percentage; undefined when at-bats are zero.</rdfs:comment>
+    <rdfs:label>SLG</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb27a5e5805d17ee2a4932877e61f3aa1a42f87a705f1c50c40077e7805bb59dbca" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#SacrificeFlies">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Plate appearances scored as sacrifice flies.</rdfs:comment>
+    <rdfs:label>Sacrifice Flies</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb1e4bc2252610655a9fcf1906230634d8d127e9bfaa688638c1e5b51ea69fba2bb" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#SacrificeFly">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Sacrifice fly</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#SacrificeHit">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:comment>A scored sacrifice hit, typically a sacrifice bunt; not an at-bat or OBP contribution.</rdfs:comment>
+    <rdfs:label>Sacrifice hit</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#SacrificeHits">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Scored sacrifice hits, typically bunts; not an operand of OPS.</rdfs:comment>
+    <rdfs:label>Sacrifice Hits</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb312ba94bcb480db814f043c5da69b3225490b71ec06c911c046901fc0f28a53d1" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Single">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Single</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Singles">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Plate appearances scored as singles.</rdfs:comment>
+    <rdfs:label>Singles</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb2a51431babd73b62c927ab05bc130a41cf3a6a23f5bcee5d57ea463aa8423f49a" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Strikeout">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Strikeout</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#TotalBases">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Bases from hits, weighted by hit type.</rdfs:comment>
+    <rdfs:label>Total Bases</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb1aee813c068b4ce6b006497d53f8a746b73640501acbbc67c983d16d8c034a2d3" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Triple">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Triple</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Triples">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Plate appearances scored as triples.</rdfs:comment>
+    <rdfs:label>Triples</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb1f6324688668d4da81254fd3d40e5141633167e4f2171773c06480bb2371e9456" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Walk">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Outcome" />
+    <rdfs:label>Walk</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#Walks">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#ModelNode" />
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#SilverNode" />
+    <rdfs:comment>Plate appearances scored as walks or intentional walks.</rdfs:comment>
+    <rdfs:label>Walks</rdfs:label>
+    <bb:dimensionSet rdf:resource="https://baseball-ontology-project.com/prototype4#MatchupDimensions" />
+    <bb:formula rdf:nodeID="cb1e4b5b40f30085577bca040c54da18c9537c06e8b6c5e93bf1e1728232a92cf4c" />
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#ballparkId">
+    <rdfs:label>Ballpark ID</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#batterId">
+    <rdfs:label>Batter ID</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#battingSide">
+    <rdfs:label>Batting side</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#decisiveEvent">
+    <rdfs:comment>The event ending the appearance when known; it may be a pitch, automatic call, or intentional-walk signal.</rdfs:comment>
+    <rdfs:label>Decisive event</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#eventSequence">
+    <rdfs:comment>The event's order within its appearance.</rdfs:comment>
+    <rdfs:label>Event sequence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#events">
+    <rdfs:comment>Zero or more appearance events; order is established by each event's sequence.</rdfs:comment>
+    <rdfs:label>Events</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#game">
+    <rdfs:label>Game</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#opposingTeamId">
+    <rdfs:label>Opposing team ID</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#outcome">
+    <rdfs:label>Final outcome</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#pitchOutcome">
+    <rdfs:comment>Intentional ball, ball, called strike, swinging strike, in play, or foul.</rdfs:comment>
+    <rdfs:label>Pitch outcome</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#pitchType">
+    <rdfs:label>Pitch type</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#pitcherId">
+    <rdfs:label>Pitcher ID</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#pitcherOfRecord">
+    <rdfs:label>Pitcher of record</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://baseball-ontology-project.com/prototype4#pitchingHand">
+    <rdfs:label>Pitching hand</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb10c41071f9be5a3c11cc552ec240c96403cdaf5d86b8a1f4c84ae9f887b1b88cb">
+    <rdf:first rdf:nodeID="cb618cc56d1bcc29cd8eab240ddcd4746b02e0d3853e136392d239482f93898d2e" />
+    <rdf:rest rdf:nodeID="cb1ebcfe0476fa7d2bd95e92b7f710ffba2a14d75496a5af9361b805ff56c770447" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1158df2959dc9a7a4d0dc779fefd3399c285d286b95f74bcd6197b0171e338469">
+    <rdf:first rdf:nodeID="cb21b1e05a33a427eeefc43bffd2f293a5048b43a11765e2341ba740b0fa1354d9" />
+    <rdf:rest rdf:nodeID="cb13f8c6bb86c6bc31bdb9b72a00c65f4694bad5a466840881be9bb5c429b8d0a12" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb11f2fc47570f7b24a145f3be4af5c300c40defc320ec42a4b3f9ca8bccfcc583c">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#Triple" />
+    <rdf:rest rdf:nodeID="cb1d9ce9cbd74e688fa05969505598df9b66e31302e2e33b7096374de2e25165fa5" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1282375551734678cf3dfa9718fc212c078734b7f46ed91d7297f14585205dbca">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#FlyOut" />
+    <rdf:rest rdf:nodeID="cb2606a1d9b120fce82b6dc68a7525f8c0f0511cae5426628bc064f65c7e4e08570" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb12f23806c96b2567afa76f09195e97e759ad393746a12dd8cc80df847c4419f77">
+    <bb:steps rdf:nodeID="cb2684ee39b9a948ec1cd327cf1355f10750122fcfae96ac59c6f04b156c31c87eb" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb13c6cddb37240d5ef1b82dfcb8aa2263a733ba44bc6a112bab9cbca172f3ebaee">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#game" />
+    <rdf:rest rdf:nodeID="cb1c5dc0be2488b2285626a6c5316295bf5586330faa415a72a0b5e3a4c39680670" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb13f8c6bb86c6bc31bdb9b72a00c65f4694bad5a466840881be9bb5c429b8d0a12">
+    <rdf:first rdf:nodeID="cb69102dda32a763cf467e525614635b938dc2c56da87cd3e719f65d66dec2076b" />
+    <rdf:rest rdf:nodeID="cb1ceb6ca3342f6f663b6afa80096c22111c009624c7d5d950a40aa8925625a9314" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb142a42f22ad70b9bfc54ef8b63c53662e97e28bde0fd1ab2cd6658abf8ddff65f">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#SacrificeFlies" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb145d12f4c343cf75db2034656ca388de57106c49c523d3d4e121d0881fcf59049">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#ReachedOnError" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb147b86fbfaea0e0f9d56d0fb4e4d3a185a096333ca1dcce989db746a499d9d3e5">
+    <rdf:first rdf:nodeID="cbc690106aea2dc06a682eefc8479a7a42e34a8f9d5b0bdc901e5ef09433ad9cd0" />
+    <rdf:rest rdf:nodeID="cb17b62eb8bd9772781415a1e4de0ff1b29db6b15560ef78028eb1313c287d85edc" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb14c726d136d4827723bcdfd8d85adc74c1360b53d314e2334afa90d42afab5e37">
+    <rdf:first rdf:nodeID="cb1756746d52d3fd74e5b4c1b3393de6c9498dc3016eacf8d70f53e399620038d5b" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1529e5d11c69f63acbe8976541400496c2fcbee9f055bc2a12a0cd323ee8aadd2">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#HomeRuns" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb154d122ac3de59c418b7ea2ad74546d1351c423a0f3c5fdb8cb30252e427e95ac">
+    <rdf:first rdf:nodeID="cba98e941d11f90216f8637ce461177d6a3e434507f0668a50b1123b4dfa4c5b87" />
+    <rdf:rest rdf:nodeID="cb1fb1f28a23d04ed745d56db778ea1ca686c7195b87436814d96d554e40300ec82" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb15bdee7a4931c321bdaf7cf5ad8a943aafb9511685f5f6ef1ed222cfcfd8a2e7e">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#AtBats" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1637f2c0394df9483d3d7a3667c1c3a5719ffe1af8b274e8007827047c792c757">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Triples" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb16a5a2e389b8cad047eadcae98bb10253ace8f24b507163c9f0a20144c447ca45">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#GroundOut" />
+    <rdf:rest rdf:nodeID="cb1282375551734678cf3dfa9718fc212c078734b7f46ed91d7297f14585205dbca" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb16e94601a96118d3561e0794a92933323c52410322d7a4137021559b41202bffd">
+    <rdf:first rdf:nodeID="cb1637f2c0394df9483d3d7a3667c1c3a5719ffe1af8b274e8007827047c792c757" />
+    <rdf:rest rdf:nodeID="cb18b23d8b180afd95d91608b7349ce15b351316a02d89edab48a4eb68181fd1e70" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb16ea3620372c9e6020ca1b57c0c1fb6773846a6592cb918adb45bade8d58c0497">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#SLG" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb170df84be611c12655f38333dc4f3e2c7369ad96cd604727ceec80b09d541a225">
+    <bb:steps rdf:nodeID="cb13c6cddb37240d5ef1b82dfcb8aa2263a733ba44bc6a112bab9cbca172f3ebaee" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1756746d52d3fd74e5b4c1b3393de6c9498dc3016eacf8d70f53e399620038d5b">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#HomeRuns" />
+    <bb:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</bb:weight>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb175e24571d9aef5436c51cd3a7bc4889735bc08f30593a1e55fa2cd1e75bdbc62">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb1aca813aef72fae6afd37660c78e14d05f1914747e7939bcc4ecbf4954eacb62e" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb17b62eb8bd9772781415a1e4de0ff1b29db6b15560ef78028eb1313c287d85edc">
+    <rdf:first rdf:nodeID="cb18e8092cc0a8264acc3e48938776dcc4216ed5e55f6e5cc3b0b1309cc7770bdd2" />
+    <rdf:rest rdf:nodeID="cbf3b6a4289810eee042e5f21eb741f4ba38f5e6ffec0eb0fa3942e4494ef94086" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1866611e24a8d63f66bf9df3b2a166fbf9470ba00cd6fde63368f8f22f9b1b823">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#HitByPitchOutcome" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb18b23d8b180afd95d91608b7349ce15b351316a02d89edab48a4eb68181fd1e70">
+    <rdf:first rdf:nodeID="cb1529e5d11c69f63acbe8976541400496c2fcbee9f055bc2a12a0cd323ee8aadd2" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb18bd4f0026c1fafd6e2a067305785c00efc5eb2dcc9af55c612df66825cb868e9">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#IntentionalWalk" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb18e8092cc0a8264acc3e48938776dcc4216ed5e55f6e5cc3b0b1309cc7770bdd2">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Doubles" />
+    <bb:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</bb:weight>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb18f6cae666af57a60fa9b859329bda9da90b17225a3f4d518378b452d3801ee7">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Singles" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb199d26ee955272651d737003e9820551a643af7ce0adf718cc745b089d182e08f">
+    <bb:steps rdf:nodeID="cb1eb3a23f6abbeed60d14a3a88faed94b804fee9b81e655f7e6b75b7096b819a88" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1a733a49bdc5b9afd89c2c02694207ea29bf6bae26ce004078ba1569ed23ce2bb">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#Double" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1aca813aef72fae6afd37660c78e14d05f1914747e7939bcc4ecbf4954eacb62e">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#Single" />
+    <rdf:rest rdf:nodeID="cbea12d42e82955ee848a8be38d4ac14fb45c25f630ced3bb85b2b347714c87174" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1ae6a1ca83997a3a5dec2ab7ed6e2fd77f8299a0047157dd66604fdde4d5ec776">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#Triple" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1aee813c068b4ce6b006497d53f8a746b73640501acbbc67c983d16d8c034a2d3">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Sum" />
+    <bb:terms rdf:nodeID="cb147b86fbfaea0e0f9d56d0fb4e4d3a185a096333ca1dcce989db746a499d9d3e5" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1ba48db70ec342bf2a2bde01c4b88a5ecb5975d81cb966abf5af6a553baf17deb">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb1866611e24a8d63f66bf9df3b2a166fbf9470ba00cd6fde63368f8f22f9b1b823" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1c5dc0be2488b2285626a6c5316295bf5586330faa415a72a0b5e3a4c39680670">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#ballparkId" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1cbfd2f5675d7c865452b6e48ac9d5b2a2410a37e5081add559cecc49d2a2974c">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#HomeRun" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1ceb6ca3342f6f663b6afa80096c22111c009624c7d5d950a40aa8925625a9314">
+    <rdf:first rdf:nodeID="cb142a42f22ad70b9bfc54ef8b63c53662e97e28bde0fd1ab2cd6658abf8ddff65f" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1d4c12f44a0b0a0eb1973749df2678d3fb4fa33300a783d0e15cdec6e982612c0">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Triples" />
+    <bb:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</bb:weight>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1d9ce9cbd74e688fa05969505598df9b66e31302e2e33b7096374de2e25165fa5">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#HomeRun" />
+    <rdf:rest rdf:nodeID="cb28cdfcfde08b1199b17cd389c26afc7962371f5c3de8dedbf07cdeb6b33d7e524" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1e0afee8dac3a4c7ef1de2c3550d2a59957c202d250d788148181fca6f53160bb">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#SacrificeHit" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1e4b5b40f30085577bca040c54da18c9537c06e8b6c5e93bf1e1728232a92cf4c">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb2c652299edc546d57d113afd385f199a852686ca6ba3115739edeedc9578fb2b2" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1e4bc2252610655a9fcf1906230634d8d127e9bfaa688638c1e5b51ea69fba2bb">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb279186e1359b7144f6e36fd124f4df91044d338b3a3547ae5896d458617b06716" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1e93024a581752a70fa696368f82a44f238fc4e1c90331b6fd363a0489e27a0e">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Hits" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1eb3a23f6abbeed60d14a3a88faed94b804fee9b81e655f7e6b75b7096b819a88">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#opposingTeamId" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1ebcfe0476fa7d2bd95e92b7f710ffba2a14d75496a5af9361b805ff56c770447">
+    <rdf:first rdf:nodeID="cb9f1fb97b9c340ed74bea10bfed921f553135581bf7de1642b7ae0d53cc9fa46e" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1efcfe1e7e0e9c5608a85e559d2549178530b3de15db47414c7336554183e36c3">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Sum" />
+    <bb:terms rdf:nodeID="cb154d122ac3de59c418b7ea2ad74546d1351c423a0f3c5fdb8cb30252e427e95ac" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1f6324688668d4da81254fd3d40e5141633167e4f2171773c06480bb2371e9456">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb1ae6a1ca83997a3a5dec2ab7ed6e2fd77f8299a0047157dd66604fdde4d5ec776" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb1fb1f28a23d04ed745d56db778ea1ca686c7195b87436814d96d554e40300ec82">
+    <rdf:first rdf:nodeID="cb16ea3620372c9e6020ca1b57c0c1fb6773846a6592cb918adb45bade8d58c0497" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb20bb5bd9729eb139c56f87c0d4df0ccc286864337bd5709f2f6927f6f33bdd4d3">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#decisiveEvent" />
+    <rdf:rest rdf:nodeID="cb2592ef279dd0277ac4e80554b7de10054de7c7935ea9ee93be6729c9d6ca72c9e" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb21b1e05a33a427eeefc43bffd2f293a5048b43a11765e2341ba740b0fa1354d9">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Walks" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb21f2d82c62d926175108937398c58524e656a97816b6fb0871978ab661692a705">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#Single" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb22e5530fa2e18025b3e525bb279d5692bffb646275c3e9e751566fe74909f4b02">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#battingSide" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb23266272bed20d0dc37900bfda7a402077e6540e473847e03a55a4f78929e7c6f">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#PopOut" />
+    <rdf:rest rdf:nodeID="cbc8c34d555322556d49a9acd31e1c1a63b2e1e8276e3357ec8b1939b2e4790d5e" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2474b200f947485ff5c6491e50bfe9a4a5e2c64d2cbaa350759053a9800572468">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb1cbfd2f5675d7c865452b6e48ac9d5b2a2410a37e5081add559cecc49d2a2974c" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb254d906b8d551790faf3652cd12da9442ba1e9b5bbc65ec51b5e7ba145613e750">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb1a733a49bdc5b9afd89c2c02694207ea29bf6bae26ce004078ba1569ed23ce2bb" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2579abb5f3445bf32c4dbfa596950a86a7031f18032f4b8477e173530d09e4344">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#decisiveEvent" />
+    <rdf:rest rdf:nodeID="cbfaa774097a7c976f56968d81e3af837e480e1c4f7ca514f18818df758f67282c" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2592ef279dd0277ac4e80554b7de10054de7c7935ea9ee93be6729c9d6ca72c9e">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#pitchingHand" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2606a1d9b120fce82b6dc68a7525f8c0f0511cae5426628bc064f65c7e4e08570">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#LineOut" />
+    <rdf:rest rdf:nodeID="cb23266272bed20d0dc37900bfda7a402077e6540e473847e03a55a4f78929e7c6f" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2684ee39b9a948ec1cd327cf1355f10750122fcfae96ac59c6f04b156c31c87eb">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#batterId" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb279186e1359b7144f6e36fd124f4df91044d338b3a3547ae5896d458617b06716">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#SacrificeFly" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb27a5e5805d17ee2a4932877e61f3aa1a42f87a705f1c50c40077e7805bb59dbca">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Divide" />
+    <bb:denominator rdf:nodeID="cb15bdee7a4931c321bdaf7cf5ad8a943aafb9511685f5f6ef1ed222cfcfd8a2e7e" />
+    <bb:numerator rdf:nodeID="cb2861338cd5acdbf3962b0bf45984c6da6cfe426f947781b60ca53ec8a1ce13e7" />
+    <bb:zeroDenominator rdf:resource="https://baseball-ontology-project.com/prototype4#Undefined" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2861338cd5acdbf3962b0bf45984c6da6cfe426f947781b60ca53ec8a1ce13e7">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#TotalBases" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb28cdfcfde08b1199b17cd389c26afc7962371f5c3de8dedbf07cdeb6b33d7e524">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#Strikeout" />
+    <rdf:rest rdf:nodeID="cb16a5a2e389b8cad047eadcae98bb10253ace8f24b507163c9f0a20144c447ca45" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2a51431babd73b62c927ab05bc130a41cf3a6a23f5bcee5d57ea463aa8423f49a">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb21f2d82c62d926175108937398c58524e656a97816b6fb0871978ab661692a705" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2ad22e334064dc55c1ef8c0d2e2b4ee274cdaffd767d610a6cabd1927be2da147">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Divide" />
+    <bb:denominator rdf:nodeID="cbec6d59ec547b42a090f0a90e86eede82b3fff7fcc1d1189a073e9ac661ae6e7c" />
+    <bb:numerator rdf:nodeID="cbd6bdf2fa9ee64379045d2bd82ae2e369724719ea3a071fe03efe8f00d60d1678" />
+    <bb:zeroDenominator rdf:resource="https://baseball-ontology-project.com/prototype4#Undefined" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb2c652299edc546d57d113afd385f199a852686ca6ba3115739edeedc9578fb2b2">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#Walk" />
+    <rdf:rest rdf:nodeID="cb18bd4f0026c1fafd6e2a067305785c00efc5eb2dcc9af55c612df66825cb868e9" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb312ba94bcb480db814f043c5da69b3225490b71ec06c911c046901fc0f28a53d1">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Count" />
+    <bb:grain rdf:resource="https://baseball-ontology-project.com/prototype4#PlateAppearance" />
+    <bb:outcomes rdf:nodeID="cb1e0afee8dac3a4c7ef1de2c3550d2a59957c202d250d788148181fca6f53160bb" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb3577688b1d7e5340c6dbdfb307b41cc6b9f3abcdb0f8b6008f4e3c73726fdbc8">
+    <bb:steps rdf:nodeID="cb20bb5bd9729eb139c56f87c0d4df0ccc286864337bd5709f2f6927f6f33bdd4d3" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb3a8808b6f8758f3e9f89b88ef6ddbfe9d8a38bd684207b7995bee753a61a7444">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Sum" />
+    <bb:terms rdf:nodeID="cba366f6a9bccf992c0d9f2138fbc6d30fa9d0545cccec820eefb317ee50848c75" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb4497aff8e99999d9b18cffd4a664c748ad2bc3b093a326e447e3a53ff5d5e218">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Doubles" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb618cc56d1bcc29cd8eab240ddcd4746b02e0d3853e136392d239482f93898d2e">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Walks" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb69102dda32a763cf467e525614635b938dc2c56da87cd3e719f65d66dec2076b">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#HitByPitch" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb8f450750bb0d689c8cc2fe657770a700987ae3353305919082209e5cb237707a">
+    <bb:steps rdf:nodeID="cb22e5530fa2e18025b3e525bb279d5692bffb646275c3e9e751566fe74909f4b02" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cb9f1fb97b9c340ed74bea10bfed921f553135581bf7de1642b7ae0d53cc9fa46e">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#HitByPitch" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cba27a093361fa4aabfe900bafac199efadacce7c9bed831b6f65488f65f7cbefa">
+    <rdf:first rdf:nodeID="cba2d37c9041c389b854a3cfa182171c5449bfd4f96d27fc62482f914516901c73" />
+    <rdf:rest rdf:nodeID="cb1158df2959dc9a7a4d0dc779fefd3399c285d286b95f74bcd6197b0171e338469" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cba2d37c9041c389b854a3cfa182171c5449bfd4f96d27fc62482f914516901c73">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#AtBats" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cba366f6a9bccf992c0d9f2138fbc6d30fa9d0545cccec820eefb317ee50848c75">
+    <rdf:first rdf:nodeID="cb18f6cae666af57a60fa9b859329bda9da90b17225a3f4d518378b452d3801ee7" />
+    <rdf:rest rdf:nodeID="cbda70686fedd346edef2e8aa6ec349ee8ab41519c81c7280f49a1279b52f23c66" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cba98e941d11f90216f8637ce461177d6a3e434507f0668a50b1123b4dfa4c5b87">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#OBP" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbc46c6137de39228fee78197145bf3f2351439136841823e8e2465f6f95b8c074">
+    <bb:steps rdf:nodeID="cb2579abb5f3445bf32c4dbfa596950a86a7031f18032f4b8477e173530d09e4344" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbc690106aea2dc06a682eefc8479a7a42e34a8f9d5b0bdc901e5ef09433ad9cd0">
+    <bb:ref rdf:resource="https://baseball-ontology-project.com/prototype4#Singles" />
+    <bb:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</bb:weight>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbc8c34d555322556d49a9acd31e1c1a63b2e1e8276e3357ec8b1939b2e4790d5e">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#FieldersChoice" />
+    <rdf:rest rdf:nodeID="cb145d12f4c343cf75db2034656ca388de57106c49c523d3d4e121d0881fcf59049" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbd6bdf2fa9ee64379045d2bd82ae2e369724719ea3a071fe03efe8f00d60d1678">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Sum" />
+    <bb:terms rdf:nodeID="cbe6e5fdb80db5797277f35f100ad5922ea6726f7246d5e56ef2fd8e0caf5375a9" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbda70686fedd346edef2e8aa6ec349ee8ab41519c81c7280f49a1279b52f23c66">
+    <rdf:first rdf:nodeID="cb4497aff8e99999d9b18cffd4a664c748ad2bc3b093a326e447e3a53ff5d5e218" />
+    <rdf:rest rdf:nodeID="cb16e94601a96118d3561e0794a92933323c52410322d7a4137021559b41202bffd" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbe6e5fdb80db5797277f35f100ad5922ea6726f7246d5e56ef2fd8e0caf5375a9">
+    <rdf:first rdf:nodeID="cb1e93024a581752a70fa696368f82a44f238fc4e1c90331b6fd363a0489e27a0e" />
+    <rdf:rest rdf:nodeID="cb10c41071f9be5a3c11cc552ec240c96403cdaf5d86b8a1f4c84ae9f887b1b88cb" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbea12d42e82955ee848a8be38d4ac14fb45c25f630ced3bb85b2b347714c87174">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#Double" />
+    <rdf:rest rdf:nodeID="cb11f2fc47570f7b24a145f3be4af5c300c40defc320ec42a4b3f9ca8bccfcc583c" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbec6d59ec547b42a090f0a90e86eede82b3fff7fcc1d1189a073e9ac661ae6e7c">
+    <rdf:type rdf:resource="https://baseball-ontology-project.com/prototype4#Sum" />
+    <bb:terms rdf:nodeID="cba27a093361fa4aabfe900bafac199efadacce7c9bed831b6f65488f65f7cbefa" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbf3b6a4289810eee042e5f21eb741f4ba38f5e6ffec0eb0fa3942e4494ef94086">
+    <rdf:first rdf:nodeID="cb1d4c12f44a0b0a0eb1973749df2678d3fb4fa33300a783d0e15cdec6e982612c0" />
+    <rdf:rest rdf:nodeID="cb14c726d136d4827723bcdfd8d85adc74c1360b53d314e2334afa90d42afab5e37" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="cbfaa774097a7c976f56968d81e3af837e480e1c4f7ca514f18818df758f67282c">
+    <rdf:first rdf:resource="https://baseball-ontology-project.com/prototype4#pitcherId" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+</rdf:RDF>

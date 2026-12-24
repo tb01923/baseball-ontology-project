@@ -1,0 +1,2087 @@
+{
+  "supportedOutcomes": [
+    {
+      "id": "Double",
+      "label": "Double"
+    },
+    {
+      "id": "FieldersChoice",
+      "label": "Fielder's choice"
+    },
+    {
+      "id": "FlyOut",
+      "label": "Fly out"
+    },
+    {
+      "id": "GroundOut",
+      "label": "Ground out"
+    },
+    {
+      "id": "HitByPitchOutcome",
+      "label": "Hit by pitch"
+    },
+    {
+      "id": "HomeRun",
+      "label": "Home run"
+    },
+    {
+      "id": "IntentionalWalk",
+      "label": "Intentional walk"
+    },
+    {
+      "id": "LineOut",
+      "label": "Line out"
+    },
+    {
+      "id": "PopOut",
+      "label": "Pop out"
+    },
+    {
+      "id": "ReachedOnError",
+      "label": "Reached on error"
+    },
+    {
+      "id": "SacrificeFly",
+      "label": "Sacrifice fly"
+    },
+    {
+      "id": "SacrificeHit",
+      "label": "Sacrifice hit"
+    },
+    {
+      "id": "Single",
+      "label": "Single"
+    },
+    {
+      "id": "Strikeout",
+      "label": "Strikeout"
+    },
+    {
+      "id": "Triple",
+      "label": "Triple"
+    },
+    {
+      "id": "Walk",
+      "label": "Walk"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "AtBats",
+      "iri": "https://baseball-ontology-project.com/prototype4#AtBats",
+      "label": "At Bats",
+      "layer": "silver",
+      "description": "Only listed qualifying outcomes are counted; unsupported outcomes remain unknown.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "Single",
+            "label": "Single"
+          },
+          {
+            "id": "Double",
+            "label": "Double"
+          },
+          {
+            "id": "Triple",
+            "label": "Triple"
+          },
+          {
+            "id": "HomeRun",
+            "label": "Home run"
+          },
+          {
+            "id": "Strikeout",
+            "label": "Strikeout"
+          },
+          {
+            "id": "GroundOut",
+            "label": "Ground out"
+          },
+          {
+            "id": "FlyOut",
+            "label": "Fly out"
+          },
+          {
+            "id": "LineOut",
+            "label": "Line out"
+          },
+          {
+            "id": "PopOut",
+            "label": "Pop out"
+          },
+          {
+            "id": "FieldersChoice",
+            "label": "Fielder's choice"
+          },
+          {
+            "id": "ReachedOnError",
+            "label": "Reached on error"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "Doubles",
+      "iri": "https://baseball-ontology-project.com/prototype4#Doubles",
+      "label": "Doubles",
+      "layer": "silver",
+      "description": "Plate appearances scored as doubles.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "Double",
+            "label": "Double"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "Game",
+      "iri": "https://baseball-ontology-project.com/prototype4#Game",
+      "label": "Game",
+      "layer": "bronze",
+      "description": "A game supplies the ballpark for its plate appearances.",
+      "attributes": [
+        {
+          "label": "Ballpark ID",
+          "description": ""
+        }
+      ],
+      "dimensions": [],
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "HitByPitch",
+      "iri": "https://baseball-ontology-project.com/prototype4#HitByPitch",
+      "label": "Hit by Pitch",
+      "layer": "silver",
+      "description": "Plate appearances scored as hit by pitch.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "HitByPitchOutcome",
+            "label": "Hit by pitch"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "Hits",
+      "iri": "https://baseball-ontology-project.com/prototype4#Hits",
+      "label": "Hits",
+      "layer": "silver",
+      "description": "The sum of singles, doubles, triples, and home runs.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "sum",
+        "terms": [
+          {
+            "op": "ref",
+            "id": "Singles",
+            "label": "Singles",
+            "weight": 1
+          },
+          {
+            "op": "ref",
+            "id": "Doubles",
+            "label": "Doubles",
+            "weight": 1
+          },
+          {
+            "op": "ref",
+            "id": "Triples",
+            "label": "Triples",
+            "weight": 1
+          },
+          {
+            "op": "ref",
+            "id": "HomeRuns",
+            "label": "Home Runs",
+            "weight": 1
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "HomeRuns",
+      "iri": "https://baseball-ontology-project.com/prototype4#HomeRuns",
+      "label": "Home Runs",
+      "layer": "silver",
+      "description": "Plate appearances scored as home runs.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "HomeRun",
+            "label": "Home run"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "OBP",
+      "iri": "https://baseball-ontology-project.com/prototype4#OBP",
+      "label": "OBP",
+      "layer": "gold",
+      "description": "On-base percentage; undefined when its denominator is zero.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "divide",
+        "zeroDenominator": "undefined",
+        "numerator": {
+          "op": "sum",
+          "terms": [
+            {
+              "op": "ref",
+              "id": "Hits",
+              "label": "Hits",
+              "weight": 1
+            },
+            {
+              "op": "ref",
+              "id": "Walks",
+              "label": "Walks",
+              "weight": 1
+            },
+            {
+              "op": "ref",
+              "id": "HitByPitch",
+              "label": "Hit by Pitch",
+              "weight": 1
+            }
+          ]
+        },
+        "denominator": {
+          "op": "sum",
+          "terms": [
+            {
+              "op": "ref",
+              "id": "AtBats",
+              "label": "At Bats",
+              "weight": 1
+            },
+            {
+              "op": "ref",
+              "id": "Walks",
+              "label": "Walks",
+              "weight": 1
+            },
+            {
+              "op": "ref",
+              "id": "HitByPitch",
+              "label": "Hit by Pitch",
+              "weight": 1
+            },
+            {
+              "op": "ref",
+              "id": "SacrificeFlies",
+              "label": "Sacrifice Flies",
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "OPS",
+      "iri": "https://baseball-ontology-project.com/prototype4#OPS",
+      "label": "OPS",
+      "layer": "gold",
+      "description": "OBP plus SLG. OPS Against is a matchup slice of this same definition.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "sum",
+        "terms": [
+          {
+            "op": "ref",
+            "id": "OBP",
+            "label": "OBP",
+            "weight": 1
+          },
+          {
+            "op": "ref",
+            "id": "SLG",
+            "label": "SLG",
+            "weight": 1
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "PlateAppearance",
+      "iri": "https://baseball-ontology-project.com/prototype4#PlateAppearance",
+      "label": "Plate Appearance",
+      "layer": "bronze",
+      "description": "A batter's turn, with a final outcome when known and a separate pitcher of record.",
+      "attributes": [
+        {
+          "label": "Batter ID",
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "description": ""
+        },
+        {
+          "label": "Decisive event",
+          "description": "The event ending the appearance when known; it may be a pitch, automatic call, or intentional-walk signal."
+        },
+        {
+          "label": "Events",
+          "description": "Zero or more appearance events; order is established by each event's sequence."
+        },
+        {
+          "label": "Final outcome",
+          "description": ""
+        },
+        {
+          "label": "Game",
+          "description": ""
+        },
+        {
+          "label": "Opposing team ID",
+          "description": ""
+        },
+        {
+          "label": "Pitcher of record",
+          "description": ""
+        }
+      ],
+      "dimensions": [],
+      "variantDetails": [],
+      "variants": [],
+      "outcomes": [
+        "Double",
+        "Fielder's choice",
+        "Fly out",
+        "Ground out",
+        "Hit by pitch",
+        "Home run",
+        "Intentional walk",
+        "Line out",
+        "Pop out",
+        "Reached on error",
+        "Sacrifice fly",
+        "Sacrifice hit",
+        "Single",
+        "Strikeout",
+        "Triple",
+        "Walk"
+      ]
+    },
+    {
+      "id": "PlateAppearanceEvent",
+      "iri": "https://baseball-ontology-project.com/prototype4#PlateAppearanceEvent",
+      "label": "Plate Appearance Event",
+      "layer": "bronze",
+      "description": "An ordered event, primarily a pitch; automatic calls and intentional-walk signals are occasional alternatives.",
+      "attributes": [
+        {
+          "label": "Event sequence",
+          "description": "The event's order within its appearance."
+        },
+        {
+          "label": "Pitch outcome",
+          "description": "Intentional ball, ball, called strike, swinging strike, in play, or foul."
+        },
+        {
+          "label": "Pitch type",
+          "description": ""
+        },
+        {
+          "label": "Pitcher ID",
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "description": ""
+        }
+      ],
+      "dimensions": [],
+      "variantDetails": [
+        {
+          "id": "AutomaticBall",
+          "iri": "https://baseball-ontology-project.com/prototype4#AutomaticBall",
+          "label": "Automatic ball",
+          "layer": "bronze",
+          "description": "An automatic ball within a plate appearance.",
+          "attributes": [
+            {
+              "label": "Pitcher ID",
+              "description": ""
+            },
+            {
+              "label": "Pitching hand",
+              "description": ""
+            }
+          ],
+          "dimensions": []
+        },
+        {
+          "id": "AutomaticStrike",
+          "iri": "https://baseball-ontology-project.com/prototype4#AutomaticStrike",
+          "label": "Automatic strike",
+          "layer": "bronze",
+          "description": "An automatic strike within a plate appearance.",
+          "attributes": [
+            {
+              "label": "Pitcher ID",
+              "description": ""
+            },
+            {
+              "label": "Pitching hand",
+              "description": ""
+            }
+          ],
+          "dimensions": []
+        },
+        {
+          "id": "IntentionalWalkSignal",
+          "iri": "https://baseball-ontology-project.com/prototype4#IntentionalWalkSignal",
+          "label": "Intentional-walk signal",
+          "layer": "bronze",
+          "description": "A signal ending the plate appearance with an intentional walk.",
+          "attributes": [
+            {
+              "label": "Pitcher ID",
+              "description": ""
+            },
+            {
+              "label": "Pitching hand",
+              "description": ""
+            }
+          ],
+          "dimensions": []
+        },
+        {
+          "id": "Pitch",
+          "iri": "https://baseball-ontology-project.com/prototype4#Pitch",
+          "label": "Pitch",
+          "layer": "bronze",
+          "description": "An actual thrown pitch.",
+          "attributes": [
+            {
+              "label": "Pitch outcome",
+              "description": "Intentional ball, ball, called strike, swinging strike, in play, or foul."
+            },
+            {
+              "label": "Pitch type",
+              "description": ""
+            },
+            {
+              "label": "Pitcher ID",
+              "description": ""
+            },
+            {
+              "label": "Pitching hand",
+              "description": ""
+            }
+          ],
+          "dimensions": []
+        }
+      ],
+      "variants": [
+        "Automatic ball",
+        "Automatic strike",
+        "Intentional-walk signal",
+        "Pitch"
+      ]
+    },
+    {
+      "id": "SLG",
+      "iri": "https://baseball-ontology-project.com/prototype4#SLG",
+      "label": "SLG",
+      "layer": "gold",
+      "description": "Slugging percentage; undefined when at-bats are zero.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "divide",
+        "zeroDenominator": "undefined",
+        "numerator": {
+          "op": "ref",
+          "id": "TotalBases",
+          "label": "Total Bases",
+          "weight": 1
+        },
+        "denominator": {
+          "op": "ref",
+          "id": "AtBats",
+          "label": "At Bats",
+          "weight": 1
+        }
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "SacrificeFlies",
+      "iri": "https://baseball-ontology-project.com/prototype4#SacrificeFlies",
+      "label": "Sacrifice Flies",
+      "layer": "silver",
+      "description": "Plate appearances scored as sacrifice flies.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "SacrificeFly",
+            "label": "Sacrifice fly"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "SacrificeHits",
+      "iri": "https://baseball-ontology-project.com/prototype4#SacrificeHits",
+      "label": "Sacrifice Hits",
+      "layer": "silver",
+      "description": "Scored sacrifice hits, typically bunts; not an operand of OPS.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "SacrificeHit",
+            "label": "Sacrifice hit"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "Singles",
+      "iri": "https://baseball-ontology-project.com/prototype4#Singles",
+      "label": "Singles",
+      "layer": "silver",
+      "description": "Plate appearances scored as singles.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "Single",
+            "label": "Single"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "TotalBases",
+      "iri": "https://baseball-ontology-project.com/prototype4#TotalBases",
+      "label": "Total Bases",
+      "layer": "silver",
+      "description": "Bases from hits, weighted by hit type.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "sum",
+        "terms": [
+          {
+            "op": "ref",
+            "id": "Singles",
+            "label": "Singles",
+            "weight": 1
+          },
+          {
+            "op": "ref",
+            "id": "Doubles",
+            "label": "Doubles",
+            "weight": 2
+          },
+          {
+            "op": "ref",
+            "id": "Triples",
+            "label": "Triples",
+            "weight": 3
+          },
+          {
+            "op": "ref",
+            "id": "HomeRuns",
+            "label": "Home Runs",
+            "weight": 4
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "Triples",
+      "iri": "https://baseball-ontology-project.com/prototype4#Triples",
+      "label": "Triples",
+      "layer": "silver",
+      "description": "Plate appearances scored as triples.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "Triple",
+            "label": "Triple"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    },
+    {
+      "id": "Walks",
+      "iri": "https://baseball-ontology-project.com/prototype4#Walks",
+      "label": "Walks",
+      "layer": "silver",
+      "description": "Plate appearances scored as walks or intentional walks.",
+      "attributes": [],
+      "dimensions": [
+        {
+          "label": "Ballpark",
+          "paths": [
+            [
+              {
+                "id": "game",
+                "label": "Game"
+              },
+              {
+                "id": "ballparkId",
+                "label": "Ballpark ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batter",
+          "paths": [
+            [
+              {
+                "id": "batterId",
+                "label": "Batter ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Batting side",
+          "paths": [
+            [
+              {
+                "id": "battingSide",
+                "label": "Batting side"
+              }
+            ]
+          ],
+          "description": "The decisive side; unknown if a side change leaves it unavailable."
+        },
+        {
+          "label": "Matchup pitcher",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitcherId",
+                "label": "Pitcher ID"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record."
+        },
+        {
+          "label": "Opposing team",
+          "paths": [
+            [
+              {
+                "id": "opposingTeamId",
+                "label": "Opposing team ID"
+              }
+            ]
+          ],
+          "description": ""
+        },
+        {
+          "label": "Pitching hand",
+          "paths": [
+            [
+              {
+                "id": "decisiveEvent",
+                "label": "Decisive event"
+              },
+              {
+                "id": "pitchingHand",
+                "label": "Pitching hand"
+              }
+            ]
+          ],
+          "description": "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent."
+        }
+      ],
+      "formula": {
+        "op": "count",
+        "grain": "PlateAppearance",
+        "unknownOutcome": "unknown",
+        "outcomes": [
+          {
+            "id": "Walk",
+            "label": "Walk"
+          },
+          {
+            "id": "IntentionalWalk",
+            "label": "Intentional walk"
+          }
+        ]
+      },
+      "variantDetails": [],
+      "variants": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "AtBats",
+      "target": "OBP",
+      "kind": "formula"
+    },
+    {
+      "source": "AtBats",
+      "target": "SLG",
+      "kind": "formula"
+    },
+    {
+      "source": "Doubles",
+      "target": "Hits",
+      "kind": "formula"
+    },
+    {
+      "source": "Doubles",
+      "target": "TotalBases",
+      "kind": "formula"
+    },
+    {
+      "source": "Game",
+      "target": "PlateAppearance",
+      "kind": "source"
+    },
+    {
+      "source": "HitByPitch",
+      "target": "OBP",
+      "kind": "formula"
+    },
+    {
+      "source": "Hits",
+      "target": "OBP",
+      "kind": "formula"
+    },
+    {
+      "source": "HomeRuns",
+      "target": "Hits",
+      "kind": "formula"
+    },
+    {
+      "source": "HomeRuns",
+      "target": "TotalBases",
+      "kind": "formula"
+    },
+    {
+      "source": "OBP",
+      "target": "OPS",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "AtBats",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "Doubles",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "HitByPitch",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "HomeRuns",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "PlateAppearanceEvent",
+      "kind": "source"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "SacrificeFlies",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "SacrificeHits",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "Singles",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "Triples",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearance",
+      "target": "Walks",
+      "kind": "formula"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "AtBats",
+      "kind": "context"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "Doubles",
+      "kind": "context"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "HitByPitch",
+      "kind": "context"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "HomeRuns",
+      "kind": "context"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "SacrificeFlies",
+      "kind": "context"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "SacrificeHits",
+      "kind": "context"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "Singles",
+      "kind": "context"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "Triples",
+      "kind": "context"
+    },
+    {
+      "source": "PlateAppearanceEvent",
+      "target": "Walks",
+      "kind": "context"
+    },
+    {
+      "source": "SLG",
+      "target": "OPS",
+      "kind": "formula"
+    },
+    {
+      "source": "SacrificeFlies",
+      "target": "OBP",
+      "kind": "formula"
+    },
+    {
+      "source": "Singles",
+      "target": "Hits",
+      "kind": "formula"
+    },
+    {
+      "source": "Singles",
+      "target": "TotalBases",
+      "kind": "formula"
+    },
+    {
+      "source": "TotalBases",
+      "target": "SLG",
+      "kind": "formula"
+    },
+    {
+      "source": "Triples",
+      "target": "Hits",
+      "kind": "formula"
+    },
+    {
+      "source": "Triples",
+      "target": "TotalBases",
+      "kind": "formula"
+    },
+    {
+      "source": "Walks",
+      "target": "OBP",
+      "kind": "formula"
+    }
+  ]
+}

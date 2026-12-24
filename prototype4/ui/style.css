@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  --background: #f6f7f9;
+  --surface: #fff;
+  --ink: #1d2330;
+  --muted: #566172;
+  --border: #dce1e8;
+  --edge: #8994a4;
+  --focus: #155eb8;
+  --bronze-fill: #f9e9dc;
+  --bronze-border: #8d4a20;
+  --bronze-text: #663316;
+  --silver-fill: #eeeff1;
+  --silver-border: #58616d;
+  --silver-text: #323941;
+  --gold-fill: #fff1c8;
+  --gold-border: #8a6400;
+  --gold-text: #604400;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: .8rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+h1 { margin: 0; font-size: 1.1rem; }
+header p { margin: .15rem 0 0; color: var(--muted); font-size: .82rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-left: auto; color: var(--muted); font-size: .8rem; }
+.legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.swatch { width: .9rem; height: .75rem; border: 1px solid; border-radius: .2rem; }
+.swatch.bronze { background: var(--bronze-fill); border-color: var(--bronze-border); }
+.swatch.silver { background: var(--silver-fill); border-color: var(--silver-border); }
+.swatch.gold { background: var(--gold-fill); border-color: var(--gold-border); }
+.line { width: 1.3rem; border-top: 1.5px solid var(--edge); }
+.line.context { border-top-style: dashed; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; height: calc(100dvh - 5rem); min-height: 28rem; }
+.canvas { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .65rem .8rem; border-bottom: 1px solid var(--border); }
+button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: .3rem; padding: .3rem .6rem; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, .node:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.control-label, .hint { color: var(--muted); font-size: .78rem; }
+.control-label { margin-left: .5rem; }
+.hint { margin-left: .5rem; }
+#status { padding: .8rem; color: var(--muted); }
+#status.error { color: #a32118; }
+svg { width: 100%; flex: 1; min-height: 0; touch-action: none; cursor: grab; }
+svg:active { cursor: grabbing; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.3; opacity: .6; }
+.edge.context { stroke-dasharray: 4 5; opacity: .3; }
+.edge.highlight { stroke: var(--focus); stroke-width: 2; opacity: 1; }
+.node { cursor: pointer; }
+.node rect { stroke-width: 1.4; }
+.node text { font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.node.bronze rect { fill: var(--bronze-fill); stroke: var(--bronze-border); }
+.node.bronze text { fill: var(--bronze-text); }
+.node.silver rect { fill: var(--silver-fill); stroke: var(--silver-border); }
+.node.silver text { fill: var(--silver-text); }
+.node.gold rect { fill: var(--gold-fill); stroke: var(--gold-border); }
+.node.gold text { fill: var(--gold-text); }
+.node.upstream rect { stroke: var(--focus); stroke-width: 2; }
+.node.selected rect { stroke: var(--focus); stroke-width: 3; }
+.layer-heading { fill: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+aside { background: var(--surface); border-left: 1px solid var(--border); padding: 1.25rem; overflow: auto; }
+aside h2 { font-size: 1.2rem; margin: 0 0 .25rem; }
+aside h3 { font-size: .9rem; margin: 1.2rem 0 .4rem; }
+aside p, aside li { overflow-wrap: anywhere; }
+aside ul { padding-left: 1.2rem; }
+.kind, .muted, .dimension-note { color: var(--muted); }
+.formula { background: var(--background); border: 1px solid var(--border); padding: .6rem; font-family: ui-monospace, monospace; font-size: .78rem; overflow-wrap: anywhere; }
+.dimension-note { display: block; font-size: .8rem; }
+.link-node { display: block; text-align: left; width: 100%; margin-top: .35rem; }
+@media (max-width: 760px) {
+  main { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  .canvas { height: 55vh; min-height: 22rem; }
+  aside { border-left: 0; border-top: 1px solid var(--border); max-height: 45vh; }
+  .legend { margin-left: 0; }
+  .hint { width: 100%; margin-left: 0; }
+}

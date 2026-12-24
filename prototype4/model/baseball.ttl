@@ -1,0 +1,162 @@
+@prefix bb: <https://baseball-ontology-project.com/prototype4#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+bb:Game a bb:ModelNode, bb:BronzeNode ;
+    rdfs:label "Game" ;
+    rdfs:comment "A game supplies the ballpark for its plate appearances." ;
+    bb:attribute bb:ballparkId .
+
+bb:PlateAppearance a bb:ModelNode, bb:BronzeNode ;
+    rdfs:label "Plate Appearance" ;
+    rdfs:comment "A batter's turn, with a final outcome when known and a separate pitcher of record." ;
+    bb:attribute bb:game, bb:batterId, bb:battingSide, bb:opposingTeamId,
+        bb:outcome, bb:pitcherOfRecord, bb:events, bb:decisiveEvent ;
+    bb:source bb:Game .
+
+bb:PlateAppearanceEvent a bb:ModelNode, bb:BronzeNode ;
+    rdfs:label "Plate Appearance Event" ;
+    rdfs:comment "An ordered event, primarily a pitch; automatic calls and intentional-walk signals are occasional alternatives." ;
+    bb:attribute bb:eventSequence, bb:pitcherId, bb:pitchingHand,
+        bb:pitchType, bb:pitchOutcome ;
+    bb:variant bb:Pitch, bb:AutomaticBall, bb:AutomaticStrike, bb:IntentionalWalkSignal ;
+    bb:source bb:PlateAppearance .
+
+bb:Pitch a bb:ModelNode ; rdfs:label "Pitch" ; rdfs:comment "An actual thrown pitch." ;
+    bb:attribute bb:pitcherId, bb:pitchingHand, bb:pitchType, bb:pitchOutcome .
+bb:AutomaticBall a bb:ModelNode ; rdfs:label "Automatic ball" ;
+    rdfs:comment "An automatic ball within a plate appearance." ;
+    bb:attribute bb:pitcherId, bb:pitchingHand .
+bb:AutomaticStrike a bb:ModelNode ; rdfs:label "Automatic strike" ;
+    rdfs:comment "An automatic strike within a plate appearance." ;
+    bb:attribute bb:pitcherId, bb:pitchingHand .
+bb:IntentionalWalkSignal a bb:ModelNode ; rdfs:label "Intentional-walk signal" ;
+    rdfs:comment "A signal ending the plate appearance with an intentional walk." ;
+    bb:attribute bb:pitcherId, bb:pitchingHand .
+
+bb:game rdfs:label "Game" .
+bb:ballparkId rdfs:label "Ballpark ID" .
+bb:batterId rdfs:label "Batter ID" .
+bb:battingSide rdfs:label "Batting side" .
+bb:opposingTeamId rdfs:label "Opposing team ID" .
+bb:outcome rdfs:label "Final outcome" .
+bb:pitcherOfRecord rdfs:label "Pitcher of record" .
+bb:events rdfs:label "Events" ;
+    rdfs:comment "Zero or more appearance events; order is established by each event's sequence." .
+bb:eventSequence rdfs:label "Event sequence" ;
+    rdfs:comment "The event's order within its appearance." .
+bb:decisiveEvent rdfs:label "Decisive event" ;
+    rdfs:comment "The event ending the appearance when known; it may be a pitch, automatic call, or intentional-walk signal." .
+bb:pitcherId rdfs:label "Pitcher ID" .
+bb:pitchingHand rdfs:label "Pitching hand" .
+bb:pitchType rdfs:label "Pitch type" .
+bb:pitchOutcome rdfs:label "Pitch outcome" ;
+    rdfs:comment "Intentional ball, ball, called strike, swinging strike, in play, or foul." .
+
+bb:Single a bb:Outcome ; rdfs:label "Single" .
+bb:Double a bb:Outcome ; rdfs:label "Double" .
+bb:Triple a bb:Outcome ; rdfs:label "Triple" .
+bb:HomeRun a bb:Outcome ; rdfs:label "Home run" .
+bb:Walk a bb:Outcome ; rdfs:label "Walk" .
+bb:IntentionalWalk a bb:Outcome ; rdfs:label "Intentional walk" .
+bb:HitByPitchOutcome a bb:Outcome ; rdfs:label "Hit by pitch" .
+bb:SacrificeFly a bb:Outcome ; rdfs:label "Sacrifice fly" .
+bb:SacrificeHit a bb:Outcome ; rdfs:label "Sacrifice hit" ;
+    rdfs:comment "A scored sacrifice hit, typically a sacrifice bunt; not an at-bat or OBP contribution." .
+bb:Strikeout a bb:Outcome ; rdfs:label "Strikeout" .
+bb:GroundOut a bb:Outcome ; rdfs:label "Ground out" .
+bb:FlyOut a bb:Outcome ; rdfs:label "Fly out" .
+bb:LineOut a bb:Outcome ; rdfs:label "Line out" .
+bb:PopOut a bb:Outcome ; rdfs:label "Pop out" .
+bb:FieldersChoice a bb:Outcome ; rdfs:label "Fielder's choice" .
+bb:ReachedOnError a bb:Outcome ; rdfs:label "Reached on error" .
+
+bb:BatterDimension a bb:Dimension ; rdfs:label "Batter" ;
+    bb:path [ bb:steps ( bb:batterId ) ] .
+bb:BattingSideDimension a bb:Dimension ; rdfs:label "Batting side" ;
+    rdfs:comment "The decisive side; unknown if a side change leaves it unavailable." ;
+    bb:path [ bb:steps ( bb:battingSide ) ] .
+bb:OpposingTeamDimension a bb:Dimension ; rdfs:label "Opposing team" ;
+    bb:path [ bb:steps ( bb:opposingTeamId ) ] .
+bb:BallparkDimension a bb:Dimension ; rdfs:label "Ballpark" ;
+    bb:path [ bb:steps ( bb:game bb:ballparkId ) ] .
+bb:MatchupPitcherDimension a bb:Dimension ; rdfs:label "Matchup pitcher" ;
+    rdfs:comment "The decisive pitch's thrower, or explicitly recorded pitcher on the mound at a pitchless ending; unknown if absent. This is not necessarily the pitcher of record." ;
+    bb:path [ bb:steps ( bb:decisiveEvent bb:pitcherId ) ] .
+bb:PitchingHandDimension a bb:Dimension ; rdfs:label "Pitching hand" ;
+    rdfs:comment "The decisive pitch's hand, or explicitly recorded hand at a pitchless ending; unknown if absent." ;
+    bb:path [ bb:steps ( bb:decisiveEvent bb:pitchingHand ) ] .
+
+bb:Count bb:unknownOutcome bb:Unknown ;
+    rdfs:comment "An unsupported or missing outcome has an unknown contribution, not a zero contribution." .
+bb:MatchupDimensions bb:missingValue bb:Unknown ;
+    bb:dimension bb:BatterDimension, bb:BattingSideDimension,
+    bb:OpposingTeamDimension, bb:MatchupPitcherDimension,
+    bb:PitchingHandDimension, bb:BallparkDimension .
+
+bb:Singles a bb:ModelNode, bb:SilverNode ; rdfs:label "Singles" ;
+    rdfs:comment "Plate appearances scored as singles." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ; bb:outcomes ( bb:Single ) ] .
+bb:Doubles a bb:ModelNode, bb:SilverNode ; rdfs:label "Doubles" ;
+    rdfs:comment "Plate appearances scored as doubles." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ; bb:outcomes ( bb:Double ) ] .
+bb:Triples a bb:ModelNode, bb:SilverNode ; rdfs:label "Triples" ;
+    rdfs:comment "Plate appearances scored as triples." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ; bb:outcomes ( bb:Triple ) ] .
+bb:HomeRuns a bb:ModelNode, bb:SilverNode ; rdfs:label "Home Runs" ;
+    rdfs:comment "Plate appearances scored as home runs." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ; bb:outcomes ( bb:HomeRun ) ] .
+bb:Walks a bb:ModelNode, bb:SilverNode ; rdfs:label "Walks" ;
+    rdfs:comment "Plate appearances scored as walks or intentional walks." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ; bb:outcomes ( bb:Walk bb:IntentionalWalk ) ] .
+bb:HitByPitch a bb:ModelNode, bb:SilverNode ; rdfs:label "Hit by Pitch" ;
+    rdfs:comment "Plate appearances scored as hit by pitch." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ; bb:outcomes ( bb:HitByPitchOutcome ) ] .
+bb:SacrificeFlies a bb:ModelNode, bb:SilverNode ; rdfs:label "Sacrifice Flies" ;
+    rdfs:comment "Plate appearances scored as sacrifice flies." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ; bb:outcomes ( bb:SacrificeFly ) ] .
+bb:SacrificeHits a bb:ModelNode, bb:SilverNode ; rdfs:label "Sacrifice Hits" ;
+    rdfs:comment "Scored sacrifice hits, typically bunts; not an operand of OPS." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ; bb:outcomes ( bb:SacrificeHit ) ] .
+bb:AtBats a bb:ModelNode, bb:SilverNode ; rdfs:label "At Bats" ;
+    rdfs:comment "Only listed qualifying outcomes are counted; unsupported outcomes remain unknown." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Count ; bb:grain bb:PlateAppearance ;
+        bb:outcomes ( bb:Single bb:Double bb:Triple bb:HomeRun bb:Strikeout
+            bb:GroundOut bb:FlyOut bb:LineOut bb:PopOut bb:FieldersChoice bb:ReachedOnError ) ] .
+bb:Hits a bb:ModelNode, bb:SilverNode ; rdfs:label "Hits" ;
+    rdfs:comment "The sum of singles, doubles, triples, and home runs." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Sum ; bb:terms ( [ bb:ref bb:Singles ] [ bb:ref bb:Doubles ]
+        [ bb:ref bb:Triples ] [ bb:ref bb:HomeRuns ] ) ] .
+bb:TotalBases a bb:ModelNode, bb:SilverNode ; rdfs:label "Total Bases" ;
+    rdfs:comment "Bases from hits, weighted by hit type." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Sum ; bb:terms ( [ bb:ref bb:Singles ; bb:weight 1 ]
+        [ bb:ref bb:Doubles ; bb:weight 2 ] [ bb:ref bb:Triples ; bb:weight 3 ]
+        [ bb:ref bb:HomeRuns ; bb:weight 4 ] ) ] .
+
+bb:OBP a bb:ModelNode, bb:GoldNode ; rdfs:label "OBP" ;
+    rdfs:comment "On-base percentage; undefined when its denominator is zero." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Divide ; bb:zeroDenominator bb:Undefined ;
+        bb:numerator [ a bb:Sum ; bb:terms ( [ bb:ref bb:Hits ] [ bb:ref bb:Walks ]
+            [ bb:ref bb:HitByPitch ] ) ] ;
+        bb:denominator [ a bb:Sum ; bb:terms ( [ bb:ref bb:AtBats ] [ bb:ref bb:Walks ]
+            [ bb:ref bb:HitByPitch ] [ bb:ref bb:SacrificeFlies ] ) ] ] .
+bb:SLG a bb:ModelNode, bb:GoldNode ; rdfs:label "SLG" ;
+    rdfs:comment "Slugging percentage; undefined when at-bats are zero." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Divide ; bb:zeroDenominator bb:Undefined ; bb:numerator [ bb:ref bb:TotalBases ] ;
+        bb:denominator [ bb:ref bb:AtBats ] ] .
+bb:OPS a bb:ModelNode, bb:GoldNode ; rdfs:label "OPS" ;
+    rdfs:comment "OBP plus SLG. OPS Against is a matchup slice of this same definition." ;
+    bb:dimensionSet bb:MatchupDimensions ;
+    bb:formula [ a bb:Sum ; bb:terms ( [ bb:ref bb:OBP ] [ bb:ref bb:SLG ] ) ] .
