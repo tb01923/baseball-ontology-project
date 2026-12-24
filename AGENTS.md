@@ -13,7 +13,10 @@
 
 ## Model, generation, and lineage
 
-- Identify the authoritative source for the prototype being changed. For Prototype5, it is [`prototype5/core-model/baseball.ttl`](prototype5/core-model/baseball.ttl); its [core-model README](prototype5/core-model/README.md) describes ownership, validation, and known gaps.
+- [Prototype5 is frozen](docs/mdr/0013-freeze-prototype5-and-successor.md); change only freeze documentation or fixes needed to keep it runnable as it was.
+- [The successor's authoritative source](docs/mdr/0013-freeze-prototype5-and-successor.md) will be the root `core-model/` once created; Prototype5 is a historical reference, not its authority.
+- [Issues 12–14](docs/migration/PROTOTYPE5-INVENTORY.md#6-proposed-model-question-issues-before-slice-1) are deferred and must not be decided before their slices.
+- Build the [model first](docs/migration/PROTOTYPE5-INVENTORY.md#4-proposed-vertical-slices) and keep it source-neutral; do not implement dataset ingestion, source mappings, or statistic evaluation until their slice has started and dependent model slices are complete.
 - Preserve model identity and meaning through generation and the UI. Do not invent domain entities or relationships in generators or presentation code, including inferred relationships not explicitly modeled. Structural view and validation elements are distinct from domain facts.
 - Treat generated files as derived artifacts, not independent authorities. Follow the relevant prototype's regeneration and verification instructions and any more specific local restrictions.
 - Do not guess missing domain facts, rules, or required information. Ask the user when a decision or authoritative source is missing; distinguish unknown, missing, incomplete, and zero where relevant.
@@ -21,7 +24,7 @@
 
 ## Working in the repository
 
-- Prototype5 is the current root startup target. Earlier prototypes are separate; change them only when the task requires it. Follow more specific `AGENTS.md` instructions where they apply.
+- [`npm start`](prototype5/README.md) targets Prototype5 until the successor has an explorer; earlier prototypes are unaffected. Follow more specific `AGENTS.md` instructions where they apply.
 - Use the smallest relevant existing checks and report failures or unavailable checks. Prototype5 setup and verification commands are in its [README](prototype5/README.md); `npm test` is not a test suite.
 - Do not use `npm run end`: it can terminate another process on port 8000. Stop only processes started for the current task.
 - Preserve unrelated work and keep documentation consistent with changes.

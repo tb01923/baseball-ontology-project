@@ -2,7 +2,7 @@
 
 Date: 2026-12-24  
 Type: implementation  
-Status: Decided  
+Status: Superseded  
 Decided-by: tb01923
 
 ## Context
@@ -42,3 +42,7 @@ onward; earlier prototypes keep their namespaces.
 ## References
 
 - [Version-free model namespace and versioned ontology](0005-version-free-model-namespace.md)
+
+## Superseded-by
+
+- [Freeze Prototype5 and scope its successor](0013-freeze-prototype5-and-successor.md)

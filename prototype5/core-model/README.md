@@ -1,5 +1,7 @@
 # Prototype5 core model contract and inventory
 
+**Frozen historical baseline:** see [MDR 0013](../../docs/mdr/0013-freeze-prototype5-and-successor.md).
+
 `baseball.ttl` is the current authoritative source. Its model IRIs use
 `https://baseball-ontology-project.com/prototype5#`; Prototype4's IRIs are
 unchanged and no equivalence between the namespaces is asserted.

@@ -1,8 +1,10 @@
 # Baseball Ontology Project
 
 This project explores modeling baseball concepts and statistics in RDF and
-visualizing their relationships and lineage. Prototype5 is the current
-explorer; earlier prototypes remain separate experiments.
+visualizing their relationships and lineage. Prototype5 is the
+[frozen historical baseline](docs/mdr/0013-freeze-prototype5-and-successor.md)
+and current explorer. A root `core-model/` is its planned successor;
+earlier prototypes remain separate experiments.
 
 ## Run the explorer
 
@@ -19,6 +21,7 @@ regeneration, validation, and test commands.
 
 ## Project map
 
+- [`docs/migration/PROTOTYPE5-INVENTORY.md`](docs/migration/PROTOTYPE5-INVENTORY.md): working inventory and plan for the successor `core-model/`.
 - [`prototype5/core-model/`](prototype5/core-model/README.md): the current Prototype5 model, ownership, validation behavior, and known gaps.
 - [`prototype5/scripts/`](prototype5/scripts/): model publication and serving.
 - [`prototype5/generated/`](prototype5/generated/): derived RDF/XML and explorer data, not separate model authorities.

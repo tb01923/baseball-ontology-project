@@ -14,10 +14,15 @@ may rely on and documented derivation rules; it does not define domain facts.
 An MDR records which option was chosen to meet a requirement and why. The
 model holds the resulting facts.
 
-Both this standard and the [MDR Standard](MDR-STANDARD.md) apply to new and
-changed Prototype5 work. Existing nonconformities are tracked as issues.
-Earlier prototypes are out of scope; the scope for a future production model
-will be decided when that work starts.
+Prototype5 is a historical baseline frozen as of 2026-12-24 and a reference,
+not an authority, for its successor. Its model, generators, generated files,
+UI, specifications, and tests are unchanged except for freeze documentation
+and fixes needed only to keep it runnable as it was. It remains runnable with
+`npm start`. Its known
+nonconformities are documented in the [inventory](migration/PROTOTYPE5-INVENTORY.md),
+not tracked as issues, because Prototype5 will not be changed. Both this
+standard and the [MDR Standard](MDR-STANDARD.md) apply to the successor in the
+root `core-model/` once created. Earlier prototypes are unaffected.
 
 Each proposed requirement marked **MUST** or **MUST NOT** names its
 acceptance gate. The gates below specify proposed checks, not existing
@@ -40,7 +45,7 @@ for the cases reviewed.
 ## 2. Identity, ownership, and integrity
 
 - [G8] Model IRIs **MUST** be stable and version-free; the namespace and versioning choice is recorded in [an MDR](mdr/0005-version-free-model-namespace.md), not prescribed in this standard.
-- [G8] Releases **MUST** use `owl:versionIRI`; from the first release onward, terms removed from active use remain present and are marked `owl:deprecated` rather than deleted. The pre-release migration is recorded in [an MDR](mdr/0012-prototype-version-and-migration.md).
+- [G8] Releases **MUST** use `owl:versionIRI`; from the successor's first release onward, terms removed from active use remain present and are marked `owl:deprecated` rather than deleted. Prototype5 is not renamed; the successor starts in the version-free namespace, as recorded in [an MDR](mdr/0013-freeze-prototype5-and-successor.md).
 - [G2] References and augmentations **MUST** reuse the identity of the concept they address, without redefining it.
 - [G2] Each declared, directly comparable authoritative fact **MUST** have one owner; duplicate assertions from independent authorities and conflicting values for facts declared unique are rejected before composition collapses them.
 - [G2, G6] Single authority applies to one fact. Distinct concepts that happen to share members are separate facts; sharing one definition couples their evolution and **MUST** be recorded as intended in an MDR.

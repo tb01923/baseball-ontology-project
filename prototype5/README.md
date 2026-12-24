@@ -1,5 +1,7 @@
 # Prototype5: Plate Appearance to OPS Explorer
 
+**Frozen historical baseline:** see [MDR 0013](../docs/mdr/0013-freeze-prototype5-and-successor.md).
+
 This prototype builds on Prototype4 and visualizes a Turtle model of game
 context, plate appearances, outcomes, statistics, and OPS. Select a graph node
 to inspect its definition, dimension paths, and downstream lineage. Earlier
