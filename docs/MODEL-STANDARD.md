@@ -11,8 +11,8 @@ elements that are not domain facts.
 
 A specification or contract states requirements, including what consumers
 may rely on and documented derivation rules; it does not define domain facts.
-An MDR records which option was chosen to meet a requirement and why. The
-model holds the resulting facts.
+An MDR records a modeling choice and why it was made; an ADR records an
+architecture or engineering choice. The model holds the resulting facts.
 
 Prototype5 is a historical baseline frozen as of 2026-12-24 and a reference,
 not an authority, for its successor. Its model, generators, generated files,
@@ -20,9 +20,10 @@ UI, specifications, and tests are unchanged except for freeze documentation
 and fixes needed only to keep it runnable as it was. It remains runnable with
 `npm start`. Its known
 nonconformities are documented in the [inventory](migration/PROTOTYPE5-INVENTORY.md),
-not tracked as issues, because Prototype5 will not be changed. Both this
-standard and the [MDR Standard](MDR-STANDARD.md) apply to the successor in the
-root `core-model/` once created. Earlier prototypes are unaffected.
+not tracked as issues, because Prototype5 will not be changed. This standard,
+the [MDR Standard](MDR-STANDARD.md), and the [ADR Standard](ADR-STANDARD.md)
+apply to the successor in the root `core-model/` once created. Earlier
+prototypes are unaffected.
 
 Each proposed requirement marked **MUST** or **MUST NOT** names its
 acceptance gate. The gates below specify proposed checks, not existing
@@ -94,7 +95,7 @@ or sources.
 | G3: Validation and test specificity | For each supported shapes graph, check valid and invalid fixtures, required targets, validation policies, and each applicable structural constraint. Verify each negative test identifies the expected violation, not just failure. |
 | G4: Domain correctness | Review scope and cited source editions, policy definitions, official versus analytical distinctions, and unsupported and incomplete cases. Execute each competency query over its fixture and compare with its externally verified expected result; include relevant positive and negative cases. |
 | G5: Publication and lineage | Reproduce outputs for the same inputs and tool versions; compare published RDF with its source and authorized derived validation structures. Exercise nested formulas and partial inputs, consumer behavior, and traces across all declared representation boundaries; reject unmodeled generated domain entities or relationships and missing or ambiguous required lineage. |
-| G6: Model decision evidence | Review whether each decision requiring an MDR has one and whether each MDR meets the [MDR Standard's record quality rules](MDR-STANDARD.md#record-quality). Review supporting evidence, including required standards comparisons. |
+| G6: Model decision evidence | Review whether each decision requiring an MDR or ADR has one and whether each record meets the applicable [MDR](MDR-STANDARD.md#record-quality) or [ADR](ADR-STANDARD.md) quality rules. Review supporting evidence, including required standards comparisons. |
 | G7: Conformance and exceptions | Check that known nonconformities have tracked issues linked to tests and, when a decision exists, the relevant decision record; regenerate status from issues and test results and compare it with the published status. Unresolved applicable issues block a conformance claim unless handled by the approved exception process. Check that open model questions are tracked as `model-question` issues. |
 | G8: Identity and versioning | Compare releases and the declared namespace policy: validate stable, version-free term IRIs and `owl:versionIRI`, and verify removed terms remain present and deprecated. |
 | G9: Gate controls | Run a valid control, an intentional violation, and a checker-error case for each automated gate; review any weakening of a gate or its tests. |
@@ -110,8 +111,9 @@ or sources.
 
 ## 8. Model decision records
 
-- [G6] Significant model decisions **MUST** be recorded as MDRs following the [MDR Standard](MDR-STANDARD.md), including implementation choices affecting the model's meaning, integrity, validation, publication, or lineage.
-- [G6] A design choice with real alternatives embedded in a specification or contract **MUST** have an MDR, and that specification or contract links to it.
+- [G6] Significant modeling decisions **MUST** be recorded as MDRs following the [MDR Standard](MDR-STANDARD.md), including choices about model meaning, semantics, identity, integrity, validation policy, representation, publication, and lineage.
+- [G6] Significant architecture and engineering choices **MUST** be recorded as ADRs following the [ADR Standard](ADR-STANDARD.md), including choices about tools, repository layout, build and test organization, CI, and runtime environments. The requirements these choices satisfy remain in this standard.
+- [G6] A design choice with real alternatives embedded in a specification or contract **MUST** have a decision record, an MDR for a modeling choice or an ADR for an engineering choice, and that specification or contract links to it.
 
 The following model-impacting decisions require an MDR:
 
@@ -121,8 +123,8 @@ The following model-impacting decisions require an MDR:
 - Changing enumeration or taxonomy policy, unknown or undefined semantics,
   formula semantics, cardinality, identity, or IRI policy.
 - Choosing the OWL profile or validation entry point.
-- Choosing tooling, lineage granularity, exception handling, or versioning
-  when the choice affects the model.
+- Choosing lineage granularity, exception handling, or versioning when the
+  choice affects the model.
 - Recording an exception to this standard.
 - Deprecating a term.
 
@@ -135,18 +137,18 @@ tracked outside `docs/mdr/` as an issue labeled `model-question`.
 
 Model requirements for authoritative sources and their editions or versions,
 tests, positive and negative examples, and verification remain in force. An
-MDR may link to that evidence, but an MDR alone does not satisfy those
-requirements. The model and relevant code or configuration remain
-authoritative for what they define; an MDR explains a decision and does not
-replace them.
+MDR or ADR may link to that evidence, but a decision record alone does not
+satisfy those requirements. The model and relevant code or configuration remain
+authoritative for what they define; a decision record explains a decision and
+does not replace them.
 
 - [G7] An exception **MUST NOT** be treated as in effect until approved by the model owner, tb01923. Recording it in an MDR does not by itself approve it; the owner's approval is shown in the exception MDR.
 - [G2] Model elements MAY link to MDRs; such links **MUST** follow the [recorded link decision](mdr/0006-model-to-mdr-links.md), and unresolved links are subject to the existing reference requirement.
-- [G6] Tooling, validation entry points, lineage granularity, exception handling, and namespace and versioning choices **MUST** be decided before their related gates are enforced; model-impacting choices require an MDR before enforcement.
+- [G6] Tooling, validation entry points, lineage granularity, exception handling, and namespace and versioning choices **MUST** be decided before their related gates are enforced; modeling choices require an MDR and engineering choices require an ADR before enforcement.
 
-Decisions with no effect on model meaning, integrity, validation,
-publication, or lineage are recorded in the issue or pull request that makes
-them, rather than in another decision-record type.
+Only minor choices that are neither significant modeling nor engineering
+decisions are recorded in the issue or pull request that makes them, rather
+than in a decision record.
 
 ## 9. Requirements pending a gate
 

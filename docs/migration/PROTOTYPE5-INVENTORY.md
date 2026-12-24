@@ -343,7 +343,7 @@ items are listed below.
 | [3. Specify grain, completeness and record identity](#3-specify-grain-completeness-and-record-identity) | 25 | PlateAppearance, outcome, counts and grain | Decided: [0017](../mdr/0017-appearance-grain-and-identity.md) |
 | [4. Define formula and unknown/undefined semantics](#4-define-formula-and-unknownundefined-semantics) | 65 | Formula vocabulary, statistics and expressions | Decided: [0018](../mdr/0018-sparql-statistic-semantics.md) |
 | [5. Decide first-slice dimensions and attribution](#5-decide-first-slice-dimensions-and-attribution) | 22 | Dimensions, paths, side and event context | Decided: [0019](../mdr/0019-first-slice-dimensions.md) |
-| [6. Establish graph, validation and gate contracts](#6-establish-graph-validation-and-gate-contracts) | 7 | Enumerations, shapes associations and validation | Decided: [0020](../mdr/0020-successor-validation-tooling.md) |
+| [6. Establish graph, validation and gate contracts](#6-establish-graph-validation-and-gate-contracts) | 7 | Enumerations, shapes associations and validation | Tooling decided: [ADR 0000](../adr/0000-successor-validation-tooling.md) |
 | [7. Specify successor identity, version and lineage](#7-specify-successor-identity-version-and-lineage) | 7 | Core identity, paths and lineage vocabulary | Decided: [0021](../mdr/0021-version-and-lineage-granularity.md) |
 | [8. Separate explorer metadata from the domain ontology](#8-separate-explorer-metadata-from-the-domain-ontology) | 13 | Explorer nodes, layers, attributes, sources and structural metadata | Decided: [0022](../mdr/0022-explorer-metadata-and-applicability.md) |
 | [9. Define sample and time context](#9-define-sample-and-time-context) | 30 | Game, PlateAppearance, statistics and formula roots | Decided: [0023](../mdr/0023-sample-and-time-context.md) |
@@ -705,7 +705,7 @@ G5 lineage/propagation; G6 representation evidence.
 
 ### 6. Establish graph, validation and gate contracts
 
-**Status: Decided** for tooling: [0020](../mdr/0020-successor-validation-tooling.md). Versions, graph contracts and controls remain open.
+**Status: Decided** for tooling: [ADR 0000](../adr/0000-successor-validation-tooling.md). Versions, graph contracts and controls remain open.
 
 **Question:** Which exact source and publication files, tools, inference,
 targets, equality and absence expectations make the accepted OWL 2 DL and

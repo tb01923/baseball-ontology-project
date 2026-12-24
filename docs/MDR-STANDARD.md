@@ -2,9 +2,10 @@
 
 **Status: Draft for review; not approved or enforced.**
 
-A model decision record (MDR) preserves a significant model decision and why
-it was made. This includes implementation choices that affect the model's
-meaning, integrity, validation, publication, or lineage.
+A model decision record (MDR) preserves a significant modeling decision and
+why it was made: a choice about the model's meaning, semantics, identity,
+validation policy, or representation. Architecture and engineering decisions
+are recorded under the [ADR Standard](ADR-STANDARD.md).
 
 An MDR has one of two types:
 
@@ -34,7 +35,8 @@ Each record contains:
   if there are none. An implementation record can reference its pattern.
 - **Sources:** optional external sources, specifications, and standards.
 - **Supersedes:** optional paths of MDRs superseded by this one.
-- **Superseded-by:** optional path of the MDR that applies instead.
+- **Superseded-by:** optional path of the MDR that applies instead, or an
+  ADR when the decision is reclassified as engineering.
 
 An approved exception MDR states that it is an approved exception, the
 requirement it departs from, its scope, and its review date. It records
@@ -90,9 +92,10 @@ define; an MDR explains a decision rather than replacing those artifacts.
 Any contributor can record a decision; recording an MDR alone requires no
 approver. Exceptions require approval under the Model Standard. Fix typos and
 other non-substantive errors directly. When a decision changes, write a new
-MDR, mark the old one **Superseded**, and link the two records in both
-directions using Supersedes and Superseded-by. Git retains the history once
-the records are committed.
+MDR, or an ADR if the decision is reclassified as engineering; mark the old
+record **Superseded**, and link the two records in both directions using
+Supersedes and Superseded-by. Git retains the history once the records are
+committed.
 
 There is no required schema, profile, index, or MDR-specific CI
 check. This does not remove the model validation and evidence requirements

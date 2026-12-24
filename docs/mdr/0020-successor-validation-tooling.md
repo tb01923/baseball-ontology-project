@@ -2,7 +2,7 @@
 
 Date: 2026-12-24  
 Type: implementation  
-Status: Decided  
+Status: Superseded  
 Decided-by: tb01923
 
 ## Context
@@ -36,3 +36,7 @@ unspecified.
 
 - [OWL 2 DL ontology with separate shapes](0009-owl-dl-and-separate-shapes.md)
 - [Generate enumeration validation in the shapes graph](0010-enumeration-shapes-from-owl.md)
+
+## Superseded-by
+
+- [Successor validation tooling](../adr/0000-successor-validation-tooling.md)

@@ -34,9 +34,11 @@ regeneration, validation, and test commands.
 The [Model Standard](docs/MODEL-STANDARD.md) sets out proposed principles and
 acceptance gates for model meaning, integrity, validation, and lineage. The
 [MDR Standard](docs/MDR-STANDARD.md) describes how to record significant
-model decisions; its optional template is in [`docs/mdr/`](docs/mdr/TEMPLATE.md).
-Both standards are **drafts, not approved or enforced**. The scope of their
-application is described in the [Model Standard](docs/MODEL-STANDARD.md).
+modeling decisions, and the [ADR Standard](docs/ADR-STANDARD.md) covers
+architecture and engineering decisions. Their optional templates are in
+[`docs/mdr/`](docs/mdr/TEMPLATE.md) and [`docs/adr/`](docs/adr/TEMPLATE.md).
+All three standards are **drafts, not approved or enforced**. The scope of
+their application is described in the [Model Standard](docs/MODEL-STANDARD.md).
 
 See [AGENTS.md](AGENTS.md) for project-wide guidance for coding agents and the
 [Prototype5 core-model README](prototype5/core-model/README.md) for the
