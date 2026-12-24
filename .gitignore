@@ -85,6 +85,10 @@ coverage/
 # ==========================================
 # Operating Systems & IDEs
 # ==========================================
+# Local agent skills
+/.agents/skills/
+/.claude/skills/
+
 # macOS
 .DS_Store
 .AppleDouble
