@@ -43,7 +43,7 @@ season representation, and cardinalities need the decisions in section 9.
 classDiagram
     PlateAppearance --> Game : game
     PlateAppearance --> Player : batter
-    PlateAppearance --> PlateAppearanceOutcome : outcome (0..1)
+    PlateAppearance --> PlateAppearanceOutcome : appearanceOutcome (0..1)
     PlateAppearance --> ExternalIdentifier : identityGameIdentifier
     Game --> Season : season
     Game --> ExternalIdentifier : externalIdentifier
@@ -105,7 +105,7 @@ and applicability involving baseball require the relevant source evidence.
 |---|---|---|---|---|
 | `bb:game`; Game | Game associated with an appearance. **NEEDS SOURCE.** | `owl:ObjectProperty`; `PlateAppearance` -> `Game` | Appearance: `1`; Q7 decides how incomplete submitted records are handled without changing MDR 0023's model relationship | [0017](../mdr/0017-appearance-grain-and-identity.md), [0023](../mdr/0023-sample-and-time-context.md), [0026](../mdr/0026-rule-editions-and-deferred-data-source.md) |
 | `bb:batter`; Batter | Player referenced in the batter role for the appearance. **NEEDS SOURCE.** | `owl:ObjectProperty`; `PlateAppearance` -> `Player` | Appearance: candidate `1`; Q7 | [0019](../mdr/0019-first-slice-dimensions.md), [0023](../mdr/0023-sample-and-time-context.md), [0024](../mdr/0024-first-slice-entities-and-identifiers.md) |
-| `bb:outcome`; Outcome | The outcome category that classified how the appearance ended. **NEEDS SOURCE.** | `owl:ObjectProperty`; `PlateAppearance` -> `PlateAppearanceOutcome` | Appearance: candidate `0..1`; Q1 and Q7 | [0004](../mdr/0004-single-authority-list-membership.md), [0010](../mdr/0010-enumeration-shapes-from-owl.md), [0016](../mdr/0016-first-slice-outcome-coverage.md), [0026](../mdr/0026-rule-editions-and-deferred-data-source.md) |
+| `bb:appearanceOutcome`; Appearance outcome | The outcome category that classified how the appearance ended. **NEEDS SOURCE.** | `owl:ObjectProperty`; `PlateAppearance` -> `PlateAppearanceOutcome` | Appearance: candidate `0..1`; Q1 and Q7 | [0004](../mdr/0004-single-authority-list-membership.md), [0010](../mdr/0010-enumeration-shapes-from-owl.md), [0016](../mdr/0016-first-slice-outcome-coverage.md), [0026](../mdr/0026-rule-editions-and-deferred-data-source.md) |
 | `bb:gameDate`; Game date | Date associated with a game. **NEEDS SOURCE**, including postponed, resumed, and multi-day cases. | `owl:DatatypeProperty`; `Game` -> `xsd:date` | Game: candidate `1`; Q7 and Q8 | [0023](../mdr/0023-sample-and-time-context.md), [0026](../mdr/0026-rule-editions-and-deferred-data-source.md) |
 | `bb:season`; Season | Season associated with a game. **NEEDS SOURCE.** | `owl:ObjectProperty`; `Game` -> `Season` | Game: candidate `1`; Q2, Q7, Q8 | [0014](../mdr/0014-successor-analytical-scope.md), [0023](../mdr/0023-sample-and-time-context.md) |
 | `bb:seasonYear`; Season year | Year identifying a season for the candidate representation. **NEEDS SOURCE** for its relation to the season and scope. | `owl:DatatypeProperty`; `Season` -> `xsd:gYear` | Season: candidate `1`; Q2 and Q8 | [0014](../mdr/0014-successor-analytical-scope.md), [0023](../mdr/0023-sample-and-time-context.md) |
@@ -151,7 +151,7 @@ shape is proposed: an applicability list does not prohibit other properties.
 | `bb:SeasonShape` -> `bb:Season` | `bb:SeasonYearShape`; `bb:seasonYear` | min 1, max 1, datatype `xsd:gYear` |
 | `bb:PlateAppearanceShape` -> `bb:PlateAppearance` | `bb:AppearanceGameShape`; `bb:game` | min 1, max 1, class `bb:Game`, IRI |
 | | `bb:AppearanceBatterShape`; `bb:batter` | min 1, max 1, class `bb:Player`, IRI |
-| | `bb:AppearanceOutcomeShape`; `bb:outcome` | max 1, class `bb:PlateAppearanceOutcome`, IRI; generated `sh:in` as in section 4 |
+| | `bb:AppearanceOutcomeShape`; `bb:appearanceOutcome` | max 1, class `bb:PlateAppearanceOutcome`, IRI; generated `sh:in` as in section 4 |
 | | `bb:AppearanceIdentityGameIdentifierShape`; `bb:identityGameIdentifier` | min 1, max 1, class `bb:ExternalIdentifier`, IRI |
 | | `bb:AppearanceSequenceShape`; `bb:appearanceSequence` | min 1, max 1, datatype `xsd:positiveInteger` |
 | `bb:PlateAppearanceOutcomeShape` -> `bb:PlateAppearanceOutcome` | None | No property applicability proposed; enumeration membership and targeting require Q1 and Q9. |
@@ -214,7 +214,7 @@ only if Q1 establishes that distinctness. Under
 [MDR 0004](../mdr/0004-single-authority-list-membership.md) the OWL list is
 the single membership authority. Under
 [MDR 0010](../mdr/0010-enumeration-shapes-from-owl.md), a future build would
-read `bb:outcome`'s explicit OWL range and an **explicit, yet-to-be-decided**
+read `bb:appearanceOutcome`'s explicit OWL range and an **explicit, yet-to-be-decided**
 property-to-`bb:AppearanceOutcomeShape` association and validation policy,
 then generate an `sh:in` list in the published shapes graph. It must not
 guess a missing or ambiguous association, range, or policy, nor author a
@@ -259,9 +259,10 @@ a drop-in equivalent.
 3. In the candidate appearance representation, the identity tuple is
    `(game identifier scheme, game identifier value, appearance sequence)`.
    A reproducible derivation would use that tuple to assign a stable
-   appearance identifier, as MDR 0017 requires; whether this is the
-   appearance's IRI or a separate identifier and the exact encoding remain
-   open. The identifier referenced by the appearance must be attached to
+   appearance identifier, as MDR 0017 requires; the owner direction under
+   Q3 proposes that the appearance's IRI be built from this tuple; that
+   direction is not approved, and the exact encoding remains open. The
+   identifier referenced by the appearance must be attached to
    its linked game. Within the declared comparison scope, two distinct
    appearance records with the same tuple are reported, not silently
    merged. Missing identity components and conflicting assertions fail
@@ -385,7 +386,7 @@ neither a baseball rule nor G4 conformance.
 
 5. **What are the proposed appearance property counts?** Fixture: the
    appearance node shape and its five property shapes, including optional
-   `outcome`. **NEEDS SOURCE** for the validation policy and its evidence.
+   `appearanceOutcome`. **NEEDS SOURCE** for the validation policy and its evidence.
 
    ```sparql
    SELECT ?path ?min ?max WHERE {
@@ -428,7 +429,7 @@ neither a baseball rule nor G4 conformance.
        FILTER(?incomplete = bb:IncompleteAppearance)
      }
      GRAPH <urn:fixture:shapes> {
-       bb:AppearanceOutcomeShape sh:path bb:outcome .
+       bb:AppearanceOutcomeShape sh:path bb:appearanceOutcome .
        OPTIONAL { bb:AppearanceOutcomeShape sh:minCount ?min }
        OPTIONAL { bb:AppearanceOutcomeShape sh:maxCount ?max }
      }
@@ -459,7 +460,7 @@ and expected results are conditional on the choices in section 9.
 | `SeasonShape` / `SeasonYearShape` | One `xsd:gYear` | Missing/two years: `MinCount`/`MaxCount`; wrong datatype: `Datatype`; source `SeasonYearShape`, focus season, path `seasonYear`. |
 | `PlateAppearanceShape` / `AppearanceGameShape` | One typed game IRI | Missing/two games: `MinCount`/`MaxCount`; untyped IRI: `Class`; literal: `NodeKind`; source `AppearanceGameShape`, focus appearance, path `game`. |
 | `PlateAppearanceShape` / `AppearanceBatterShape` | One typed player IRI | Missing/two batters: `MinCount`/`MaxCount`; untyped IRI: `Class`; literal: `NodeKind`; source `AppearanceBatterShape`, focus appearance, path `batter`. |
-| `PlateAppearanceShape` / `AppearanceOutcomeShape` | One explicitly typed allowed individual, and separately an absent outcome if Q7 permits it | Two outcomes: `MaxCount`; untyped IRI: `Class`; literal: `NodeKind`; a typed but unlisted IRI: generated `In`; source `AppearanceOutcomeShape`, focus appearance, path `outcome`. Separately exercise `IncompleteAppearance` and absence without treating them as synonymous. |
+| `PlateAppearanceShape` / `AppearanceOutcomeShape` | One explicitly typed allowed individual, and separately an absent outcome if Q7 permits it | Two outcomes: `MaxCount`; untyped IRI: `Class`; literal: `NodeKind`; a typed but unlisted IRI: generated `In`; source `AppearanceOutcomeShape`, focus appearance, path `appearanceOutcome`. Separately exercise `IncompleteAppearance` and absence without treating them as synonymous. |
 | `PlateAppearanceShape` / `AppearanceIdentityGameIdentifierShape` | One typed external-identifier IRI attached to the linked game | Missing/two identifiers: `MinCount`/`MaxCount`; untyped IRI: `Class`; literal: `NodeKind`; source `AppearanceIdentityGameIdentifierShape`, focus appearance, path `identityGameIdentifier`. |
 | `PlateAppearanceShape` / `AppearanceSequenceShape` | One `xsd:positiveInteger` sequence | Missing/two sequences: `MinCount`/`MaxCount`; wrong datatype or invalid lexical form: `Datatype`; source `AppearanceSequenceShape`, focus appearance, path `appearanceSequence`. |
 | `ExternalIdentifierShape` / `IdentifierSchemeShape` | One typed scheme IRI | Missing/two schemes: `MinCount`/`MaxCount`; untyped IRI: `Class`; literal: `NodeKind`; source `IdentifierSchemeShape`, focus identifier, path `identifierScheme`. |
@@ -510,8 +511,18 @@ under the draft Model Standard; this proposal creates none.
    **Rename note:** `bb:PlateAppearanceOutcome` is a proposed rename.
    MDR 0016 uses "outcome" descriptively; MDRs 0004 and 0010 do not use
    the word. None names `bb:Outcome` or `bb:outcome`, so no text in these
-   MDRs needs a textual rename of either IRI. Overlaps among the values are
-   resolved by loader precedence (see section 4), not by disjoint classes.
+   MDRs needs a textual rename of either IRI. bb:appearanceOutcome is also
+   a proposed rename of the property bb:outcome. MDR 0003 names bb:outcome,
+   but its status is Superseded (by MDR 0010) and it describes Prototype5,
+   so it does not constrain the successor. The inventory's references to
+   bb:outcome describe Prototype5 and are not changed. A
+   Prototype5-to-successor mapping would need to record this rename.
+   Overlaps among the values are resolved by loader precedence (see section 4),
+   not by disjoint classes.
+   **Owner direction (review; not an MDR or an approved decision):** keep
+   one flat list of the 18 values, with bb:HitByPitch replacing
+   bb:HitByPitchOutcome and the value IRIs kept in the bb: namespace (see
+   the accepted risk in section 10).
 2. **Season entity or value.** Should a season be an entity with a year
    property, or a literal value on a game? An entity supports future
    metadata and identity but adds structure; a value is simpler but needs
@@ -546,7 +557,11 @@ under the draft Model Standard; this proposal creates none.
    before composition (see Q9). Corrections to a game identifier or
    sequence after release are out of scope for slice 1 and are a known
    limit: a corrected tuple would produce a different IRI, and G8 applies
-   from the first release. This direction is not an approved decision.
+   from the first release. This direction is not an approved decision. The
+   scheme component of the tuple depends on how Q4 represents schemes. If a
+   scheme becomes the datatype of skos:notation, the derivation must encode
+   that datatype's IRI, and a later change to a scheme IRI would change every
+   appearance IRI built from it.
 4. **External identifier representation and scheme.** Should a qualified
    identifier use an identity node plus scheme and value, a standard
    external identifier vocabulary, or another representation? Nodes
@@ -569,10 +584,16 @@ under the draft Model Standard; this proposal creates none.
    not supersede, it. MDR 0017 is unaffected. G6 requires evidence that
    applicable open standards do not meet a requirement before custom
    representations are adopted. In ADMS the scheme is expressed as the
-   datatype of skos:notation; skos:inScheme has been suggested in a W3C
-   working-group discussion but is not part of the specification. How
-   IdentifierScheme and identifierScheme would be represented, and whether
-   the ADMS, SKOS and DC terms pass the OWL 2 DL check, are unresolved.
+   datatype of skos:notation; skos:inScheme was suggested in a contributor
+   comment on the W3C DXWG mailing list
+   (https://lists.w3.org/Archives/Public/public-dxwg-wg/2018Nov/0523.html),
+   which is not part of the specification. ADMS treats the scheme as
+   optional, while the candidate shapes require exactly one; shapes may
+   tighten what a standard leaves optional. The proposal does not yet name
+   which ADMS publication (the W3C ADMS Working Group Note or the SEMIC 2.00 release) it
+   would follow. How IdentifierScheme and identifierScheme would be
+   represented, and whether the ADMS, SKOS and DC terms pass the OWL 2 DL
+   check, are unresolved.
 5. **Batting side in this slice.** Should the model include a batting-side
    property now or defer it to the later laterality slice? Including it
    exposes recorded context sooner but requires evidence and missing-value
@@ -596,6 +617,11 @@ under the draft Model Standard; this proposal creates none.
    **MDRs:** 0016, 0017, 0026. **Evidence from you:** applicable rule
    edition and verified examples for incomplete cases; source-specific
    missing-value conventions remain deferred to the mapping slice.
+   **Owner direction (review; not an MDR or an approved decision):** keep
+   bb:IncompleteAppearance as a value in the outcome list, since MDR 0016
+   requires an explicit incomplete-appearance outcome. How missing,
+   explicitly unknown, and unsupported outcomes are represented and
+   distinguished remains unresolved.
 7. **Required versus optional properties and validation modes.** Which
    candidate counts and types in section 3 are required for a complete
    record, optional when absent, or enforced only in a distinct
@@ -646,10 +672,12 @@ under the draft Model Standard; this proposal creates none.
     vocabulary (for example ADMS or SKOS) are reused, how do they enter the
     model: imported with owl:imports, referenced and declared locally in the
     ontology, or referenced without declaration? MDR 0009 requires an OWL 2
-    DL check and says compatibility was not established, but no MDR or ADR
-    addresses reuse of external vocabularies. Importing inherits the
-    vocabulary's own OWL DL status; local declaration adds maintenance;
-    undeclared references may fail the profile check. **Requirements:** G6.
+    DL check and says compatibility was not established. MDR 0006 reuses the
+    standard rdfs:seeAlso property, but no MDR or ADR sets a policy for
+    importing or reusing third-party vocabularies such as SKOS or ADMS.
+    Importing inherits the vocabulary's own OWL DL status; local declaration
+    adds maintenance; undeclared references may fail the profile check.
+    **Requirements:** G6.
     **MDRs:** 0009, 0024. **Evidence from you:** the policy decision, and a
     profile-check result on a scratch fixture; whether this belongs in an MDR
     or an ADR. **Review note; not an MDR or an approved decision.**
